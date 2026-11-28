@@ -24,12 +24,21 @@ jobs:
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
         run: node scripts/update-content.mjs
+      - name: Store ESV text for new episodes' readings (via the site's /api/esv)
+        continue-on-error: true
+        run: node scripts/fill-esv.mjs
       - name: Commit changes (triggers a Netlify rebuild)
         run: |
           if [ -n "$(git status --porcelain src/data)" ]; then
             git config user.name "wcr-content-bot"
             git config user.email "actions@users.noreply.github.com"
             git add src/data
-            git commit -m "Auto-update releases and episodes"
+            # ESV text alone doesn't need its own deploy (15 credits); it goes live with the next
+            # episode, recap or site push.
+            if [ "$(git diff --cached --name-only)" = "src/data/scripture-esv.json" ]; then
+              git commit -m "Store ESV text for episode readings [skip netlify]"
+            else
+              git commit -m "Auto-update releases and episodes"
+            fi
             git push
           fi
