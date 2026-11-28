@@ -1,5 +1,6 @@
 import { Resend } from 'resend';
 import { CONFIG } from './config.mjs';
+import { logEvent } from './db.mjs';
 
 let client;
 function getClient() {
@@ -8,8 +9,12 @@ function getClient() {
 }
 
 // One function all sending paths call, so swapping providers later (Postmark, SES)
-// means rewriting this file only.
-export async function sendEmail({ to, subject, html, text, unsubscribeUrl }) {
+// means rewriting this file only. Every successful send is logged as a 'sent' event,
+// which is what the daily budget counts (budget.mjs).
+//
+// Throws on failure. err.limited is true for rate-limit and daily-quota errors: the
+// caller should release its reservation and stop, so a later run retries.
+export async function sendEmail({ to, subject, html, text, unsubscribeUrl, kind = 'email', attachments }) {
   const headers = {};
   if (unsubscribeUrl) {
     headers['List-Unsubscribe'] = `<${unsubscribeUrl}>`;
@@ -23,7 +28,13 @@ export async function sendEmail({ to, subject, html, text, unsubscribeUrl }) {
     html,
     text,
     headers,
+    ...(attachments ? { attachments } : {}),
   });
-  if (error) throw new Error(`sendEmail failed: ${error.message || JSON.stringify(error)}`);
+  if (error) {
+    const err = new Error(`sendEmail failed: ${error.message || JSON.stringify(error)}`);
+    err.limited = error.statusCode === 429 || /rate_limit|quota/i.test(`${error.name} ${error.message}`);
+    throw err;
+  }
+  await logEvent(null, 'sent', { kind, messageId: data?.id });
   return { messageId: data?.id };
 }

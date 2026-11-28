@@ -14,9 +14,14 @@ export const SITE = {
   mission:
     'West Coast Revival (Jonathan and Ryan Baird) exists to magnify Jesus Christ through songs that marry timeless truth with untamed affection.',
   tagline: 'Timeless truth. Untamed affection.',
+  homeTitle: 'West Coast Revival | Nonprofit Worship Ministry',
+  description:
+    'West Coast Revival is a 501(c)(3) nonprofit worship ministry serving churches and communities with free chord charts, worship songs and a morning devotional, a live broadcast and podcast of worship and Scripture.',
   credential: 'The writers of "Behold Our God" and the popular adaptation of "All Creatures of Our God and King."',
   give: 'https://secure.ncfgiving.com/GXDonateNow?id=a0UVx000007gBnqMAE', // National Christian Foundation
   email: 'info@westcoastrevival.org', // forwards via Porkbun
+  // Seasonal features. Shown at build time inside the window, and hidden in the browser after `to`.
+  season: { christmas: { from: '2026-11-01', to: '2026-12-31' } },
   gaId: 'G-GT6LKH05SW', // Google Analytics 4 (owner: westcoastrevival@gmail.com)
   // Legal identity shown in the footer, Give and Contact pages.
   // Matches the IRS record (Pub 78) and the Arizona Corporation Commission filing (entity 23831063).
@@ -38,3 +43,11 @@ export const SITE = {
     label: 'Tuesdays and Thursdays, 6am MST',
   },
 };
+
+// True when today (build time) falls inside a SITE.season window.
+export function inSeason(name) {
+  const w = SITE.season && SITE.season[name];
+  if (!w) return false;
+  const today = new Date().toISOString().slice(0, 10);
+  return today >= w.from && today <= w.to;
+}

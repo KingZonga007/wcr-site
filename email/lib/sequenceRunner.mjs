@@ -4,7 +4,8 @@ import { renderEmail } from './template.mjs';
 import { sendEmail } from './send.mjs';
 import { makeToken } from './token.mjs';
 import { CONFIG } from './config.mjs';
-import { canSendNow, reserveSend, finishSend } from './sendGuard.mjs';
+import { canSendNow, reserveSend, finishSend, releaseSend } from './sendGuard.mjs';
+import { blockedReason } from './budget.mjs';
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 const UNSUBSCRIBE_TOKEN_TTL_DAYS = 3650;
@@ -25,6 +26,8 @@ export async function sendDueSequenceSteps(subscriberId) {
   for (const step of steps) {
     if (step.delayDays > elapsedDays) break;
     if (!canSendNow(lastSentAt)) break;
+    const blocked = await blockedReason('high');
+    if (blocked) return { sent, stoppedFor: blocked };
 
     const sendId = await reserveSend({ subscriberId, sequenceStep: step.step });
     if (!sendId) continue; // already sent (or queued by a concurrent run)
@@ -34,14 +37,18 @@ export async function sendDueSequenceSteps(subscriberId) {
     const { html, text } = renderEmail({ campaignId: step.step, bodyMarkdown: step.body, meta: step.meta, unsubscribeUrl });
 
     try {
-      const result = await sendEmail({ to: subscriber.email, subject: step.subject, html, text, unsubscribeUrl });
+      const result = await sendEmail({ to: subscriber.email, subject: step.subject, html, text, unsubscribeUrl, kind: 'welcome' });
       await finishSend(sendId, subscriber.id, { ok: true, messageId: result.messageId });
       await logEvent(subscriber.id, 'sequence_step_sent', { step: step.step });
       sent.push(step.step);
       lastSentAt = new Date().toISOString();
     } catch (err) {
-      await finishSend(sendId, subscriber.id, { ok: false });
       await logEvent(subscriber.id, 'sequence_step_failed', { step: step.step, error: String(err) });
+      if (err.limited) {
+        await releaseSend(sendId);
+        return { sent, stoppedFor: 'provider limit' };
+      }
+      await finishSend(sendId, subscriber.id, { ok: false });
     }
   }
 

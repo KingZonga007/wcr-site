@@ -52,3 +52,5 @@ export default async (req) => {
      <form method="POST" action="${req.url}"><button type="submit" style="font-size:16px;padding:10px 18px">Yes, unsubscribe me</button></form>`
   );
 };
+
+export const config = { path: '/api/unsubscribe' };

@@ -31,3 +31,5 @@ export default async (req) => {
 
   return redirect('/thanks?confirmed=1');
 };
+
+export const config = { path: '/api/confirm' };

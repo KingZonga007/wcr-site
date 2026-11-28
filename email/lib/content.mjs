@@ -1,16 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
+import { repoRoot } from './paths.mjs';
 
-// Resolve from this file's own location rather than process.cwd(), which can
-// differ between `node scripts/...`, a bundled Netlify Function, and tests.
-const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const SEQUENCES_DIR = path.join(REPO_ROOT, 'emails', 'sequences');
-const CAMPAIGNS_DIR = path.join(REPO_ROOT, 'emails', 'campaigns');
+const SEQUENCES_DIR_ = () => path.join(repoRoot(), 'emails', 'sequences');
+const CAMPAIGNS_DIR_ = () => path.join(repoRoot(), 'emails', 'campaigns');
 
 export function loadSequenceSteps(name) {
-  const dir = path.join(SEQUENCES_DIR, name);
+  const dir = path.join(SEQUENCES_DIR_(), name);
   const files = fs.readdirSync(dir).filter((f) => f.endsWith('.md'));
   return files
     .map((file) => {
@@ -35,8 +32,9 @@ export function loadEmailFile(filePath) {
 }
 
 export function loadCampaignFiles() {
+  const CAMPAIGNS_DIR = CAMPAIGNS_DIR_();
   if (!fs.existsSync(CAMPAIGNS_DIR)) return [];
-  const files = fs.readdirSync(CAMPAIGNS_DIR).filter((f) => f.endsWith('.md'));
+  const files = fs.readdirSync(CAMPAIGNS_DIR).filter((f) => f.endsWith('.md') && !f.startsWith('_'));
   return files.map((file) => {
     const raw = fs.readFileSync(path.join(CAMPAIGNS_DIR, file), 'utf8');
     const { data, content } = matter(raw);

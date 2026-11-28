@@ -1,31 +1,50 @@
 ---
 import Base from '../layouts/Base.astro';
 import { href } from '../lib/site.js';
-const confirmed = Astro.url.searchParams.get('confirmed');
+// Used by the booking form and by email confirmation links (/thanks?confirmed=1|expired|invalid|error).
 ---
 <Base title="Thank you" current="invite">
   <section class="section">
     <div class="wrap">
-      {confirmed === '1' ? (
-        <>
-          <p class="eyebrow">Confirmed</p>
-          <h1>You're in</h1>
-          <p class="lead">Your email is confirmed. Check your inbox: a welcome email just went out.</p>
-        </>
-      ) : confirmed === '0' ? (
-        <>
-          <p class="eyebrow">Link expired</p>
-          <h1>That link didn't work</h1>
-          <p class="lead">It may have expired. Sign up again from the form and we'll send a fresh confirmation link.</p>
-        </>
-      ) : (
-        <>
-          <p class="eyebrow">Inquiry sent</p>
-          <h1>Thank you</h1>
-          <p class="lead">We've got your request and will reply within a few days. While you wait, catch the next Worship Is Warfare live stream.</p>
-        </>
-      )}
-      <div class="btn-row"><a class="btn primary" href={href('/worship-is-warfare')}>Worship Is Warfare</a><a class="btn ghost" href={href('/songs')}>Songs and charts</a></div>
+      <div data-view="inquiry">
+        <p class="eyebrow">Inquiry sent</p>
+        <h1>Thank you</h1>
+        <p class="lead">We've got your request and will reply within a few days. While you wait, catch the next morning devotional live stream.</p>
+      </div>
+      <div data-view="confirmed" hidden>
+        <p class="eyebrow">Email confirmed</p>
+        <h1>You're in</h1>
+        <p class="lead">Thanks for confirming. A welcome email is on its way. You'll hear from us about twice a month with new songs, free charts and the morning devotional.</p>
+      </div>
+      <div data-view="expired" hidden>
+        <p class="eyebrow">Link expired</p>
+        <h1>That link has expired</h1>
+        <p class="lead">Confirmation links last 7 days. Sign up again with the form at the bottom of this page and we'll send a fresh one.</p>
+      </div>
+      <div data-view="invalid" hidden>
+        <p class="eyebrow">Link not recognized</p>
+        <h1>We couldn't confirm that link</h1>
+        <p class="lead">It may be incomplete. Try the button in the email again, or sign up with the form at the bottom of this page.</p>
+      </div>
+      <div data-view="error" hidden>
+        <p class="eyebrow">Something went wrong</p>
+        <h1>Please try again</h1>
+        <p class="lead">We couldn't finish confirming your email. Try the link again in a few minutes, or email <a href="mailto:info@westcoastrevival.org">info@westcoastrevival.org</a>.</p>
+      </div>
+      <div class="btn-row"><a class="btn primary" href={href('/devotionals')}>Morning devotional</a><a class="btn ghost" href={href('/songs')}>Songs and charts</a></div>
     </div>
   </section>
+  <script is:inline>
+    (function () {
+      var v = new URLSearchParams(location.search).get('confirmed');
+      if (!v) return;
+      var view = v === '1' ? 'confirmed' : v === '0' ? 'invalid' : ['expired', 'invalid', 'error'].indexOf(v) > -1 ? v : null;
+      if (!view) return;
+      document.querySelectorAll('[data-view]').forEach(function (el) { el.hidden = el.getAttribute('data-view') !== view; });
+      if (view === 'confirmed') {
+        try { window.wcrStore && window.wcrStore.set('wcr_subscribed', '1'); } catch (e) {}
+        try { window.wcrTrack && window.wcrTrack('email_confirmed', {}); } catch (e) {}
+      }
+    })();
+  </script>
 </Base>

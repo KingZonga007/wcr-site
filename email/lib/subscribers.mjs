@@ -72,6 +72,7 @@ export async function upsertSubscriber({
        utm_source = coalesce($5, utm_source), utm_medium = coalesce($6, utm_medium), utm_campaign = coalesce($7, utm_campaign),
        status = $8,
        unsubscribed_at = case when $8 = 'pending' then null else unsubscribed_at end,
+       confirm_sent_at = case when status = 'unsubscribed' and $8 = 'pending' then null else confirm_sent_at end,
        consent_text = coalesce($9, consent_text), consent_ip = coalesce($10, consent_ip), consent_user_agent = coalesce($11, consent_user_agent)
      where id = $1
      returning *`,

@@ -4,7 +4,7 @@ const TAG_SEGMENTS = new Set(['musician', 'wiw_reminders', 'chart_waitlist']);
 
 // 'all' and 'test' (handled separately by the caller) aside, a segment name is
 // just a tag every matching subscriber carries. 'wiw_digest' is everyone who
-// doesn't already get each Worship Is Warfare episode.
+// doesn't already get each Morning Devotional episode email.
 export async function subscribersInSegment(segment) {
   if (segment === 'all') {
     const { rows } = await query(`select * from subscribers where status = 'active'`);

@@ -4,7 +4,7 @@ import { href, PREVIEW } from '../lib/site.js';
 const services = [
   { t: 'Speaking and teaching', d: 'Worship theology, the place of song in the life of the church, and songwriting rooted in Scripture.', img: 'ryan-worship' },
   { t: 'Workshops and seminars', d: 'Training for worship teams and songwriters: arranging, leading, and writing songs for congregations.', img: 'img-8324' },
-  { t: 'Concerts and worship nights', d: 'An evening of West Coast Revival songs and hymns, with Scripture woven through.', img: 'img-8084' },
+  { t: 'Worship nights', d: 'An evening of congregational worship for your church and community: hymns and West Coast Revival songs, with Scripture woven through.', img: 'img-8084' },
   { t: 'Conference worship leading', d: 'Leading a conference in congregational worship across sessions, with a set built around your theme.', img: 'band-best' },
 ];
 ---
@@ -17,13 +17,25 @@ const services = [
     </div>
   </section>
   <section class="section" style="padding-top:0">
+    <div class="wrap"><h2 class="sr-only">What we do</h2></div>
     <div class="wrap grid two">
       {services.map((s) => (
         <div class="card" style="padding:0;overflow:hidden">
-          <img src={`/img/${s.img}-800.webp`} alt="" loading="lazy" style="aspect-ratio:3/2;object-fit:cover;width:100%" />
+          <img width="800" height="533" src={`/img/${s.img}-800.webp`} alt="" loading="lazy" style="aspect-ratio:3/2;object-fit:cover;width:100%" />
           <div style="padding:22px"><h3>{s.t}</h3><p class="muted" style="margin:0">{s.d}</p></div>
         </div>
       ))}
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap prose" style="max-width:820px">
+      <h2>How an invitation works</h2>
+      <ol>
+        <li><strong>Send the inquiry form below.</strong> Tell us the date, the city, the kind of event and about how many people you expect.</li>
+        <li><strong>We talk it through.</strong> Jonathan or Ryan replies by email, and we set up a call to hear what your church or conference is hoping for.</li>
+        <li><strong>We plan it with you.</strong> We build the songs, Scripture readings and any teaching around your theme, and we send chord charts ahead of time if your own worship team is joining us.</li>
+      </ol>
+      <p>West Coast Revival is a 501(c)(3) nonprofit ministry. We can come as the two of us with piano and guitar, or with a full worship team, depending on the room and the event. Every song we lead has a free chord chart on this site, so your team can keep using the songs after we leave.</p>
     </div>
   </section>
   <section class="section alt" id="inquiry">
@@ -31,7 +43,7 @@ const services = [
       <div>
         <h2>Send an inquiry</h2>
         <p class="lead">Tell us about your event. We'll reply within a few days.</p>
-        <p class="muted">Want the details first? See the <a href={href('/press')}>press kit</a>.</p>
+        <p class="muted">Want the details first? See the <a href={href('/press')}>media kit</a>.</p>
       </div>
       <form class="form" name="booking" method="POST" data-netlify="true" action={href('/thanks')} id="booking-form" data-preview={PREVIEW ? '1' : '0'}>
         <input type="hidden" name="form-name" value="booking" />
@@ -40,7 +52,7 @@ const services = [
         <div class="field"><label for="b-org">Church or organization</label><input id="b-org" type="text" name="organization" required /></div>
         <div class="field"><label for="b-type">Type of request</label>
           <select id="b-type" name="type" required>
-            <option value="">Choose one</option><option>Speaking or teaching</option><option>Workshop or seminar</option><option>Concert or worship night</option><option>Conference worship leading</option><option>Other</option>
+            <option value="">Choose one</option><option>Speaking or teaching</option><option>Workshop or seminar</option><option>Worship night</option><option>Conference worship leading</option><option>Other</option>
           </select></div>
         <div class="field"><label for="b-date">Event date (or "flexible")</label><input id="b-date" type="text" name="date" /></div>
         <div class="field"><label for="b-city">City and state</label><input id="b-city" type="text" name="city" required /></div>

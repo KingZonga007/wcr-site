@@ -4,6 +4,7 @@
 // whose send_at has passed. Safe to re-run: per-recipient sends are reserved
 // before sending, so retrying a half-finished run never double-sends.
 // Automatic emails (episodes, digest, videos) are sent by send-triggered.mjs.
+import { pathToFileURL } from 'node:url';
 import { query, closePool } from '../../email/lib/db.mjs';
 import { loadCampaignFiles } from '../../email/lib/content.mjs';
 import { subscribersInSegment } from '../../email/lib/segments.mjs';
@@ -14,7 +15,7 @@ import { hasUnfilledMarkers } from '../../email/lib/fill.mjs';
 
 const DRY_RUN = process.argv.includes('--dry-run');
 
-async function upsertCampaigns() {
+export async function upsertCampaigns() {
   const files = loadCampaignFiles();
   for (const file of files) {
     if (!file.subject || !file.sendAt) {
@@ -75,9 +76,11 @@ async function main() {
   }
 }
 
-main()
-  .catch((err) => {
-    console.error(err);
-    process.exitCode = 1;
-  })
-  .finally(closePool);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main()
+    .catch((err) => {
+      console.error(err);
+      process.exitCode = 1;
+    })
+    .finally(closePool);
+}

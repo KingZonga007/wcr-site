@@ -1,17 +1,19 @@
 [build]
   command = "npm run build"
   publish = "dist"
+  # Skip the build (exit 0) when nothing that affects the published site or its functions
+  # changed since the last deploy. Each production deploy costs 15 credits. See CLAUDE.md.
+  # emails/ and scripts/email/ are NOT skipped: the email functions bundle them.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)docs' ':(exclude).claude' ':(exclude).github' ':(exclude)tests' ':(exclude)README.md' ':(exclude)CLAUDE.md'"
 
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
-[[redirects]]
-  from = "/api/*"
-  to = "/.netlify/functions/:splat"
-  status = 200
-
-# Functions that read email content from the repo at runtime need those
-# markdown files included in their deploy bundle (esbuild only bundles JS).
+# Functions that read email content and site data at runtime need those files in their
+# deploy bundle (esbuild only bundles JS). email/lib/paths.mjs finds them.
 [functions.confirm]
   included_files = ["emails/sequences/**"]
+
+[functions.email-run]
+  included_files = ["emails/**", "src/data/episodes.json", "src/data/songs.json"]

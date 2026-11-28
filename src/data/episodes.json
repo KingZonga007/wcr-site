@@ -1,5 +1,121 @@
 [
   {
+    "number": 156,
+    "slug": "156-thanksgiving-special",
+    "title": "Thanksgiving Special",
+    "date": "2026-11-26",
+    "youtubeId": "ylAVsIq0ZT4",
+    "kind": "Live",
+    "scripture": [
+      "Luke 6:38",
+      "Isaiah 55:1-3"
+    ],
+    "sung": [
+      "The Sparrow",
+      "Generous King"
+    ],
+    "songs": [
+      "the-sparrow"
+    ],
+    "summary": null
+  },
+  {
+    "number": 155,
+    "slug": "155-blind-but-now-i-see",
+    "title": "Blind but now I see",
+    "date": "2026-11-24",
+    "youtubeId": "Vk5-GBTE2SY",
+    "kind": "Live",
+    "scripture": [
+      "Philippians 1:6",
+      "Psalm 9:9-10"
+    ],
+    "sung": [
+      "Amazing Grace",
+      "Completely Done"
+    ],
+    "songs": [],
+    "summary": null
+  },
+  {
+    "number": 154,
+    "slug": "154-until-the-coming-of-the-lord",
+    "title": "Until the coming of the Lord",
+    "date": "2026-11-19",
+    "youtubeId": "uFwW5D-qVFU",
+    "kind": "Live",
+    "scripture": [
+      "James 5:7-8",
+      "Psalm 27:1"
+    ],
+    "sung": [
+      "His Forever",
+      "Behold The Lamb"
+    ],
+    "songs": [
+      "behold-the-lamb"
+    ],
+    "summary": null
+  },
+  {
+    "number": 153,
+    "slug": "153-you-alone-are-my-strength",
+    "title": "You alone are my strength",
+    "date": "2026-11-17",
+    "youtubeId": "iIOHpkHJ-KI",
+    "kind": "Live",
+    "scripture": [
+      "Psalm 34:8-10",
+      "Numbers 6:24-26"
+    ],
+    "sung": [
+      "As The Deer",
+      "Only For You"
+    ],
+    "songs": [
+      "only-for-you"
+    ],
+    "summary": null
+  },
+  {
+    "number": 152,
+    "slug": "152-i-shall-dwell-in-the-house-of-the-lord-forever",
+    "title": "I shall dwell in the house of the Lord forever",
+    "date": "2026-11-12",
+    "youtubeId": "x5wmrbgpWpU",
+    "kind": "Live",
+    "scripture": [
+      "Psalm 23:6",
+      "Isaiah 25:8-9"
+    ],
+    "sung": [
+      "Absent From Flesh",
+      "Oh To See You"
+    ],
+    "songs": [
+      "oh-to-see-you"
+    ],
+    "summary": null
+  },
+  {
+    "number": 151,
+    "slug": "151-oh-lord-hear-my-voice",
+    "title": "Oh Lord, hear my voice",
+    "date": "2026-11-10",
+    "youtubeId": "cAawbc76gio",
+    "kind": "Live",
+    "scripture": [
+      "Psalm 130",
+      "1 Peter 5:10-11"
+    ],
+    "sung": [
+      "Lord I Need You",
+      "Out Of The Depths"
+    ],
+    "songs": [],
+    "summary": null
+  },
+  {
     "number": 150,
     "slug": "150-ill-fly-away",
     "title": "I’ll Fly Away",
@@ -67,7 +183,7 @@
     "youtubeId": "WIw1kxuJu6A",
     "kind": "Live",
     "scripture": [
-      "Revelation 22",
+      "Revelation 22:7-20",
       "2 Thessalonians 3:5"
     ],
     "sung": [
@@ -260,7 +376,7 @@
     "songs": [
       "wonders-of-jesus-crucified"
     ],
-    "summary": "New Attitude conferences, CJ Mahaney, and writing as a band. The story behind the song the Wonders of Jesus Crucified."
+    "summary": "New Attitude conferences, CJ Mahaney, and writing songs together for the church. The story behind the song the Wonders of Jesus Crucified."
   },
   {
     "number": 134,
@@ -451,6 +567,24 @@
     "summary": "The story and meaning behind the song Isaiah 53."
   },
   {
+    "number": 124,
+    "slug": "124-i-love-you-lord",
+    "title": "I Love You Lord",
+    "date": "2026-09-03",
+    "youtubeId": "i90TaNNB0z4",
+    "kind": "Live",
+    "scripture": [
+      "Philippians 3:8",
+      "2 Corinthians 1:20"
+    ],
+    "sung": [
+      "I Love You Lord",
+      "The Pearl"
+    ],
+    "songs": [],
+    "summary": null
+  },
+  {
     "number": 123,
     "slug": "123-forever",
     "title": "Forever",
@@ -492,6 +626,26 @@
     "summary": null
   },
   {
+    "number": 121,
+    "slug": "121-let-everything-that-has-breath",
+    "title": "Let Everything That Has Breath",
+    "date": "2026-08-20",
+    "youtubeId": "eESi3YIhH9s",
+    "kind": "Live",
+    "scripture": [
+      "Psalm 105:1-4",
+      "Psalm 106:1-2"
+    ],
+    "sung": [
+      "Let Everything That Has Breath",
+      "Only for You"
+    ],
+    "songs": [
+      "only-for-you"
+    ],
+    "summary": null
+  },
+  {
     "number": 120,
     "slug": "120-tis-so-sweet-to-trust-in-jesus",
     "title": "'Tis so sweet to trust in Jesus",
@@ -509,6 +663,2063 @@
     "songs": [
       "undivided-heart"
     ],
+    "summary": null
+  },
+  {
+    "number": 119,
+    "slug": "119-grace-and-peace",
+    "title": "Grace and Peace",
+    "date": "2026-08-18",
+    "youtubeId": "r4OTYp4f6f0",
+    "kind": "Live",
+    "scripture": [
+      "1 Thessalonians 5:23-24",
+      "Romans 8:34"
+    ],
+    "sung": [
+      "Great is Thy Faithfulness",
+      "Grace and Peace"
+    ],
+    "songs": [],
+    "summary": null
+  },
+  {
+    "number": 117,
+    "slug": "117-lead-me-to-the-cross",
+    "title": "Lead Me to the Cross",
+    "date": "2026-08-13",
+    "youtubeId": "bQPoCGdskCo",
+    "kind": "Live",
+    "scripture": [
+      "Psalm 30:4-7",
+      "2 Peter 1:2-3"
+    ],
+    "sung": [
+      "Lead Me to the Cross",
+      "Always Forgiven"
+    ],
+    "songs": [
+      "always-forgiven"
+    ],
+    "summary": null
+  },
+  {
+    "number": 116,
+    "slug": "116-o-faithful-god",
+    "title": "O Faithful God",
+    "date": "2026-08-12",
+    "youtubeId": "31uvlZ2aWmU",
+    "kind": "Live",
+    "scripture": [
+      "Hebrews 2:17",
+      "Numbers 6:24-26"
+    ],
+    "sung": [
+      "O Faithful God",
+      "My Savior's Precious Blood"
+    ],
+    "songs": [
+      "my-saviors-precious-blood"
+    ],
+    "summary": null
+  },
+  {
+    "number": 114,
+    "slug": "114-god-is-the-fear-killer",
+    "title": "God is the Fear Killer",
+    "date": "2026-08-04",
+    "youtubeId": "SUr8vzJ05hs",
+    "kind": "Live",
+    "scripture": [
+      "Psalm 126:1-3",
+      "2 Timothy 1:7"
+    ],
+    "sung": [
+      "Jesus Paid It All",
+      "No Longer Slaves"
+    ],
+    "songs": [],
+    "summary": null
+  },
+  {
+    "number": 113,
+    "slug": "113-peace-with-god",
+    "title": "Peace with God",
+    "date": "2026-07-30",
+    "youtubeId": "WVt6jHFfrQE",
+    "kind": "Live",
+    "scripture": [
+      "Romans 5:1-5",
+      "Philippians 4:4-7"
+    ],
+    "sung": [
+      "Christ is Mine Forevermore",
+      "Salvation Belongs to Our God"
+    ],
+    "songs": [],
+    "summary": null
+  },
+  {
+    "number": 112,
+    "slug": "112-what-a-friend",
+    "title": "What a Friend",
+    "date": "2026-07-29",
+    "youtubeId": "DvYzsDv0mTw",
+    "kind": "Live",
+    "scripture": [
+      "John 15:14-15",
+      "Romans 8:38-39"
+    ],
+    "sung": [
+      "What a Friend We Have in Jesus",
+      "His Forever"
+    ],
+    "songs": [],
+    "summary": null
+  },
+  {
+    "number": 111,
+    "slug": "111-some-bright-golden-morning",
+    "title": "Some Bright Golden Morning",
+    "date": "2026-07-28",
+    "youtubeId": "PP6oqTQivPY",
+    "kind": "Live",
+    "scripture": [
+      "Romans 8:22-23",
+      "1 Peter 1:3-5"
+    ],
+    "sung": [
+      "Solid Rock",
+      "Some Bright Golden Morning"
+    ],
+    "songs": [
+      "solid-rock",
+      "some-bright-golden-morning"
+    ],
+    "summary": null
+  },
+  {
+    "number": 110,
+    "slug": "110-the-baptism-of-jesus",
+    "title": "The Baptism of Jesus",
+    "date": "2026-07-22",
+    "youtubeId": "ZO04PNt8aWI",
+    "kind": "Live",
+    "scripture": [
+      "Matthew 3:13-17",
+      "Psalm 24:7-9"
+    ],
+    "sung": [
+      "No Not One",
+      "Behold the Lamb"
+    ],
+    "songs": [
+      "behold-the-lamb"
+    ],
+    "summary": null
+  },
+  {
+    "number": 108,
+    "slug": "108-now-why-this-fear",
+    "title": "Now Why This Fear",
+    "date": "2026-07-16",
+    "youtubeId": "ZQn75jom8aI",
+    "kind": "Live",
+    "scripture": [
+      "Exodus 14:10-15",
+      "2 Timothy 1:7"
+    ],
+    "sung": [
+      "Some Come Through Fire",
+      "Now Why This Fear"
+    ],
+    "songs": [
+      "some-come-through-fire"
+    ],
+    "summary": null
+  },
+  {
+    "number": 107,
+    "slug": "107-are-you-a-godless-christian",
+    "title": "Are You a Godless Christian?",
+    "date": "2026-07-15",
+    "youtubeId": "tBXEP1BSj1o",
+    "kind": "Live",
+    "scripture": [
+      "James 4:13-15",
+      "1 Corinthians 10:31"
+    ],
+    "sung": [
+      "I Want to Wake Up",
+      "Your Grace"
+    ],
+    "songs": [
+      "i-want-to-wake-up"
+    ],
+    "summary": null
+  },
+  {
+    "number": 106,
+    "slug": "106-this-is-my-fathers-world",
+    "title": "This is My Father's World",
+    "date": "2026-07-14",
+    "youtubeId": "-9F08YaZG0M",
+    "kind": "Live",
+    "scripture": [
+      "Hebrews 11:3",
+      "2 Timothy 1:7"
+    ],
+    "sung": [
+      "This is My Father's World",
+      "God Of Wonders"
+    ],
+    "songs": [],
+    "summary": null
+  },
+  {
+    "number": 105,
+    "slug": "105-fight-with-confidence",
+    "title": "Fight With Confidence",
+    "date": "2026-07-09",
+    "youtubeId": "jrxZwwQpe30",
+    "kind": "Live",
+    "scripture": [
+      "Philippians 1:6",
+      "2 Timothy 1:7"
+    ],
+    "sung": [
+      "Great Is Thy Faithfulness",
+      "Completely Done"
+    ],
+    "songs": [],
+    "summary": null
+  },
+  {
+    "number": 104,
+    "slug": "104-good-to-me",
+    "title": "Good to Me",
+    "date": "2026-07-08",
+    "youtubeId": "8belWQ544Dk",
+    "kind": "Live",
+    "scripture": [
+      "Romans 3:21-26",
+      "Romans 8:34"
+    ],
+    "sung": [
+      "Good to Me",
+      "Depth of Mercy"
+    ],
+    "songs": [
+      "depth-of-mercy"
+    ],
+    "summary": null
+  },
+  {
+    "number": 103,
+    "slug": "103-some-come-through-fire",
+    "title": "Some Come Through Fire",
+    "date": "2026-07-07",
+    "youtubeId": "iBAb7zhU0gg",
+    "kind": "Live",
+    "scripture": [
+      "Psalm 66:8-12",
+      "Psalm 63:3-4"
+    ],
+    "sung": [
+      "Some Come Through Fire",
+      "Sooner Count The Stars"
+    ],
+    "songs": [
+      "some-come-through-fire"
+    ],
+    "summary": null
+  },
+  {
+    "number": 102,
+    "slug": "102-salvation-belongs-to-our-god",
+    "title": "Salvation Belongs to Our God",
+    "date": "2026-07-02",
+    "youtubeId": "UQTqoh-yQ4E",
+    "kind": "Live",
+    "scripture": [
+      "Revelation 5:1-12",
+      "Jude 1:24-25"
+    ],
+    "sung": [
+      "The Gathering",
+      "Salvation Belongs to Our God"
+    ],
+    "songs": [
+      "the-gathering"
+    ],
+    "summary": null
+  },
+  {
+    "number": 101,
+    "slug": "101-if-there-were-a-sea-filled-with-my-dreams",
+    "title": "If There Were a Sea Filled with My Dreams",
+    "date": "2026-07-01",
+    "youtubeId": "fvvRh9FCSU0",
+    "kind": "Live",
+    "scripture": [
+      "Galatians 6:7",
+      "Revelation 4:11"
+    ],
+    "sung": [
+      "I Will Offer Up My Life",
+      "The Pearl of Great Price"
+    ],
+    "songs": [
+      "the-pearl-of-great-price"
+    ],
+    "summary": null
+  },
+  {
+    "number": 100,
+    "slug": "100-revive-us-o-lord",
+    "title": "Revive Us, O Lord",
+    "date": "2026-06-30",
+    "youtubeId": "-1xJxEey7XY",
+    "kind": "Live",
+    "scripture": [
+      "Psalm 85:6-13",
+      "Psalm 23:6"
+    ],
+    "sung": [
+      "O For A Thousand Tongues to Sing",
+      "Down to the River"
+    ],
+    "songs": [
+      "o-for-a-thousand-tongues-to-sing"
+    ],
+    "summary": null
+  },
+  {
+    "number": 99,
+    "slug": "99-come-spirit-of-god",
+    "title": "Come Spirit of God",
+    "date": "2026-06-25",
+    "youtubeId": "4vlKzdTXLf8",
+    "kind": "Live",
+    "scripture": [
+      "Acts 2:33-41",
+      "Joel 2:32"
+    ],
+    "sung": [
+      "A Debtor to Mercy Alone",
+      "Come Spirit of God"
+    ],
+    "songs": [
+      "come-spirit-of-god"
+    ],
+    "summary": null
+  },
+  {
+    "number": 98,
+    "slug": "98-the-only-way-the-open-way",
+    "title": "The Only Way, the Open Way",
+    "date": "2026-06-24",
+    "youtubeId": "3UsUc5Ve2NM",
+    "kind": "Live",
+    "scripture": [
+      "John 3:16",
+      "2 Corinthians 5:21"
+    ],
+    "sung": [
+      "Be Thou My Vision",
+      "In Christ Alone"
+    ],
+    "songs": [],
+    "summary": null
+  },
+  {
+    "number": 97,
+    "slug": "97-beach-and-jesus-it-is-well",
+    "title": "Beach and Jesus: It Is Well",
+    "date": "2026-06-23",
+    "youtubeId": "mahavPYXdTw",
+    "kind": "Live",
+    "scripture": [
+      "Acts 10:34-36",
+      "Jude 1:24-25"
+    ],
+    "sung": [
+      "10,000 Reasons",
+      "Peace from the Lord",
+      "It is Well"
+    ],
+    "songs": [],
+    "summary": null
+  },
+  {
+    "number": 93,
+    "slug": "93-pride-the-destroyer-christ-the-redeemer",
+    "title": "Pride the Destroyer, Christ the Redeemer",
+    "date": "2026-06-11",
+    "youtubeId": "lpEQa20CD2E",
+    "kind": "Live",
+    "scripture": [
+      "Psalm 10:4",
+      "Deuteronomy 32:4"
+    ],
+    "sung": [
+      "Grace Alone",
+      "Before My Knees Could Reach the Ground",
+      "His Mercy Is More"
+    ],
+    "songs": [
+      "before-my-knees-could-reach-the-ground"
+    ],
+    "summary": null
+  },
+  {
+    "number": 92,
+    "slug": "92-you-do-nothing",
+    "title": "You. Do. Nothing.",
+    "date": "2026-06-10",
+    "youtubeId": "7OI75YeDP2Q",
+    "kind": "Live",
+    "scripture": [
+      "Jeremiah 14:22",
+      "Psalm 73:25"
+    ],
+    "sung": [
+      "Holy Holy Holy",
+      "Day After Day",
+      "All That Thrills My Soul"
+    ],
+    "songs": [
+      "day-after-day",
+      "all-that-thrills-my-soul"
+    ],
+    "summary": null
+  },
+  {
+    "number": 91,
+    "slug": "91-god-is-a-refuge",
+    "title": "God is a Refuge",
+    "date": "2026-06-09",
+    "youtubeId": "l1K6A-KWf1c",
+    "kind": "Live",
+    "scripture": [
+      "Psalm 62",
+      "Psalm 20:7"
+    ],
+    "sung": [
+      "Shout To The Lord",
+      "The Sparrow",
+      "Solid Rock"
+    ],
+    "songs": [
+      "the-sparrow",
+      "solid-rock"
+    ],
+    "summary": null
+  },
+  {
+    "number": 90,
+    "slug": "90-always-forgiven",
+    "title": "Always Forgiven",
+    "date": "2026-06-03",
+    "youtubeId": "lLrq_ssTQDk",
+    "kind": "Live",
+    "scripture": [
+      "Galatians 5:2",
+      "2 Timothy 1:7"
+    ],
+    "sung": [
+      "Nothing but the Blood",
+      "Always Forgiven",
+      "Jesus Paid It All"
+    ],
+    "songs": [
+      "always-forgiven"
+    ],
+    "summary": null
+  },
+  {
+    "number": 89,
+    "slug": "89-what-a-friend-we-have-in-jesus",
+    "title": "What a Friend We Have in Jesus",
+    "date": "2026-06-02",
+    "youtubeId": "12h2CyOQdVY",
+    "kind": "Live",
+    "scripture": [
+      "Mark 10:52",
+      "2 Corinthians 5:21"
+    ],
+    "sung": [
+      "What a Friend We Have in Jesus",
+      "Undying Love",
+      "Forever"
+    ],
+    "songs": [
+      "undying-love",
+      "forever"
+    ],
+    "summary": null
+  },
+  {
+    "number": 88,
+    "slug": "88-his-forever",
+    "title": "His Forever",
+    "date": "2026-05-27",
+    "youtubeId": "gFp8BIF_WdE",
+    "kind": "Live",
+    "scripture": [
+      "1 John 2:1-6",
+      "John 10:27"
+    ],
+    "sung": [
+      "His Forever",
+      "Come You Saints",
+      "His Mercy is More"
+    ],
+    "songs": [
+      "come-you-saints"
+    ],
+    "summary": null
+  },
+  {
+    "number": 87,
+    "slug": "87-standing-on-the-rock",
+    "title": "Standing on the Rock",
+    "date": "2026-05-26",
+    "youtubeId": "8uZinPIDMHI",
+    "kind": "Live",
+    "scripture": [
+      "Philippians 4:4-7",
+      "Philippians 4:8-9"
+    ],
+    "sung": [
+      "Rock of Ages",
+      "Rejoice",
+      "Plead For Me"
+    ],
+    "songs": [
+      "plead-for-me"
+    ],
+    "summary": null
+  },
+  {
+    "number": 85,
+    "slug": "85-absent-from-flesh",
+    "title": "Absent from Flesh",
+    "date": "2026-05-21",
+    "youtubeId": "k5pIvYIWVaY",
+    "kind": "Live",
+    "scripture": [
+      "John 21:4-7",
+      "Matthew 28:18-20"
+    ],
+    "sung": [
+      "Absent from Flesh",
+      "Only for You",
+      "We Are Thankful"
+    ],
+    "songs": [
+      "only-for-you"
+    ],
+    "summary": null
+  },
+  {
+    "number": 84,
+    "slug": "84-how-awesome-is-your-name",
+    "title": "How Awesome is Your Name",
+    "date": "2026-05-20",
+    "youtubeId": "rjbypjkaG40",
+    "kind": "Live",
+    "scripture": [
+      "Philippians 1:27",
+      "2 Peter 1:3"
+    ],
+    "sung": [
+      "Behold the Lamb",
+      "I Want to Wake Up",
+      "In the Presence"
+    ],
+    "songs": [
+      "behold-the-lamb",
+      "i-want-to-wake-up"
+    ],
+    "summary": null
+  },
+  {
+    "number": 83,
+    "slug": "83-everything-loss-or-surpassing-worth",
+    "title": "Everything Loss or Surpassing Worth?",
+    "date": "2026-05-19",
+    "youtubeId": "unFrk9EcZxg",
+    "kind": "Live",
+    "scripture": [
+      "Philippians 3:7-8",
+      "Proverbs 21:21"
+    ],
+    "sung": [
+      "Lead Me To The Cross",
+      "Oh The Deep",
+      "I Will Offer Up My Life"
+    ],
+    "songs": [
+      "oh-the-deep"
+    ],
+    "summary": null
+  },
+  {
+    "number": 81,
+    "slug": "81-learn-not-the-way-of-nations",
+    "title": "Learn Not the Way of Nations",
+    "date": "2026-05-14",
+    "youtubeId": "kmwEkS-SzP8",
+    "kind": "Live",
+    "scripture": [
+      "Jeremiah 10:2-3",
+      "2 Timothy 1:7"
+    ],
+    "sung": [
+      "In the Beginning",
+      "Gonna Trust in God",
+      "Solid Rock"
+    ],
+    "songs": [
+      "in-the-beginning",
+      "solid-rock"
+    ],
+    "summary": null
+  },
+  {
+    "number": 80,
+    "slug": "80-rock-of-ages",
+    "title": "Rock of Ages",
+    "date": "2026-05-13",
+    "youtubeId": "-8HY9yl9yyo",
+    "kind": "Live",
+    "scripture": [
+      "Romans 6:1-4",
+      "Philippians 1:6"
+    ],
+    "sung": [
+      "Rock of Ages",
+      "Have Mercy on Me",
+      "Always Forgiven"
+    ],
+    "songs": [
+      "always-forgiven"
+    ],
+    "summary": null
+  },
+  {
+    "number": 79,
+    "slug": "79-philip-and-the-eunuch",
+    "title": "Philip and the Eunuch",
+    "date": "2026-05-12",
+    "youtubeId": "BhoELHxesAU",
+    "kind": "Live",
+    "scripture": [
+      "Acts 8:32-35",
+      "Isaiah 56:3-5"
+    ],
+    "sung": [
+      "O For A Thousand Tongues",
+      "Glorious Day",
+      "Flesh and Blood"
+    ],
+    "songs": [
+      "flesh-and-blood"
+    ],
+    "summary": null
+  },
+  {
+    "number": 77,
+    "slug": "77-the-pearl-of-great-price",
+    "title": "The Pearl Of Great Price",
+    "date": "2026-05-07",
+    "youtubeId": "VU5k0mOBHlk",
+    "kind": "Live",
+    "scripture": [
+      "Psalm 63:1-3",
+      "Numbers 6:24-26"
+    ],
+    "sung": [
+      "Day After Day",
+      "Lord I Need You",
+      "The Pearl Of Great Price"
+    ],
+    "songs": [
+      "day-after-day",
+      "the-pearl-of-great-price"
+    ],
+    "summary": null
+  },
+  {
+    "number": 76,
+    "slug": "76-here-with-christ",
+    "title": "Here With Christ",
+    "date": "2026-05-06",
+    "youtubeId": "Sh433vAzj9s",
+    "kind": "Live",
+    "scripture": [
+      "Job 9:32-35",
+      "1 Timothy 2:5"
+    ],
+    "sung": [
+      "Lord Most High",
+      "Here With Christ",
+      "The Lord Is"
+    ],
+    "songs": [
+      "here-with-christ"
+    ],
+    "summary": null
+  },
+  {
+    "number": 75,
+    "slug": "75-as-the-deer",
+    "title": "As the Deer",
+    "date": "2026-05-05",
+    "youtubeId": "33D3UtjD_uo",
+    "kind": "Live",
+    "scripture": [
+      "Psalm 130",
+      "Psalm 42:11"
+    ],
+    "sung": [
+      "As the Deer",
+      "Out of the Depths",
+      "The Sparrow"
+    ],
+    "songs": [
+      "the-sparrow"
+    ],
+    "summary": null
+  },
+  {
+    "number": 73,
+    "slug": "73-shine-into-our-night",
+    "title": "Shine Into Our Night",
+    "date": "2026-04-30",
+    "youtubeId": "lCrp-7huE0s",
+    "kind": "Live",
+    "scripture": [
+      "Hebrews 12:2",
+      "Galatians 1:3-5"
+    ],
+    "sung": [
+      "Open the Eyes of My Heart",
+      "Shine Into Our Night",
+      "Oh to See You"
+    ],
+    "songs": [
+      "oh-to-see-you"
+    ],
+    "summary": null
+  },
+  {
+    "number": 72,
+    "slug": "72-we-are-thankful",
+    "title": "We Are Thankful",
+    "date": "2026-04-29",
+    "youtubeId": "oRz-fHewE6Y",
+    "kind": "Live",
+    "scripture": [
+      "1 Thessalonians 5:14-24",
+      "1 Peter 5:6-11"
+    ],
+    "sung": [
+      "Grace Alone",
+      "We Are Thankful",
+      "His Mercy is More"
+    ],
+    "songs": [],
+    "summary": null
+  },
+  {
+    "number": 71,
+    "slug": "71-sing-your-mercies-new",
+    "title": "Sing Your Mercies New",
+    "date": "2026-04-28",
+    "youtubeId": "4cqZqnn6ZJw",
+    "kind": "Live",
+    "scripture": [
+      "Jeremiah 31:31-34",
+      "Joel 2:28"
+    ],
+    "sung": [
+      "Come Praise and Glorify",
+      "Sing Your Mercies New",
+      "Completely Done"
+    ],
+    "songs": [
+      "sing-your-mercies-new"
+    ],
+    "summary": null
+  },
+  {
+    "number": 69,
+    "slug": "69-the-pearl",
+    "title": "The Pearl",
+    "date": "2026-04-23",
+    "youtubeId": "QexshyZHgcM",
+    "kind": "Live",
+    "scripture": [
+      "Colossians 1:15-18",
+      "1 Timothy 1:17"
+    ],
+    "sung": [
+      "Be Thou My Vision",
+      "The Pearl of Great Price",
+      "All Glory Be to Christ"
+    ],
+    "songs": [
+      "the-pearl-of-great-price"
+    ],
+    "summary": null
+  },
+  {
+    "number": 68,
+    "slug": "68-i-want-to-wake-up",
+    "title": "I Want To Wake Up",
+    "date": "2026-04-22",
+    "youtubeId": "iygaZ1KGUq4",
+    "kind": "Live",
+    "scripture": [
+      "John 20:14-16",
+      "John 10:27-30"
+    ],
+    "sung": [
+      "I Want To Wake Up",
+      "We Sing Your Mercies",
+      "Solid Rock"
+    ],
+    "songs": [
+      "i-want-to-wake-up",
+      "solid-rock"
+    ],
+    "summary": null
+  },
+  {
+    "number": 67,
+    "slug": "67-the-sparrow",
+    "title": "The Sparrow",
+    "date": "2026-04-21",
+    "youtubeId": "0ogSsnU_uIs",
+    "kind": "Live",
+    "scripture": [
+      "Matthew 28:16-20",
+      "2 Peter 1:2-3"
+    ],
+    "sung": [
+      "Oceans",
+      "The Sparrow",
+      "Yet Not I But Through Christ"
+    ],
+    "songs": [
+      "the-sparrow"
+    ],
+    "summary": null
+  },
+  {
+    "number": 64,
+    "slug": "64-plead-for-me",
+    "title": "Plead For Me",
+    "date": "2026-04-09",
+    "youtubeId": "8BODK_D0zp0",
+    "kind": "Live",
+    "scripture": [
+      "Ephesians 2:8-9",
+      "Romans 8:34-35"
+    ],
+    "sung": [
+      "Plead For Me",
+      "Your Grace",
+      "Come You Saints"
+    ],
+    "songs": [
+      "plead-for-me",
+      "come-you-saints"
+    ],
+    "summary": null
+  },
+  {
+    "number": 63,
+    "slug": "63-in-you-is-mercy",
+    "title": "In You Is Mercy",
+    "date": "2026-04-08",
+    "youtubeId": "KSnNsI5d-dA",
+    "kind": "Live",
+    "scripture": [
+      "Psalm 23:6",
+      "Jude 1:24-25"
+    ],
+    "sung": [
+      "My Soul Will Wait",
+      "In You Is Mercy",
+      "The Wonderful Cross"
+    ],
+    "songs": [
+      "in-you-is-mercy"
+    ],
+    "summary": null
+  },
+  {
+    "number": 61,
+    "slug": "61-behold-the-lamb",
+    "title": "Behold the Lamb",
+    "date": "2026-04-02",
+    "youtubeId": "--Z0KUXqOa4",
+    "kind": "Live",
+    "scripture": [
+      "Luke 22:7-20",
+      "John 1:29-33"
+    ],
+    "sung": [
+      "No Not One",
+      "Behold the Lamb",
+      "Jesus Thank You"
+    ],
+    "songs": [
+      "behold-the-lamb"
+    ],
+    "summary": null
+  },
+  {
+    "number": 60,
+    "slug": "60-oh-the-deep",
+    "title": "Oh The Deep",
+    "date": "2026-04-01",
+    "youtubeId": "Drsjp1djBGc",
+    "kind": "Live",
+    "scripture": [
+      "Luke 22:3-4",
+      "2 Corinthians 5:21"
+    ],
+    "sung": [
+      "Oh The Deep",
+      "Before My Knees Could Reach the Ground",
+      "When I Survey"
+    ],
+    "songs": [
+      "oh-the-deep",
+      "before-my-knees-could-reach-the-ground"
+    ],
+    "summary": null
+  },
+  {
+    "number": 59,
+    "slug": "59-there-is-a-day",
+    "title": "There Is A Day",
+    "date": "2026-03-31",
+    "youtubeId": "J3Cqm8311bU",
+    "kind": "Live",
+    "scripture": [
+      "Matthew 24:24-27",
+      "Revelation 22:17"
+    ],
+    "sung": [
+      "King of Kings",
+      "Time Keeps Slippin Away",
+      "There Is A Day"
+    ],
+    "songs": [
+      "time-keeps-slippin-away"
+    ],
+    "summary": null
+  },
+  {
+    "number": 57,
+    "slug": "57-come-thou-fount",
+    "title": "Come Thou Fount",
+    "date": "2026-03-26",
+    "youtubeId": "q7JJ__2aEks",
+    "kind": "Live",
+    "scripture": [
+      "Colossians 1:19-20",
+      "1 Thessalonians 5:23-24"
+    ],
+    "sung": [
+      "Come Thou Fount",
+      "Always Forgiven",
+      "Time Keeps Slippin Away"
+    ],
+    "songs": [
+      "always-forgiven",
+      "time-keeps-slippin-away"
+    ],
+    "summary": null
+  },
+  {
+    "number": 56,
+    "slug": "56-sooner-count-the-stars",
+    "title": "Sooner Count The Stars",
+    "date": "2026-03-25",
+    "youtubeId": "3zK5aTPTiH0",
+    "kind": "Live",
+    "scripture": [
+      "Colossians 1:19",
+      "Hebrews 1:1-3"
+    ],
+    "sung": [
+      "Sooner Count The Stars",
+      "Greater Than We Can Imagine",
+      "Behold The Lamb"
+    ],
+    "songs": [
+      "behold-the-lamb"
+    ],
+    "summary": null
+  },
+  {
+    "number": 55,
+    "slug": "55-jesus-paid-it-all",
+    "title": "Jesus Paid It All",
+    "date": "2026-03-24",
+    "youtubeId": "1Ty93POqPjM",
+    "kind": "Live",
+    "scripture": [
+      "Colossians 1:18-20",
+      "John 16:33"
+    ],
+    "sung": [
+      "Jesus Paid It All",
+      "In the Beginning",
+      "Christ is Mine Forevermore"
+    ],
+    "songs": [
+      "in-the-beginning"
+    ],
+    "summary": null
+  },
+  {
+    "number": 54,
+    "slug": "54-ill-fly-away",
+    "title": "I'll Fly Away",
+    "date": "2026-03-23",
+    "youtubeId": "k85Ni6r8RCs",
+    "kind": "Live",
+    "scripture": [
+      "Colossians 1:18",
+      "Romans 8:38-39"
+    ],
+    "sung": [
+      "I'll Fly Away",
+      "The Armor",
+      "In Christ Alone"
+    ],
+    "songs": [
+      "the-armor"
+    ],
+    "summary": null
+  },
+  {
+    "number": 53,
+    "slug": "53-praise-to-the-lord",
+    "title": "Praise to the Lord",
+    "date": "2026-03-20",
+    "youtubeId": "32JcFpjpFz4",
+    "kind": "Live",
+    "scripture": [
+      "Colossians 1:17",
+      "John 1:1-5"
+    ],
+    "sung": [
+      "Praise to the Lord",
+      "Have You Been to Jesus",
+      "Stand In Awe"
+    ],
+    "songs": [
+      "have-you-been-to-jesus"
+    ],
+    "summary": null
+  },
+  {
+    "number": 52,
+    "slug": "52-all-creatures-of-our-god-and-king",
+    "title": "All Creatures of Our God and King",
+    "date": "2026-03-19",
+    "youtubeId": "LD-FkTeclqs",
+    "kind": "Live",
+    "scripture": [
+      "Colossians 1:16",
+      "Jude 1:24-25"
+    ],
+    "sung": [
+      "All Creatures of Our God and King",
+      "Let My Words Be Few",
+      "Come Behold"
+    ],
+    "songs": [
+      "all-creatures-of-our-god-and-king"
+    ],
+    "summary": null
+  },
+  {
+    "number": 51,
+    "slug": "51-to-know-you",
+    "title": "To Know You",
+    "date": "2026-03-18",
+    "youtubeId": "iGTmVwqXHHg",
+    "kind": "Live",
+    "scripture": [
+      "Colossians 1:15",
+      "2 Corinthians 3:17-18"
+    ],
+    "sung": [
+      "Be Thou My Vision",
+      "For His Glory and My Good",
+      "To Know You"
+    ],
+    "songs": [
+      "to-know-you"
+    ],
+    "summary": null
+  },
+  {
+    "number": 50,
+    "slug": "50-oh-to-see-you",
+    "title": "Oh to See You",
+    "date": "2026-03-17",
+    "youtubeId": "acnsgAa6IlU",
+    "kind": "Live",
+    "scripture": [
+      "Colossians 1:15",
+      "1 Corinthians 13:12"
+    ],
+    "sung": [
+      "Glorious Christ",
+      "Oh to See You",
+      "How Great is Our God"
+    ],
+    "songs": [
+      "oh-to-see-you"
+    ],
+    "summary": null
+  },
+  {
+    "number": 49,
+    "slug": "49-the-gathering",
+    "title": "The Gathering",
+    "date": "2026-03-13",
+    "youtubeId": "g3SwbgALNTo",
+    "kind": "Live",
+    "scripture": [
+      "Romans 10:13",
+      "Matthew 11:28-30"
+    ],
+    "sung": [
+      "Inside Out",
+      "The Gathering",
+      "Mighty To Save"
+    ],
+    "songs": [
+      "the-gathering"
+    ],
+    "summary": null
+  },
+  {
+    "number": 48,
+    "slug": "48-in-you-is-mercy",
+    "title": "In You Is Mercy",
+    "date": "2026-03-12",
+    "youtubeId": "gYnXrIlHLr4",
+    "kind": "Live",
+    "scripture": [
+      "Romans 10:9-13",
+      "1 John 1:8-9"
+    ],
+    "sung": [
+      "This I Believe",
+      "In You Is Mercy",
+      "His Mercy Is More"
+    ],
+    "songs": [
+      "in-you-is-mercy"
+    ],
+    "summary": null
+  },
+  {
+    "number": 47,
+    "slug": "47-before-my-knees-could-reach-the-ground",
+    "title": "Before My Knees Could Reach the Ground",
+    "date": "2026-03-11",
+    "youtubeId": "CIeiO9j2-7M",
+    "kind": "Live",
+    "scripture": [
+      "Romans 5:8-11",
+      "Psalm 25:8-9"
+    ],
+    "sung": [
+      "Jesus Thank You",
+      "Before My Knees Could Reach the Ground",
+      "All I Have Is Christ"
+    ],
+    "songs": [
+      "before-my-knees-could-reach-the-ground"
+    ],
+    "summary": null
+  },
+  {
+    "number": 46,
+    "slug": "46-undying-love",
+    "title": "Undying Love",
+    "date": "2026-03-10",
+    "youtubeId": "2a6gIl8-JBI",
+    "kind": "Live",
+    "scripture": [
+      "Romans 6:20-23",
+      "Isaiah 53:6"
+    ],
+    "sung": [
+      "Death Was Arrested",
+      "Undying Love",
+      "Glorious Day"
+    ],
+    "songs": [
+      "undying-love"
+    ],
+    "summary": null
+  },
+  {
+    "number": 45,
+    "slug": "45-always-forgiven",
+    "title": "Always Forgiven",
+    "date": "2026-03-09",
+    "youtubeId": "IIYucL4lxvo",
+    "kind": "Live",
+    "scripture": [
+      "Romans 3:23-25",
+      "Romans 10:11-13"
+    ],
+    "sung": [
+      "Grace Alone",
+      "Always Forgiven",
+      "I’m Forgiven"
+    ],
+    "songs": [
+      "always-forgiven"
+    ],
+    "summary": null
+  },
+  {
+    "number": 44,
+    "slug": "44-o-for-a-thousand-tongues",
+    "title": "O For A Thousand Tongues",
+    "date": "2026-03-06",
+    "youtubeId": "cnO1HtlZVtM",
+    "kind": "Live",
+    "scripture": [
+      "1 Corinthians 13:12",
+      "Romans 5:2-5"
+    ],
+    "sung": [
+      "O For A Thousand Tongues",
+      "Almost Home",
+      "Some Bright Golden Morning"
+    ],
+    "songs": [
+      "some-bright-golden-morning"
+    ],
+    "summary": null
+  },
+  {
+    "number": 43,
+    "slug": "43-at-the-foot-of-the-cross",
+    "title": "At the Foot of the Cross",
+    "date": "2026-03-05",
+    "youtubeId": "WCWHbiHnCEo",
+    "kind": "Live",
+    "scripture": [
+      "1 Corinthians 2:2-5",
+      "Romans 8:38-39"
+    ],
+    "sung": [
+      "At the Foot of the Cross",
+      "Undivided Heart",
+      "Only A Holy God"
+    ],
+    "songs": [
+      "undivided-heart"
+    ],
+    "summary": null
+  },
+  {
+    "number": 42,
+    "slug": "42-no-not-one",
+    "title": "No Not One",
+    "date": "2026-03-04",
+    "youtubeId": "i5kaAszT0uc",
+    "kind": "Live",
+    "scripture": [
+      "Proverbs 27:17",
+      "Romans 6:8-10"
+    ],
+    "sung": [
+      "No Not One",
+      "Not Backing Down",
+      "Shout to The Lord"
+    ],
+    "songs": [
+      "not-backing-down"
+    ],
+    "summary": null
+  },
+  {
+    "number": 41,
+    "slug": "41-in-the-beginning",
+    "title": "In the Beginning",
+    "date": "2026-03-03",
+    "youtubeId": "Jst97Ib0pAk",
+    "kind": "Live",
+    "scripture": [
+      "2 Corinthians 5:6-10",
+      "1 Corinthians 13:12"
+    ],
+    "sung": [
+      "In the Beginning",
+      "Absent from Flesh",
+      "Soon and Very Soon"
+    ],
+    "songs": [
+      "in-the-beginning"
+    ],
+    "summary": null
+  },
+  {
+    "number": 40,
+    "slug": "40-amazing-grace",
+    "title": "Amazing Grace",
+    "date": "2026-03-02",
+    "youtubeId": "Db1gqJFBk3w",
+    "kind": "Live",
+    "scripture": [
+      "Galatians 2:9-10",
+      "2 Peter 1:2-3"
+    ],
+    "sung": [
+      "Amazing Grace",
+      "Your Great Renown",
+      "Sovereign Over Us"
+    ],
+    "songs": [],
+    "summary": null
+  },
+  {
+    "number": 39,
+    "slug": "39-alas-and-did-my-savior-bleed",
+    "title": "Alas and Did My Savior Bleed",
+    "date": "2026-02-27",
+    "youtubeId": "qMmrxgCeeIc",
+    "kind": "Live",
+    "scripture": [
+      "Revelation 22:12-16",
+      "Matthew 28:18-20"
+    ],
+    "sung": [
+      "Alas and Did My Savior Bleed",
+      "My Savior's Precious Blood",
+      "Beautiful Savior"
+    ],
+    "songs": [
+      "my-saviors-precious-blood"
+    ],
+    "summary": null
+  },
+  {
+    "number": 38,
+    "slug": "38-the-prodigal",
+    "title": "The Prodigal",
+    "date": "2026-02-26",
+    "youtubeId": "RbcikDFD4Uc",
+    "kind": "Live",
+    "scripture": [
+      "Luke 15:11-24",
+      "Jude 1:24-25"
+    ],
+    "sung": [
+      "The Prodigal",
+      "Before My Knees Could Reach The Ground",
+      "Jesus Thank You"
+    ],
+    "songs": [
+      "the-prodigal",
+      "before-my-knees-could-reach-the-ground"
+    ],
+    "summary": null
+  },
+  {
+    "number": 36,
+    "slug": "36-come-you-saints",
+    "title": "Come You Saints",
+    "date": "2026-02-24",
+    "youtubeId": "1-UHhTZGR1c",
+    "kind": "Live",
+    "scripture": [
+      "Psalm 118:14-18",
+      "1 Thessalonians 5:23-24"
+    ],
+    "sung": [
+      "King Of My Heart",
+      "For Your Glory Alone",
+      "Come You Saints"
+    ],
+    "songs": [
+      "come-you-saints"
+    ],
+    "summary": null
+  },
+  {
+    "number": 35,
+    "slug": "35-let-my-words-be-few",
+    "title": "Let My Words Be Few",
+    "date": "2026-02-23",
+    "youtubeId": "L-pOJu6DI5o",
+    "kind": "Live",
+    "scripture": [
+      "Isaiah 6:1-7",
+      "Revelation 5:13-14"
+    ],
+    "sung": [
+      "Let My Words Be Few",
+      "Only You",
+      "Come Behold the Wondrous Mystery"
+    ],
+    "songs": [
+      "only-you"
+    ],
+    "summary": null
+  },
+  {
+    "number": 34,
+    "slug": "34-oh-to-see-you",
+    "title": "Oh To See You",
+    "date": "2026-02-20",
+    "youtubeId": "Md9px-wF2yQ",
+    "kind": "Live",
+    "scripture": [
+      "Hebrews 1:3-4",
+      "Revelation 19:11-13"
+    ],
+    "sung": [
+      "In Christ Alone",
+      "Oh To See You",
+      "Revelation Song"
+    ],
+    "songs": [
+      "oh-to-see-you"
+    ],
+    "summary": null
+  },
+  {
+    "number": 33,
+    "slug": "33-holy-holy-holy",
+    "title": "Holy, Holy, Holy",
+    "date": "2026-02-19",
+    "youtubeId": "HP875PEb-Uc",
+    "kind": "Live",
+    "scripture": [
+      "1 Peter 1:10-12",
+      "Revelation 22:17"
+    ],
+    "sung": [
+      "Holy, Holy, Holy",
+      "Greater than We Can Imagine",
+      "Time Keeps Slippin' Away"
+    ],
+    "songs": [
+      "time-keeps-slippin-away"
+    ],
+    "summary": null
+  },
+  {
+    "number": 32,
+    "slug": "32-great-is-thy-faithfulness",
+    "title": "Great is Thy Faithfulness",
+    "date": "2026-02-18",
+    "youtubeId": "5Nl9pw_HK-E",
+    "kind": "Live",
+    "scripture": [
+      "Proverbs 3:5-8",
+      "Ephesians 1:3-6"
+    ],
+    "sung": [
+      "Great is Thy Faithfulness",
+      "The Sparrow",
+      "To You O Lord"
+    ],
+    "songs": [
+      "the-sparrow"
+    ],
+    "summary": null
+  },
+  {
+    "number": 31,
+    "slug": "31-i-want-to-wake-up",
+    "title": "I Want to Wake Up",
+    "date": "2026-02-17",
+    "youtubeId": "Iyk-ziXmsbc",
+    "kind": "Live",
+    "scripture": [
+      "Psalm 48:9-11",
+      "Romans 16:25-27"
+    ],
+    "sung": [
+      "I Want To Wake Up",
+      "Amazing Grace",
+      "In The Presence"
+    ],
+    "songs": [
+      "i-want-to-wake-up"
+    ],
+    "summary": null
+  },
+  {
+    "number": 30,
+    "slug": "30-come-thou-fount",
+    "title": "Come Thou Fount",
+    "date": "2026-02-13",
+    "youtubeId": "AY9w4ED-5pA",
+    "kind": "Live",
+    "scripture": [
+      "Micah 7:18-19",
+      "Matthew 11:28-30"
+    ],
+    "sung": [
+      "Come Thou Fount",
+      "Have You Been To Jesus",
+      "His Mercy Is More"
+    ],
+    "songs": [
+      "have-you-been-to-jesus"
+    ],
+    "summary": null
+  },
+  {
+    "number": 29,
+    "slug": "29-be-thou-my-vision",
+    "title": "Be Thou My Vision",
+    "date": "2026-02-12",
+    "youtubeId": "0qXQkY2BZA4",
+    "kind": "Live",
+    "scripture": [
+      "Isaiah 53:1-6",
+      "2 Corinthians 13:14"
+    ],
+    "sung": [
+      "Be Thou My Vision",
+      "Isaiah 53",
+      "The Glory of the Cross"
+    ],
+    "songs": [
+      "isaiah-53"
+    ],
+    "summary": null
+  },
+  {
+    "number": 28,
+    "slug": "28-god-of-wonders",
+    "title": "God Of Wonders",
+    "date": "2026-02-11",
+    "youtubeId": "r_xjCbDv2q8",
+    "kind": "Live",
+    "scripture": [
+      "John 1:1-5",
+      "Psalm 73:23-26"
+    ],
+    "sung": [
+      "God Of Wonders",
+      "Behold the Lamb",
+      "King of Kings"
+    ],
+    "songs": [
+      "behold-the-lamb"
+    ],
+    "summary": null
+  },
+  {
+    "number": 27,
+    "slug": "27-o-for-a-thousand-tongues-to-sing",
+    "title": "O For A Thousand Tongues to Sing",
+    "date": "2026-02-10",
+    "youtubeId": "YJohq0V1gWU",
+    "kind": "Live",
+    "scripture": [
+      "Psalm 50:7-15",
+      "Revelation 1:5-6"
+    ],
+    "sung": [
+      "O For A Thousand Tongues to Sing",
+      "The Heart of Worship",
+      "Your Beauty and Your Majesty"
+    ],
+    "songs": [
+      "o-for-a-thousand-tongues-to-sing",
+      "your-beauty-and-your-majesty"
+    ],
+    "summary": null
+  },
+  {
+    "number": 26,
+    "slug": "26-all-creatures-of-our-god-and-king",
+    "title": "All Creatures of Our God and King",
+    "date": "2026-02-09",
+    "youtubeId": "4rfVPK1Zb50",
+    "kind": "Live",
+    "scripture": [
+      "Psalm 19:1-2",
+      "Psalm 121:1-3"
+    ],
+    "sung": [
+      "All Creatures of Our God and King",
+      "Sooner Count The Stars",
+      "Here I Am To Worship"
+    ],
+    "songs": [
+      "all-creatures-of-our-god-and-king"
+    ],
+    "summary": null
+  },
+  {
+    "number": 25,
+    "slug": "25-holy-holy-holy",
+    "title": "Holy, Holy, Holy",
+    "date": "2026-02-06",
+    "youtubeId": "L3kmPYd1AuA",
+    "kind": "Live",
+    "scripture": [
+      "Isaiah 55:8-9",
+      "2 Corinthians 5:21"
+    ],
+    "sung": [
+      "Holy, Holy, Holy",
+      "Indescribable",
+      "Flesh and Blood"
+    ],
+    "songs": [
+      "flesh-and-blood"
+    ],
+    "summary": null
+  },
+  {
+    "number": 24,
+    "slug": "24-my-jesus-i-love-thee",
+    "title": "My Jesus I Love Thee",
+    "date": "2026-02-05",
+    "youtubeId": "xxTQZXCv-6k",
+    "kind": "Live",
+    "scripture": [
+      "Matthew 22:37-38",
+      "Galatians 1:3-5"
+    ],
+    "sung": [
+      "My Jesus I Love Thee",
+      "Come Spirit of God",
+      "As The Deer"
+    ],
+    "songs": [
+      "come-spirit-of-god"
+    ],
+    "summary": null
+  },
+  {
+    "number": 23,
+    "slug": "23-how-deep-the-fathers-love",
+    "title": "How Deep the Father’s Love",
+    "date": "2026-02-04",
+    "youtubeId": "2drslVKm0as",
+    "kind": "Live",
+    "scripture": [
+      "Romans 8:31-37",
+      "Romans 8:38-39"
+    ],
+    "sung": [
+      "All That Thrills My Soul",
+      "How Deep the Father’s Love"
+    ],
+    "songs": [
+      "all-that-thrills-my-soul"
+    ],
+    "summary": null
+  },
+  {
+    "number": 22,
+    "slug": "22-oh-the-wonderful-cross",
+    "title": "Oh the Wonderful Cross",
+    "date": "2026-02-03",
+    "youtubeId": "B4txVyO0mHU",
+    "kind": "Live",
+    "scripture": [
+      "Philippians 1:21-25",
+      "Jude 1:24-25"
+    ],
+    "sung": [
+      "I Will Offer Up My Life",
+      "Not Backing Down",
+      "Oh the Wonderful Cross"
+    ],
+    "songs": [
+      "not-backing-down"
+    ],
+    "summary": null
+  },
+  {
+    "number": 21,
+    "slug": "21-a-love-like-no-other",
+    "title": "A Love Like No Other",
+    "date": "2026-02-02",
+    "youtubeId": "AFrp3Bi4kqA",
+    "kind": "Live",
+    "scripture": [
+      "1 John 3:1-3",
+      "2 Peter 1:2-3"
+    ],
+    "sung": [
+      "Stand in Awe",
+      "In You Is Mercy",
+      "I Will Glory in My Redeemer"
+    ],
+    "songs": [
+      "in-you-is-mercy"
+    ],
+    "summary": null
+  },
+  {
+    "number": 20,
+    "slug": "20-the-better-temple",
+    "title": "The Better Temple",
+    "date": "2026-01-30",
+    "youtubeId": "sSmu9oGoCG4",
+    "kind": "Live",
+    "scripture": [
+      "2 Chronicles 7:3",
+      "Psalm 84:10-12"
+    ],
+    "sung": [
+      "House of the Lord",
+      "Lord Let Your Glory Fall",
+      "Better is One Day"
+    ],
+    "songs": [
+      "house-of-the-lord"
+    ],
+    "summary": null
+  },
+  {
+    "number": 19,
+    "slug": "19-there-must-be-blood",
+    "title": "There Must Be Blood",
+    "date": "2026-01-29",
+    "youtubeId": "nBP5KRIVpMU",
+    "kind": "Live",
+    "scripture": [
+      "Hebrews 9:22",
+      "Revelation 1:5-6"
+    ],
+    "sung": [
+      "There Is A Fountain",
+      "I’m Forgiven",
+      "His Glory and My Good"
+    ],
+    "songs": [],
+    "summary": null
+  },
+  {
+    "number": 18,
+    "slug": "18-worship-is-warfare-18",
+    "title": "Worship Is Warfare #18",
+    "date": "2026-01-28",
+    "youtubeId": "Pt7uKD-QpFI",
+    "kind": "Live",
+    "scripture": [
+      "Philippians 1:6",
+      "Romans 15:13"
+    ],
+    "sung": [
+      "Blessed Be Your Name",
+      "Completely Done"
+    ],
+    "songs": [],
+    "summary": null
+  },
+  {
+    "number": 17,
+    "slug": "17-worship-is-warfare-17",
+    "title": "Worship Is Warfare #17",
+    "date": "2026-01-27",
+    "youtubeId": "_bAMTuEmppQ",
+    "kind": "Live",
+    "scripture": [
+      "John 16:33",
+      "Hebrews 12:2"
+    ],
+    "sung": [],
+    "songs": [],
+    "summary": null
+  },
+  {
+    "number": 16,
+    "slug": "16-worship-is-warfare-16",
+    "title": "Worship Is Warfare #16",
+    "date": "2026-01-26",
+    "youtubeId": "KtHwQkT-G3g",
+    "kind": "Live",
+    "scripture": [
+      "Colossians 2:13-14",
+      "Romans 16:25-27"
+    ],
+    "sung": [
+      "The Old Rugged Cross",
+      "Always Forgiven",
+      "Jesus Thank You"
+    ],
+    "songs": [
+      "always-forgiven"
+    ],
+    "summary": null
+  },
+  {
+    "number": 15,
+    "slug": "15-worship-is-warfare-15",
+    "title": "Worship Is Warfare #15",
+    "date": "2026-01-23",
+    "youtubeId": "UBJf5bvBRsY",
+    "kind": "Live",
+    "scripture": [
+      "Philippians 3:20-21",
+      "Revelation 22:17-21"
+    ],
+    "sung": [
+      "I’ll Fly Away",
+      "Time Keeps Slippin Away",
+      "There Is A Day"
+    ],
+    "songs": [
+      "time-keeps-slippin-away"
+    ],
+    "summary": null
+  },
+  {
+    "number": 14,
+    "slug": "14-worship-is-warfare-14",
+    "title": "Worship Is Warfare #14",
+    "date": "2026-01-22",
+    "youtubeId": "wdSR7fr2Asc",
+    "kind": "Live",
+    "scripture": [
+      "Ephesians 1:7-8",
+      "Numbers 6:24-26"
+    ],
+    "sung": [
+      "A Debtor to Mercy Alone",
+      "Sing Your Mercies New",
+      "Death Was Arrested"
+    ],
+    "songs": [
+      "sing-your-mercies-new"
+    ],
+    "summary": null
+  },
+  {
+    "number": 13,
+    "slug": "13-worship-is-warfare-13",
+    "title": "Worship Is Warfare #13",
+    "date": "2026-01-21",
+    "youtubeId": "JCli0CLHUxc",
+    "kind": "Live",
+    "scripture": [
+      "Psalm 8",
+      "Ephesians 3:20-21"
+    ],
+    "sung": [
+      "Crown Him With Many Crowns",
+      "Behold Our God",
+      "How Great is Our God"
+    ],
+    "songs": [
+      "behold-our-god"
+    ],
+    "summary": null
+  },
+  {
+    "number": 12,
+    "slug": "12-worship-is-warfare-12",
+    "title": "Worship Is Warfare #12",
+    "date": "2026-01-20",
+    "youtubeId": "yrMeV9otiPE",
+    "kind": "Live",
+    "scripture": [
+      "Isaiah 55:1-3",
+      "1 Peter 1:3-5"
+    ],
+    "sung": [
+      "There’s No One Like Our God",
+      "Christ is Mine Forevermore",
+      "Oh To See You"
+    ],
+    "songs": [
+      "oh-to-see-you"
+    ],
+    "summary": null
+  },
+  {
+    "number": 11,
+    "slug": "11-worship-is-warfare-11",
+    "title": "Worship Is Warfare #11",
+    "date": "2026-01-19",
+    "youtubeId": "YW_Le5p22Kk",
+    "kind": "Live",
+    "scripture": [
+      "Philippians 4:4-7",
+      "2 Peter 1:2-3"
+    ],
+    "sung": [
+      "How Great Thou Art",
+      "Oh the Deep",
+      "Forever"
+    ],
+    "songs": [
+      "oh-the-deep",
+      "forever"
+    ],
+    "summary": null
+  },
+  {
+    "number": 10,
+    "slug": "10-worship-is-warfare-10",
+    "title": "Worship Is Warfare #10",
+    "date": "2026-01-16",
+    "youtubeId": "euMmtRV2HJo",
+    "kind": "Live",
+    "scripture": [
+      "Romans 5:6-8",
+      "Romans 15:13"
+    ],
+    "sung": [],
+    "songs": [],
+    "summary": null
+  },
+  {
+    "number": 8,
+    "slug": "8-worship-is-warfare-8",
+    "title": "Worship Is Warfare #8",
+    "date": "2026-01-14",
+    "youtubeId": "2YqLb1UBkD4",
+    "kind": "Live",
+    "scripture": [
+      "Revelation 12:11",
+      "2 Thessalonians 2:16-17"
+    ],
+    "sung": [],
+    "songs": [],
+    "summary": null
+  },
+  {
+    "number": 7,
+    "slug": "7-worship-is-warfare-7",
+    "title": "Worship Is Warfare #7",
+    "date": "2026-01-13",
+    "youtubeId": "ghLJMl1l5r0",
+    "kind": "Live",
+    "scripture": [
+      "Psalm 42:4-6",
+      "Numbers 6:24-26"
+    ],
+    "sung": [
+      "How Great is Your Faithfulness",
+      "Come You Saints",
+      "You Alone Can Rescue"
+    ],
+    "songs": [
+      "come-you-saints"
+    ],
+    "summary": null
+  },
+  {
+    "number": 6,
+    "slug": "6-worship-is-warfare-6",
+    "title": "Worship Is Warfare #6",
+    "date": "2026-01-12",
+    "youtubeId": "XcXG2VmEuw0",
+    "kind": "Live",
+    "scripture": [
+      "Psalm 23",
+      "Galatians 1:3-5"
+    ],
+    "sung": [],
+    "songs": [],
+    "summary": null
+  },
+  {
+    "number": 5,
+    "slug": "5-worship-is-warfare-5",
+    "title": "Worship Is Warfare #5",
+    "date": "2026-01-09",
+    "youtubeId": "90cAt0kcGt0",
+    "kind": "Live",
+    "scripture": [
+      "1 Peter 1:3-5",
+      "Ephesians 1:3-6"
+    ],
+    "sung": [],
+    "songs": [],
+    "summary": null
+  },
+  {
+    "number": 4,
+    "slug": "4-worship-is-warfare-4",
+    "title": "Worship Is Warfare #4",
+    "date": "2026-01-09",
+    "youtubeId": "2kdbcCGsluU",
+    "kind": "Live",
+    "scripture": [
+      "Romans 8:28-30",
+      "Romans 15:13"
+    ],
+    "sung": [],
+    "songs": [],
+    "summary": null
+  },
+  {
+    "number": 3,
+    "slug": "3-worship-is-warfare-3",
+    "title": "Worship Is Warfare #3",
+    "date": "2026-01-08",
+    "youtubeId": "DEi5uQBYpBQ",
+    "kind": "Live",
+    "scripture": [
+      "Hebrews 12:1-2",
+      "2 Corinthians 13:14"
+    ],
+    "sung": [],
+    "songs": [],
+    "summary": null
+  },
+  {
+    "number": 2,
+    "slug": "2-worship-is-warfare-2",
+    "title": "Worship Is Warfare #2",
+    "date": "2026-01-06",
+    "youtubeId": "8E-bMmbz7o8",
+    "kind": "Live",
+    "scripture": [
+      "Psalm 34:4-8",
+      "Psalm 121:7-8"
+    ],
+    "sung": [],
+    "songs": [],
+    "summary": null
+  },
+  {
+    "number": 1,
+    "slug": "1-worship-is-warfare-1",
+    "title": "Worship Is Warfare #1",
+    "date": "2026-01-05",
+    "youtubeId": "vncJqnVBcHA",
+    "kind": "Live",
+    "scripture": [
+      "Ephesians 6:13",
+      "Ephesians 6:10-12"
+    ],
+    "sung": [],
+    "songs": [],
     "summary": null
   }
 ]

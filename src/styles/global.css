@@ -2,6 +2,7 @@
 @import '@fontsource/oswald/600.css';
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/600.css';
+@import '@fontsource/source-serif-4/400.css';
 @import '@fontsource/source-serif-4/400-italic.css';
 
 :root {
@@ -16,8 +17,8 @@
   --blue: #3a55ff;
   --max: 1160px;
   --radius: 10px;
-  --head: 'Oswald', 'Arial Narrow', sans-serif;
-  --body: 'Inter', system-ui, sans-serif;
+  --head: 'Oswald', 'Oswald Fallback', 'Arial Narrow', sans-serif;
+  --body: 'Inter', 'Inter Fallback', system-ui, sans-serif;
   --serif: 'Source Serif 4', Georgia, serif;
 }
 
@@ -25,7 +26,7 @@
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: var(--ink); }
 a:hover { color: var(--accent); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -161,3 +162,111 @@ dialog::backdrop { background: rgba(0,0,0,.65); }
 .skip:focus { left: 12px; top: 12px; z-index: 100; background: var(--accent); color: var(--accent-ink); padding: 10px 14px; border-radius: 8px; }
 .prose p { max-width: 46rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile img { transition: none; } }
+
+/* Christmas season (shown only inside SITE.season.christmas) */
+:root { --xmas-red: #b3262e; --xmas-green: #1d5c3f; --xmas-gold: #e8c26a; }
+.xmas-hero {
+  padding: clamp(96px, 14vw, 170px) 0 clamp(64px, 9vw, 110px);
+  background:
+    radial-gradient(circle at 18% 22%, rgba(232,194,106,.35) 0 2px, transparent 3px),
+    radial-gradient(circle at 72% 14%, rgba(255,255,255,.5) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 86% 46%, rgba(232,194,106,.4) 0 2px, transparent 3px),
+    radial-gradient(circle at 40% 70%, rgba(255,255,255,.35) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 62% 84%, rgba(232,194,106,.3) 0 2px, transparent 3px),
+    radial-gradient(ellipse at 80% 0%, rgba(232,194,106,.28), transparent 55%),
+    linear-gradient(135deg, #5c1016 0%, #2a0d14 45%, #0f2b1f 100%);
+  border-bottom: 3px solid var(--xmas-gold);
+}
+.xmas-eyebrow { color: var(--xmas-gold); }
+.xmas-title { font-family: var(--head); text-transform: uppercase; font-size: clamp(3rem, 9vw, 6.5rem); line-height: .95; letter-spacing: .01em; }
+.xmas-sub { font-family: var(--head); text-transform: uppercase; color: var(--xmas-gold); font-size: clamp(1.1rem, 2.6vw, 1.6rem); letter-spacing: .08em; margin: 8px 0 18px; }
+.btn.xmas-btn { background: var(--xmas-gold); color: #2a0d14; border-color: var(--xmas-gold); }
+.btn.xmas-btn:hover { filter: brightness(1.08); }
+.xmas-card { border-top: 3px solid var(--xmas-red); }
+.xmas-set { margin: 18px 0; padding-left: 1.2em; display: grid; gap: 12px; }
+.xmas-set a { font-weight: 600; color: var(--ink); }
+.xmas-set span { display: block; color: var(--muted); font-size: .95rem; }
+.nav a.nav-xmas { color: var(--xmas-gold); }
+.xmas-band { background: linear-gradient(90deg, #5c1016, #2a0d14 50%, #0f2b1f); border-top: 2px solid var(--xmas-gold); border-bottom: 2px solid var(--xmas-gold); padding: 18px 0; }
+.xmas-band .wrap { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; }
+.xmas-band h2 { font-family: var(--head); text-transform: uppercase; margin: 0; font-size: clamp(1.5rem, 3.5vw, 2.2rem); }
+.xmas-band p { margin: 4px 0 0; color: var(--ink); }
+
+/* Mission band and program list (home) */
+.mission-band { border-bottom: 1px solid var(--line); }
+.programs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.programs a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; background: var(--panel); }
+.programs a:hover { border-color: var(--accent); }
+.programs strong { display: block; font-family: var(--head); text-transform: uppercase; letter-spacing: .02em; font-size: 1.05rem; }
+.programs span { display: block; color: var(--muted); font-size: .95rem; margin-top: 2px; }
+.plain-list { padding-left: 1.1em; display: grid; gap: 8px; margin: 12px 0 20px; }
+
+/* YouTube click-to-play */
+.yt-facade { position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: pointer; background: #000; overflow: hidden; }
+.yt-facade img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .9; }
+.yt-play { position: absolute; left: 50%; top: 50%; width: 72px; height: 50px; margin: -25px 0 0 -36px; border-radius: 12px; background: rgba(200,0,0,.9); }
+.yt-play::after { content: ''; position: absolute; left: 29px; top: 15px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; }
+.yt-facade:hover .yt-play { background: #e00; }
+
+/* Updates feed */
+.updates { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 0; }
+.updates li { padding: 18px 0; border-top: 1px solid var(--line); }
+.updates h3 { margin: 6px 0 4px; }
+.updates h3 a { color: var(--ink); text-decoration: none; }
+.updates h3 a:hover { color: var(--accent); }
+/* Get involved band (every page) */
+.involve { border-top: 1px solid var(--line); padding: 48px 0; }
+.involve .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 20px; }
+.involve a.card { display: block; text-decoration: none; color: var(--ink); }
+.involve a.card:hover { border-color: var(--accent); }
+.involve strong { display: block; font-family: var(--head); text-transform: uppercase; font-size: 1.1rem; }
+.involve span { color: var(--muted); font-size: .95rem; }
+
+/* Discography table and lyrics */
+.table-wrap{overflow-x:auto;margin-top:20px}
+.disco{width:100%;border-collapse:collapse;font-size:.98rem}
+.disco th,.disco td{text-align:left;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.disco thead th{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.disco tbody th{font-weight:600}
+.lyrics h3{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin:22px 0 6px}
+.lyrics p{margin:0;line-height:1.75}
+.ep-nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
+.scripture{margin:10px 0 0;padding:4px 0 4px 18px;border-left:3px solid var(--accent,#c9a45c)}
+.scripture p{margin:0 0 8px;line-height:1.7}
+.scripture sup{opacity:.6;font-size:.7em;margin-right:2px}
+.scripture footer{font-size:.85rem;opacity:.7;margin-top:8px}
+
+/* Fallback metrics close to Oswald so headings don't shift when the web font loads */
+@font-face{font-family:'Oswald Fallback';src:local('Arial Narrow'),local('Arial');size-adjust:82%;ascent-override:145%;descent-override:35%;line-gap-override:0%}
+.form .check input[type=checkbox]{width:24px;height:24px;flex:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@font-face{font-family:'Inter Fallback';font-weight:400;src:local('Arial'),local('Liberation Sans'),local('Roboto'),local('Helvetica');size-adjust:107%;ascent-override:90%;descent-override:22.4%;line-gap-override:0%}
+@font-face{font-family:'Inter Fallback';font-weight:600;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('Roboto Bold'),local('Helvetica Bold');size-adjust:103%;ascent-override:90%;descent-override:22.4%;line-gap-override:0%}
+
+.acc { letter-spacing: 0; margin-left: -.06em; font-family: var(--body); font-weight: 600; text-transform: none; }
+
+/* Devotional pages (Worship Is Warfare episodes) */
+.wrap.narrow { width: min(100% - 40px, 760px); }
+.devo-hero { padding: clamp(56px, 8vw, 96px) 0 40px; background: radial-gradient(120% 140% at 50% 0%, #1b2150 0%, var(--bg) 70%); }
+.devo-hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
+.devo-hero .eyebrow a { color: inherit; text-decoration: none; }
+.devo-meta { margin: .2em 0; font-size: 1.05rem; }
+.devo-draft { display: inline-block; margin-bottom: 18px; padding: 6px 14px; border-radius: 999px; background: #5a2a0e; color: #ffd9b0; font-size: .9rem; font-weight: 600; }
+.devo-label { font: 500 .85rem/1 var(--head); text-transform: uppercase; letter-spacing: .22em; color: var(--accent); margin: 0 0 22px; }
+.devo-scripture { padding: clamp(56px, 8vw, 96px) 0; }
+.devo-scripture.open { background: linear-gradient(180deg, #f4efe6 0%, #ebe3d3 100%); color: #1d1a14; }
+.devo-scripture.close { background: linear-gradient(180deg, #ece6f5 0%, #ddd5ec 100%); color: #1a1730; }
+.devo-scripture .devo-label { color: #9a5b12; }
+.devo-scripture.close .devo-label { color: #4b3c8f; }
+.devo-text { margin: 0; font: 400 clamp(1.35rem, 2.6vw, 1.75rem)/1.65 var(--serif); }
+.devo-text .v sup { font: 600 .55em/1 var(--body); vertical-align: .55em; margin-right: .2em; opacity: .55; }
+.devo-loading { opacity: .6; }
+.devo-cite { margin: 22px 0 0; font: 500 1rem/1.2 var(--head); text-transform: uppercase; letter-spacing: .12em; opacity: .8; }
+.devo-scripture a { color: inherit; }
+.devo-body { padding: clamp(56px, 8vw, 96px) 0; background: var(--bg); }
+.devo-body.prose p, .devo-body .prose p { font-size: 1.15rem; line-height: 1.75; }
+.devo-prayer { padding: clamp(48px, 7vw, 80px) 0; background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.devo-prayer-text { border-left: 3px solid var(--accent); padding-left: 24px; }
+.devo-prayer-text p { font: italic 400 1.25rem/1.7 var(--serif); margin: 0 0 1em; }
+.devo-episode { padding-top: clamp(56px, 8vw, 96px); }
+.devo-hero h1 .devo-ref { display: block; color: var(--accent); font-size: .55em; letter-spacing: .06em; margin-bottom: .25em; }

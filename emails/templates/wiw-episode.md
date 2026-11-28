@@ -15,6 +15,7 @@ The replay from {{date_long}} is up. Grab your Bible and worship with us.
 **Songs:** {{songs}}
 
 [Watch the replay]({{watch_url}}){button}
+[Read the devotional]({{devotional_url}}){button}
 [Listen to the podcast]({{podcast_url}}){button}
 
 See you {{next_stream}}.

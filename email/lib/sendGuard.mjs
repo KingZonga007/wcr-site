@@ -39,6 +39,11 @@ export async function finishSend(sendId, subscriberId, result, { countsTowardCad
   }
 }
 
+// Frees a reservation so a later run retries it (used when the provider says we hit a limit).
+export async function releaseSend(sendId) {
+  await query(`delete from sends where id = $1 and status = 'queued'`, [sendId]);
+}
+
 export function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }

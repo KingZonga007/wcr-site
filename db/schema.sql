@@ -1,7 +1,6 @@
--- WCR emailer V1 schema. Run once against the DATABASE_URL in use.
+-- WCR emailer V1 schema. Run in the Supabase SQL editor (project wcr-email).
 -- Safe to re-run: every statement is idempotent.
 
-create extension if not exists pgcrypto;
 
 create table if not exists subscribers (
   id uuid primary key default gen_random_uuid(),
@@ -22,6 +21,9 @@ create table if not exists subscribers (
   unsubscribed_at timestamptz,
   last_sent_at timestamptz
 );
+
+-- When the confirmation email was sent (null: not yet; the scheduled job sends it under the daily limit).
+alter table subscribers add column if not exists confirm_sent_at timestamptz;
 
 create table if not exists campaigns (
   id text primary key,
@@ -68,3 +70,11 @@ create index if not exists subscribers_tags_idx on subscribers using gin (tags);
 create index if not exists sends_campaign_idx on sends (campaign_id);
 create index if not exists sends_sequence_idx on sends (sequence_step);
 create index if not exists events_subscriber_idx on events (subscriber_id);
+create index if not exists events_type_time_idx on events (type, created_at);
+
+-- Supabase: the site reaches the database only from server code, never the browser.
+-- Lock the tables away from Supabase's public API roles (the table owner is unaffected).
+alter table subscribers enable row level security;
+alter table campaigns enable row level security;
+alter table sends enable row level security;
+alter table events enable row level security;

@@ -4,8 +4,10 @@ import crypto from 'node:crypto';
 // "<id>.<timestamp>.<body>" using the secret after its "whsec_" prefix,
 // compared against one of the space-separated "v1,<base64>" values in
 // svix-signature. Implemented by hand to avoid an extra dependency.
-export function verifyWebhookSignature({ id, timestamp, body, signatureHeader, secret }) {
+// Signatures older or newer than 5 minutes are rejected, so a captured request can't be replayed.
+export function verifyWebhookSignature({ id, timestamp, body, signatureHeader, secret, now = Date.now() }) {
   if (!id || !timestamp || !signatureHeader || !secret) return false;
+  if (!(Math.abs(now / 1000 - Number(timestamp)) <= 300)) return false;
   const secretBytes = Buffer.from(secret.replace(/^whsec_/, ''), 'base64');
   const signedContent = `${id}.${timestamp}.${body}`;
   const expected = crypto.createHmac('sha256', secretBytes).update(signedContent).digest('base64');

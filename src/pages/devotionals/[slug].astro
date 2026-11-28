@@ -1,0 +1,127 @@
+---
+import YouTube from '../../components/YouTube.astro';
+import Base from '../../layouts/Base.astro';
+import EmailForm from '../../components/EmailForm.astro';
+import { SITE, href, PREVIEW } from '../../lib/site.js';
+import episodes from '../../data/episodes.json';
+import songs from '../../data/songs.json';
+import { hasPage, songUrl } from '../../lib/songs.js';
+import { passage, ESV_NOTICE } from '../../lib/scripture.js';
+import recaps from '../../data/episode-recaps.json';
+import Devotional from '../../components/Devotional.astro';
+import { publishedDevotional, epSlug, epPath } from '../../lib/devotionals.js';
+
+export function getStaticPaths() {
+  return episodes.map((e) => ({ params: { slug: epSlug(e) }, props: { ep: e } }));
+}
+const { ep } = Astro.props;
+const dev = publishedDevotional(ep.number);
+const date = new Date(ep.date + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const epSongs = ep.songs.map((s) => songs.find((x) => x.slug === s)).filter(Boolean);
+const watch = `https://www.youtube.com/watch?v=${ep.youtubeId}`;
+const list = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+const idx = episodes.findIndex((e) => e.slug === ep.slug);
+const byDate = [...episodes].sort((a, b) => a.date.localeCompare(b.date) || a.number - b.number);
+const pos = byDate.findIndex((e) => e.slug === ep.slug);
+const prev = byDate[pos - 1], next = byDate[pos + 1];
+const chartSongs = epSongs.filter(hasPage);
+const keysOf = (x) => [...new Set([x.charts.recording?.key, x.charts.congregational?.key].filter(Boolean))].join(' and ');
+// Scripture text: the listed readings, or the title when the title is itself a reference ("Isaiah 53").
+const readings = (ep.scripture.length ? ep.scripture : [ep.title]).map(passage).filter(Boolean);
+const recap = recaps[String(ep.number)];
+const deep = ep.kind === 'Friday Deep Dive';
+const intro = [
+  `${deep ? 'In this Friday Deep Dive' : `In this morning worship and Scripture livestream (episode ${ep.number})`}, streamed ${date}`,
+  ep.scripture.length ? `, we read ${list(ep.scripture)}` : '',
+  ep.sung.length ? `${ep.scripture.length ? ' and' : ','} sang ${list(ep.sung)}` : '',
+  '.',
+].join('');
+const k = (t) => t.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]/g, '').replace(/^the/, '');
+const findSong = (name) => epSongs.find((x) => { const a = k(x.title), b = k(name); return a === b || (Math.min(a.length, b.length) >= 6 && (a.startsWith(b) || b.startsWith(a))); });
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'PodcastEpisode',
+  name: ep.title,
+  episodeNumber: ep.number,
+  datePublished: ep.date,
+  url: `${SITE.url}${epPath(ep)}/`,
+  video: { '@type': 'VideoObject', name: ep.title, embedUrl: `https://www.youtube.com/embed/${ep.youtubeId}`, uploadDate: ep.date, thumbnailUrl: `https://i.ytimg.com/vi/${ep.youtubeId}/hqdefault.jpg`, description: `Morning devotional #${ep.number}: ${ep.title}` },
+  partOfSeries: { '@type': 'PodcastSeries', name: 'Morning Devotional with West Coast Revival', alternateName: 'Worship Is Warfare', url: `${SITE.url}/devotionals/` },
+}];
+const devTitle = dev && `${dev.opening} Devotional: ${dev.title}`;
+const devDesc = dev && `${dev.summary || dev.exhortation[0].slice(0, 140)} A morning devotional with worship and Scripture from West Coast Revival.`;
+---
+{dev ? (
+<Base title={`${devTitle} | Morning Devotional`} description={devDesc} image={`https://i.ytimg.com/vi/${ep.youtubeId}/hqdefault.jpg`} schema={[{ '@context': 'https://schema.org', '@type': 'Article', headline: devTitle, datePublished: ep.date, author: dev.speaker ? { '@type': 'Person', name: dev.speaker } : { '@type': 'Organization', name: 'West Coast Revival' }, publisher: { '@type': 'Organization', name: 'West Coast Revival' }, url: `${SITE.url}${epPath(ep)}/` }, ...schema]} current="wiw">
+  <Devotional ep={ep} dev={dev} />
+</Base>
+) : (
+<Base title={`${ep.title} | Morning Worship and Scripture #${ep.number}`} description={`Morning worship and Scripture #${ep.number}: ${ep.title}.${ep.scripture.length ? ' Scripture: ' + ep.scripture.join(', ') + '.' : ''} Worship and encouragement from the Word with West Coast Revival.`} image="/img/wiw-live-graphic-1600.webp" schema={schema} current="wiw">
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow"><a href={href('/devotionals')} style="color:inherit;text-decoration:none">Morning Devotional</a> / #{ep.number}{ep.kind === 'Friday Deep Dive' ? ' · Friday Deep Dive' : ''}</p>
+      <h1 style="font-size:clamp(2.2rem,5vw,3.8rem)">{ep.title}</h1>
+      <p class="muted">{date}</p>
+      <div class="grid two" style="align-items:start;margin-top:28px">
+        <div>
+          {PREVIEW ? (
+            <a class="embed" href={watch} data-out="youtube" style="display:block"><img width="800" height="500" src="/img/wiw-live-graphic-800.webp" alt={`Watch ${ep.title} on YouTube`} style="width:100%;height:100%;object-fit:cover" /></a>
+          ) : (
+            <YouTube id={ep.youtubeId} title={ep.title} />
+          )}
+          <div class="btn-row" style="margin-top:16px">
+            <a class="btn primary" href={watch} data-out="youtube">Watch on YouTube</a>
+            <a class="btn ghost" href={SITE.social.applePodcasts} data-out="apple_podcasts">Apple Podcasts</a>
+            <a class="btn ghost" href={SITE.social.spotify} data-out="spotify">Spotify</a>
+          </div>
+          <div class="prose" style="margin-top:24px">
+            {ep.summary ? <p>{ep.summary}</p> : <p>{intro}</p>}
+            {deep && <p>Friday Deep Dive is the livestream episode where Jonathan and Ryan tell the story behind one song: how it was written and what it means.</p>}
+            {recap && <p>{recap}</p>}
+            {readings.map((r) => (
+              <>
+                <h2 style="font-size:1.4rem;margin-top:28px">{r.ref}</h2>
+                <blockquote class="scripture">
+                  {r.verses.map((v) => <p><sup>{v.n}</sup> {v.text}</p>)}
+                  <footer>{r.ref}{r.more ? ` (the reading continues through verse ${r.more})` : ''} (<a href="https://www.esv.org" rel="noopener">ESV</a>)</footer>
+                </blockquote>
+              </>
+            ))}
+            {chartSongs.length > 0 && (
+              <>
+                <h2 style="font-size:1.4rem;margin-top:28px">Play the songs from this episode</h2>
+                <ul>
+                  {chartSongs.map((x) => <li><a href={href(songUrl(x))}>{x.title} chords</a>: free chart in {keysOf(x)}{x.chartInfo?.tempo ? `, ${x.chartInfo.tempo} bpm` : ''}{x.lyrics ? ', with lyrics' : ''}.</li>)}
+                </ul>
+              </>
+            )}
+            <p class="muted">We go live on YouTube {SITE.wiw.label}. <a href={href('/devotionals')}>See all devotionals</a>.</p>
+          </div>
+        </div>
+        <aside class="card">
+          {ep.scripture.length > 0 && (<><h3>Scripture</h3>{ep.scripture.map((r) => <p style="margin:4px 0">{r}</p>)}</>)}
+          {ep.sung.length > 0 && (
+            <>
+              <h3 style="margin-top:20px">Songs</h3>
+              {ep.sung.map((name) => {
+                const s = findSong(name);
+                return <p style="margin:4px 0">{s ? <><a href={href(songUrl(s))}>{name}</a>{(s.charts.recording || s.charts.congregational) && <span class="muted"> · free charts</span>}</> : name}</p>;
+              })}
+            </>
+          )}
+          {ep.sung.length === 0 && epSongs.length > 0 && (
+            <><h3>The song</h3>{epSongs.map((s) => <p><a href={href(songUrl(s))}>{s.title}</a>{(s.charts.recording || s.charts.congregational) && ' · free charts'}</p>)}</>
+          )}
+          <h3 style="margin-top:20px">Get each new devotional by email</h3>
+          <EmailForm source={`wiw-episode:${ep.number}`} event="reminder_signup" cta="Remind me" compact thanks="Almost done. Check your inbox to confirm, and we'll email you each new devotional once the replay is up." />
+        </aside>
+      </div>
+      {readings.length > 0 && <p class="muted" style="font-size:.8rem;margin-top:28px;max-width:820px">{ESV_NOTICE}</p>}
+      <div class="ep-nav">
+        {prev ? <a href={href(epPath(prev))}>Previous: #{prev.number} {prev.title}</a> : <span></span>}
+        {next ? <a href={href(epPath(next))}>Next: #{next.number} {next.title}</a> : <span></span>}
+      </div>
+    </div>
+  </section>
+</Base>
+)}

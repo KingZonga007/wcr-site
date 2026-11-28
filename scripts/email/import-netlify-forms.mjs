@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // One-time import of existing Netlify Forms "signup" submissions into the new
 // subscribers table, as pending (they never confirmed through Netlify Forms).
+// Each gets exactly one confirmation email, dripped by the scheduled job under the daily limit.
 // Run once, locally: NETLIFY_AUTH_TOKEN=... NETLIFY_SITE_ID=... node scripts/email/import-netlify-forms.mjs [--dry-run]
 //
 // NETLIFY_AUTH_TOKEN: a personal access token from https://app.netlify.com/user/applications
 // NETLIFY_SITE_ID: the site's API ID, from Site settings -> General -> Site details
 import { normalizeEmail, isValidEmail, tagsFor } from '../../email/lib/subscribers.mjs';
-import { sendConfirmationEmail } from '../../email/lib/confirmation.mjs';
 import { query, logEvent, closePool } from '../../email/lib/db.mjs';
 
 const DRY_RUN = process.argv.includes('--dry-run');
@@ -100,7 +100,8 @@ async function main() {
     );
     const subscriber = inserted.rows[0];
     await logEvent(subscriber.id, 'imported_from_netlify_forms', { submissionId: submission.id });
-    await sendConfirmationEmail(subscriber);
+    // No send here: the scheduled job sends each imported subscriber one confirmation,
+    // oldest first, under the daily limit.
     imported++;
   }
 

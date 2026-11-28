@@ -12,8 +12,11 @@ function getPool() {
     const isLocal = /localhost|127\.0\.0\.1/.test(url);
     pool = new Pool({
       connectionString: url,
+      ...(CONFIG.dbPassword ? { password: CONFIG.dbPassword } : {}),
       ssl: isLocal ? false : { rejectUnauthorized: false },
-      max: 5,
+      max: Number(process.env.PG_POOL_MAX || 3),
+      connectionTimeoutMillis: 15000, // generous: first query after idle can be slow
+      idleTimeoutMillis: 10000,
     });
   }
   return pool;

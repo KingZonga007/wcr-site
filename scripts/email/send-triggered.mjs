@@ -13,6 +13,7 @@
 // held, or canceled), so a re-run never sends anything twice. Only episodes and
 // videos from the last few days are considered, so the first run doesn't email
 // the back catalog. --dry-run prints decisions and changes nothing.
+import { pathToFileURL } from 'node:url';
 import { query, closePool } from '../../email/lib/db.mjs';
 import { claimCampaign, deliverCampaign } from '../../email/lib/campaignSender.mjs';
 import { loadReleases, releaseWindowAt, phoenixDate, phoenixTime, addDays, normTitle, WINDOW_AFTER_DAYS } from '../../email/lib/releases.mjs';
@@ -131,7 +132,9 @@ async function sendDue() {
   }
 }
 
-async function main() {
+// Records new episode, video and digest emails in `campaigns` (scheduled, held or
+// canceled). Sending is separate, so the runner can order it by priority.
+export async function detectTriggered() {
   const now = process.env.EMAIL_NOW ? new Date(process.env.EMAIL_NOW) : new Date(); // EMAIL_NOW: tests only
   const today = phoenixDate(now);
   const releases = loadReleases();
@@ -143,12 +146,18 @@ async function main() {
   await detectEpisodes({ today, window, episodes, songs });
   await detectVideos({ today, window });
   await detectDigest({ now, today, window, episodes });
+}
+
+async function main() {
+  await detectTriggered();
   if (!DRY_RUN) await sendDue();
 }
 
-main()
-  .catch((err) => {
-    console.error(err);
-    process.exitCode = 1;
-  })
-  .finally(closePool);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main()
+    .catch((err) => {
+      console.error(err);
+      process.exitCode = 1;
+    })
+    .finally(closePool);
+}

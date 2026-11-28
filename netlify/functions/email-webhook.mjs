@@ -49,9 +49,12 @@ export default async (req) => {
   const toEmail = Array.isArray(data.to) ? data.to[0] : data.to;
 
   const subscriberId = await findSubscriberId(messageId, toEmail);
-  await logEvent(subscriberId, `webhook:${type}`, { messageId, to: toEmail });
+  await logEvent(subscriberId, `webhook:${type}`, { messageId, to: toEmail, bounceType: data.bounce?.type || null });
 
-  const newStatus = STATUS_FOR_EVENT[type];
+  let newStatus = STATUS_FOR_EVENT[type];
+  // Only a permanent (hard) bounce stops email; a temporary one is just logged.
+  const bounceType = String(data.bounce?.type || '').toLowerCase();
+  if (type === 'email.bounced' && bounceType && bounceType !== 'permanent') newStatus = undefined;
   if (newStatus && subscriberId) {
     await query('update subscribers set status = $2 where id = $1 and status not in ($2, \'unsubscribed\')', [subscriberId, newStatus]);
     if (messageId) {
@@ -61,3 +64,5 @@ export default async (req) => {
 
   return json(200, { ok: true });
 };
+
+export const config = { path: '/api/email-webhook' };

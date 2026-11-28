@@ -17,9 +17,9 @@ Jonathan and Ryan
 
 ## A photo that links somewhere
 
-[![Worship Is Warfare, live](/img/email/wiw-live.jpg)](https://westcoastrevival.org/worship-is-warfare)
+[![Morning Devotional, live](/img/email/wiw-live.jpg)](https://westcoastrevival.org/devotionals)
 
-Worship Is Warfare is live Tuesdays and Thursdays at 6am MST. A single button sits centered under a paragraph:
+The Morning Devotional is live Tuesdays and Thursdays at 6am MST. A single button sits centered under a paragraph:
 
 [Watch live](https://www.youtube.com/@westcoastrevival/streams){button}
 
@@ -50,7 +50,7 @@ Use `"small"` for something like a handwritten signature, `"medium"` for a portr
 Put two or more button lines together and they become a two-column grid. An odd last button is centered on its own row.
 
 [Free chord charts](https://westcoastrevival.org/songs){button}
-[Worship Is Warfare](https://westcoastrevival.org/worship-is-warfare){button}
+[Morning Devotional](https://westcoastrevival.org/devotionals){button}
 [Invite us](https://westcoastrevival.org/invite){button}
 [Give](https://westcoastrevival.org/give){button}
 

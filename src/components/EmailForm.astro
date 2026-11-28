@@ -10,11 +10,11 @@ const {
   compact = false,
   event = 'sign_up',
   thanks = "Almost done. Check your inbox to confirm.",
-  note = 'About once a week: new songs, free charts and Worship Is Warfare. Unsubscribe anytime.',
+  note = 'About once a week: new songs, free charts and the Morning Devotional. Unsubscribe anytime.',
   song = '',
 } = Astro.props;
 ---
-<form class="form email-form" name="signup" method="POST"
+<form class="form email-form" name="signup" method="POST" action="/api/subscribe"
   data-source={source} data-event={event} data-song={song} data-preview={PREVIEW ? '1' : '0'}>
   <input type="hidden" name="source" value={source} />
   <input type="hidden" name="song" value={song} />
@@ -27,7 +27,7 @@ const {
       <button class="btn primary" type="submit">{cta}</button>
     </div>
     {musicianOption && (
-      <label class="check"><input type="checkbox" name="musician" value="yes" /> I lead worship or play in a band</label>
+      <label class="check"><input type="checkbox" name="musician" value="yes" /> I lead worship or serve on a worship team</label>
     )}
     {!compact && <p class="fine">{note} See our <a href={href('/privacy')}>privacy policy</a>.</p>}
   </div>

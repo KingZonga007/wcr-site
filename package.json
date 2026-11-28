@@ -5,9 +5,11 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "astro build",
+    "build": "astro build && node scripts/redirects.mjs",
     "dev": "astro dev",
-    "preview": "PUBLIC_PREVIEW=1 astro build"
+    "preview": "PUBLIC_PREVIEW=1 astro build",
+    "audit": "python3 scripts/adgrants-audit.py",
+    "test:email": "node tests/email.test.mjs"
   },
   "keywords": [],
   "author": "",
@@ -23,6 +25,8 @@
     "resend": "^6.37.0"
   },
   "devDependencies": {
-    "@astrojs/sitemap": "^3.7.4"
+    "@astrojs/sitemap": "^3.7.4",
+    "@electric-sql/pglite": "^0.6.1",
+    "@electric-sql/pglite-socket": "^0.3.1"
   }
 }

@@ -1,20 +1,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
 import { fillTemplate } from './fill.mjs';
 import { CONFIG } from './config.mjs';
 import { normTitle } from './releases.mjs';
+import { pageSlug } from '../../src/lib/slug.mjs';
 
-const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const TEMPLATES = path.join(REPO, 'emails', 'templates');
+import { repoRoot } from './paths.mjs';
+
+const TEMPLATES_ = () => path.join(repoRoot(), 'emails', 'templates');
 
 export const MUSIC_VIDEO = /\b(official\s+(music\s+|lyric\s+)?video|lyric\s+video|lyrics|music\s+video|visualizer)\b/i;
-const WIW = /worship is warfare/i;
+// Livestream titles: never sent as new-video alerts (they get the episode email instead).
+const WIW = /worship is warfare|morning devotional/i;
 
 export function readJSON(rel, fallback) {
   try {
-    return JSON.parse(fs.readFileSync(path.join(REPO, rel), 'utf8'));
+    return JSON.parse(fs.readFileSync(path.join(repoRoot(), rel), 'utf8'));
   } catch {
     return fallback;
   }
@@ -22,7 +24,7 @@ export function readJSON(rel, fallback) {
 
 // Template file -> { subject, meta, body }, ready for renderEmail.
 export function fromTemplate(name, vars) {
-  const { data, content } = matter(fillTemplate(fs.readFileSync(path.join(TEMPLATES, name), 'utf8'), vars));
+  const { data, content } = matter(fillTemplate(fs.readFileSync(path.join(TEMPLATES_(), name), 'utf8'), vars));
   const { subject, ...meta } = data;
   return { subject, meta, body: content.trim() };
 }
@@ -52,7 +54,10 @@ export function watchUrl(id) {
 }
 
 export function buildEpisodeEmail(ep, songs, thumbnail) {
-  const show = ep.kind === 'Friday Deep Dive' ? 'Friday Deep Dive' : 'Worship Is Warfare';
+  const show = ep.kind === 'Friday Deep Dive' ? 'Friday Deep Dive' : 'Morning Devotional';
+  // Link the written devotional only once Ryan has published it.
+  const dev = readJSON(`src/data/devotionals/${ep.number}.json`, null);
+  const devotionalUrl = dev && dev.status === 'published' ? `${CONFIG.siteUrl}/devotionals/${pageSlug(ep, dev)}/` : '';
   const scripture = (ep.scripture || []).join(', ');
   const sungPlain = (ep.sung || []).join(', ');
   const preheader = [scripture && `Scripture: ${scripture}.`, sungPlain && `Songs: ${sungPlain}.`].filter(Boolean).join(' ') || 'The replay is up.';
@@ -68,6 +73,7 @@ export function buildEpisodeEmail(ep, songs, thumbnail) {
     scripture,
     songs: songLinks(ep.sung || [], songs),
     next_stream: nextStreamDay(ep.date),
+    devotional_url: devotionalUrl,
   });
 }
 

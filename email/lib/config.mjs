@@ -8,9 +8,21 @@ function required(name) {
 }
 
 export const CONFIG = {
+  // Supabase transaction pooler string (port 6543) without the password; DB_PASSWORD holds it.
+  // Named EMAIL_DATABASE_URL so the unused DATABASE_URL from Nov 10 is never picked up.
   get databaseUrl() {
-    return required('DATABASE_URL');
+    return required('EMAIL_DATABASE_URL');
   },
+  get dbPassword() {
+    return process.env.DB_PASSWORD || undefined;
+  },
+  // Resend free plan: 100 emails a day. Every send counts (see budget.mjs).
+  get dailySendLimit() {
+    return Number(process.env.DAILY_SEND_LIMIT || 90);
+  },
+  // Lower-priority email (campaigns, releases, episode, video, digest) stops while this many
+  // sends are left in the day, so confirmations and welcome emails always have room.
+  priorityReserve: 10,
   get emailApiKey() {
     return required('EMAIL_API_KEY');
   },

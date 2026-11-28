@@ -1,11 +1,14 @@
 ---
+import { songUrl, songUrlBySlug, hasPage, keyLabel } from '../lib/songs.js';
 import Base from '../layouts/Base.astro';
 import EmailForm from '../components/EmailForm.astro';
 import LiveStatus from '../components/LiveStatus.astro';
-import { SITE, href } from '../lib/site.js';
+import { SITE, href, inSeason } from '../lib/site.js';
 import featuredList from '../data/featured.json';
 import songs from '../data/songs.json';
 import episodes from '../data/episodes.json';
+import { updates, fmtDate } from '../lib/updates.js';
+import { devotionals, publishedDevotional, epPath } from '../lib/devotionals.js';
 import releases from '../data/releases.json';
 
 // Most popular first (Ryan's order)
@@ -14,6 +17,11 @@ const featuredSlugs = featuredList.slice(0, 6);
 const featured = featuredSlugs.map((s) => songs.find((x) => x.slug === s)).filter(Boolean);
 // Latest release: kept current by scripts/update-content.mjs; falls back to the newest song.
 const latestRel = releases.latest;
+const episodeCount = Math.max(...episodes.map((e) => e.number));
+const devoCount = devotionals.filter((d) => d.status === 'published').length;
+const latestDevoEp = episodes.find((e) => publishedDevotional(e.number));
+const latestDevo = latestDevoEp && publishedDevotional(latestDevoEp.number);
+const latestUpdates = updates(4);
 const chartCount = songs.filter((s) => s.charts.recording || s.charts.congregational).length;
 const released = songs.filter((s) => !s.unreleased);
 const latest = latestRel ? (songs.find((s) => s.title.toLowerCase() === latestRel.title.toLowerCase()) || released[0]) : released[0];
@@ -27,14 +35,14 @@ const STORE_ON = false; // switched on in phase 3
   <section class="hero">
     <picture>
       <source media="(max-width: 700px)" srcset="/img/jon-best-800.webp" />
-      <img class="bg" src="/img/jon-best-1600.webp" alt="Jonathan Baird leading worship on guitar" fetchpriority="high" style="object-position:70% 15%" />
+      <img width="1200" height="800" class="bg" src="/img/jon-best-1600.webp" alt="Jonathan Baird leading worship on guitar" fetchpriority="high" style="object-position:70% 15%" />
     </picture>
     <div class="wrap">
-      <p class="eyebrow">West Coast Revival</p>
+      <p class="eyebrow">A 501(c)(3) nonprofit worship ministry</p>
       <h1 class="hero-title"><span>Timeless truth.</span><span>Untamed affection.</span></h1>
-      <p class="lead" style="color: var(--ink)">Songs that magnify Jesus Christ, from the writers of "Behold Our God."</p>
+      <p class="lead" style="color: var(--ink)">Songs that magnify Jesus Christ, with free chord charts for every church. From the writers of "Behold Our God."</p>
       <div class="btn-row" style="margin: 22px 0 28px">
-        <a class="btn ghost" href="#listen">Listen</a>
+        <a class="btn ghost" href={href('/devotionals')}>Worship with us live</a>
         <a class="btn ghost" href={href('/songs')}>Free charts</a>
       </div>
       <p style="font-weight:600;margin-bottom:8px">Get new songs and free charts first</p>
@@ -42,32 +50,87 @@ const STORE_ON = false; // switched on in phase 3
     </div>
   </section>
 
+  <!-- 1b. Mission -->
+  <section class="section mission-band" aria-label="Our mission">
+    <div class="wrap grid two" style="align-items:center">
+      <div>
+        <p class="eyebrow">What we exist to do</p>
+        <h2>Our mission</h2>
+        <p class="lead">{SITE.mission}</p>
+        <p>Our chord charts for worship teams and our twice-weekly live broadcast of worship and Scripture are free, so churches of any size and budget, and the communities they serve, can use them. Our recorded songs are on every major streaming service.</p>
+        <a class="btn ghost" href={href('/ministry')}>Our ministry and programs</a>
+      </div>
+      <ul class="programs">
+        <li><a href={href('/songs')}><strong>Free chord charts</strong><span>{chartCount} songs in recording and congregational keys, free for any church</span></a></li>
+        <li><a href={href('/devotionals')}><strong>Morning devotional</strong><span>Worship and Scripture live every Tuesday and Thursday, with {devoCount} devotionals to read</span></a></li>
+        <li><a href={href('/songs')}><strong>Songwriting and recording</strong><span>Congregational songs and hymn arrangements since 2003, including "Behold Our God"</span></a></li>
+        <li><a href={href('/invite')}><strong>Serving local churches</strong><span>Worship nights, conferences and help for worship teams</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 1b2. Christmas (seasonal) -->
+  {inSeason('christmas') && (
+    <section class="xmas-band" data-season-end={SITE.season.christmas.to} aria-label="Christmas">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow xmas-eyebrow" style="margin:0">Christmas with West Coast Revival</p>
+          <h2>We Three Kings</h2>
+          <p>Free chord chart for your church, plus a Christmas worship set.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn xmas-btn" href={href('/christmas')}>Christmas charts</a>
+          <a class="btn ghost" href={href('/songs/we-three-kings')}>See the song</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+
+  <!-- 1c. Latest updates -->
+  <section class="section" aria-label="Latest updates">
+    <div class="wrap">
+      <p class="eyebrow">What's new</p>
+      <h2>Latest updates</h2>
+      <ol class="updates">
+        {latestUpdates.map((u) => (
+          <li>
+            <p class="eyebrow" style="margin:0">{u.kind} · <time datetime={u.date}>{fmtDate(u.date)}</time></p>
+            <h3><a href={href(u.href)}>{u.title}</a></h3>
+            {u.text && <p class="muted">{u.text}</p>}
+          </li>
+        ))}
+      </ol>
+      <a class="btn ghost" href={href('/updates')} style="margin-top:16px">All updates</a>
+    </div>
+  </section>
+
   <!-- 2. Proof strip -->
   <section class="proof" aria-label="About West Coast Revival at a glance">
     <ul class="wrap">
       <li>Behold Our God<span>Written by the Bairds, sung by churches worldwide</span></li>
-      <li>Sovereign Grace Music<span>Contributing songwriters and artists since 2005</span></li>
-      <li>Worship Is Warfare Livestream<span>100+ episodes available, live twice a week</span></li>
+      <li>Sovereign Grace Music<span>Contributing songwriters for church worship since 2005</span></li>
+      <li>Morning Devotional<span>{devoCount} devotionals, live twice a week</span></li>
       <li>{chartCount} free chord charts<span>Recording and congregational keys, with more added regularly</span></li>
     </ul>
   </section>
 
-  <!-- 3. Worship Is Warfare -->
-  <section class="section" id="worship-is-warfare">
+  <!-- 3. Morning devotional -->
+  <section class="section" id="morning-devotional">
     <div class="wrap grid two">
-      <div class="photo"><img src="/img/img-8165-1600.webp" alt="Ryan Baird with hand raised in worship, Psalm 150 projected behind him" loading="lazy" /></div>
+      <div class="photo"><img width="1200" height="800" src="/img/img-8165-1600.webp" alt="Ryan Baird with hand raised in worship, Psalm 150 projected behind him" loading="lazy" /></div>
       <div>
         <p class="eyebrow">Live {SITE.wiw.label}</p>
-        <h2>Worship Is Warfare</h2>
+        <h2>Morning Devotional</h2>
         <LiveStatus />
-        <p class="lead" style="margin-top:16px">Every morning the war for allegiance begins. Who will you serve? Start your day lifting your eyes above earthly concerns, with worship and encouragement from the Word.</p>
-        <p class="muted">Latest: <a href={`https://www.youtube.com/watch?v=${ep.youtubeId}`} data-out="youtube">#{ep.number} {ep.title}</a></p>
+        <p class="lead" style="margin-top:16px">Start your day with worship and Scripture. Each morning devotional pairs an ESV reading with a short encouragement from the Word, a prayer and worship songs.</p>
+        {latestDevo && <p class="muted">Latest: <a href={href(epPath(latestDevoEp))}>{latestDevo.opening}: {latestDevo.title}</a></p>}
         <div class="btn-row" style="margin:18px 0 24px">
-          <a class="btn primary" href={href('/worship-is-warfare')}>Watch and listen</a>
-          <a class="btn ghost" href={SITE.social.youtubeSubscribe} data-out="youtube">Subscribe on YouTube</a>
+          <a class="btn primary" href={href(latestDevoEp ? epPath(latestDevoEp) : '/devotionals')}>Read today's devotional</a>
+          <a class="btn ghost" href={href('/devotionals')}>All devotionals</a>
         </div>
-        <p style="font-weight:600;margin-bottom:8px">Get each new episode by email</p>
-        <EmailForm source="wiw-home" event="reminder_signup" cta="Remind me" compact thanks="Done. We'll email you each new episode once the replay is up." />
+        <p style="font-weight:600;margin-bottom:8px">Get each new devotional by email</p>
+        <EmailForm source="wiw-home" event="reminder_signup" cta="Remind me" compact thanks="Almost done. Check your inbox to confirm, and we'll email you each new devotional once the replay is up." />
       </div>
     </div>
   </section>
@@ -75,15 +138,12 @@ const STORE_ON = false; // switched on in phase 3
   <!-- 4. Latest release -->
   <section class="section alt" style="background: linear-gradient(rgba(10,12,22,.82), rgba(10,12,22,.92)), url('/img/f-img-8420-1600.webp') center/cover">
     <div class="wrap">
-      <p class="eyebrow">Latest release · {latestYear}</p>
+      <p class="eyebrow">Newest song for churches · {latestYear}</p>
       <h2>{latest.title}</h2>
-      <div class="listen-row" style="margin:18px 0">
-        <a class="btn primary" href={latestLinks.spotify} data-out="spotify">Spotify</a>
-        <a class="btn ghost" href={latestLinks.apple} data-out="apple_music">Apple Music</a>
-        <a class="btn ghost" href={latestLinks.youtube} data-out="youtube">YouTube</a>
-        <a class="btn ghost" href={latestLinks.amazon} data-out="amazon">Amazon Music</a>
+      <p class="lead">Lyrics and notes on keys and chords for leading it with your congregation.</p>
+      <div class="btn-row" style="margin:18px 0">
+        <a class="btn primary" href={href(songUrl(latest))}>{hasPage(latest) && (latest.charts.recording || latest.charts.congregational) ? 'Get the free chord charts' : 'See the song'}</a>
       </div>
-      <a href={href(`/songs/${latest.slug}`)}>Get the charts and the story behind the song</a>
     </div>
   </section>
 
@@ -96,14 +156,14 @@ const STORE_ON = false; // switched on in phase 3
           <h2>Free chord charts for your church</h2>
           <p class="lead">Our charts come in two keys: the recording key, and a congregational key that's easier for most churches to sing. Free for your church, always, with new charts added regularly.</p>
         </div>
-        <div class="photo" style="max-height:260px"><img src="/img/elec-close-up-800.webp" alt="Close-up of hands playing an electric guitar" loading="lazy" /></div>
+        <div class="photo" style="max-height:260px"><img width="800" height="533" src="/img/elec-close-up-800.webp" alt="Close-up of hands playing an electric guitar" loading="lazy" /></div>
       </div>
       <div class="grid three">
         {featured.map((s) => (
-          <a class="card song-card" href={href(`/songs/${s.slug}`)}>
+          <a class="card song-card" href={href(songUrl(s))}>
             {(s.charts.recording || s.charts.congregational) && <span class="badge">Free charts</span>}
             <h3>{s.title}</h3>
-            {s.key && <span class="meta">Key of {s.key}</span>}
+            {keyLabel(s) && <span class="meta">{keyLabel(s)}</span>}
           </a>
         ))}
       </div>
@@ -111,20 +171,24 @@ const STORE_ON = false; // switched on in phase 3
     </div>
   </section>
 
-  <!-- 6. Listen and watch -->
+  <!-- 6. Learn the songs -->
   <section class="section alt" id="listen">
     <div class="wrap grid two">
       <div>
-        <p class="eyebrow">Listen and watch</p>
-        <h2>Hear the songs</h2>
-        <p class="lead">Every West Coast Revival song is on all major streaming services.</p>
-        <div class="listen-row" style="margin-top:18px">
-          <a class="btn primary" href={SITE.social.spotify} data-out="spotify">Follow on Spotify</a>
-          <a class="btn ghost" href={SITE.social.youtubeSubscribe} data-out="youtube">Subscribe on YouTube</a>
+        <p class="eyebrow">For worship teams</p>
+        <h2>Learn the songs with your team</h2>
+        <p class="lead">Every song page has the lyrics, a free chord chart where one is ready, and notes on keys and chords so your team can learn it and lead your congregation in it.</p>
+        <div class="btn-row" style="margin-top:18px">
+          <a class="btn primary" href={href('/songs/behold-our-god')}>Start with "Behold Our God"</a>
+          <a class="btn ghost" href={href('/songs')}>Browse all songs</a>
         </div>
       </div>
-      <div class="embed" style="aspect-ratio:auto;height:352px">
-        <iframe title="West Coast Revival on Spotify" src="https://open.spotify.com/embed/artist/5K4EsfuyB0ltAeK7GmxLT5?utm_source=generator&theme=0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      <div class="card">
+        <h3>Need a different key?</h3>
+        <p class="muted">Tell us the song and the key your congregation sings best in, and we'll do our best to prepare a chart.</p>
+        <div class="btn-row" style="margin-top:12px">
+          <a class="btn ghost" href={href('/contact')}>Ask for a chart</a>
+        </div>
       </div>
     </div>
   </section>
@@ -132,12 +196,12 @@ const STORE_ON = false; // switched on in phase 3
   <!-- 7. Who we are -->
   <section class="section">
     <div class="wrap grid two">
-      <div class="photo"><img src="/img/brothers-portrait-800.webp" alt="Brothers Ryan and Jonathan Baird" loading="lazy" /></div>
+      <div class="photo"><img width="800" height="832" src="/img/brothers-portrait-800.webp" alt="Brothers Ryan and Jonathan Baird" loading="lazy" /></div>
       <div>
         <p class="eyebrow">Who we are</p>
-        <h2>Two brothers, one aim</h2>
+        <h2>A ministry led by two brothers</h2>
         <p class="lead">{SITE.mission}</p>
-        <p>Our goal is to plug a cord into the Bible, put the other end in an amplifier and dial it up to 11. There are no songs creative or loud enough to be worthy of the greatness of God, but we're going to give it our best.</p>
+        <p>Jonathan and Ryan Baird lead West Coast Revival as a nonprofit ministry. We write songs for congregations, give churches the charts to lead them, and come alongside local worship teams so their churches can sing the truth of Scripture with all their hearts.</p>
         <a class="btn ghost" href={href('/about')}>Our story</a>
       </div>
     </div>
@@ -149,10 +213,10 @@ const STORE_ON = false; // switched on in phase 3
       <p class="eyebrow">Invite us</p>
       <h2>Bring West Coast Revival to your church</h2>
       <div class="grid four" style="margin-top:24px">
-        <a class="tile" href={href('/invite')}><img src="/img/band-best-800.webp" alt="" loading="lazy" /><div class="tile-body"><h3>Conference worship leading</h3></div></a>
-        <a class="tile" href={href('/invite')}><img src="/img/img-8084-800.webp" alt="" loading="lazy" /><div class="tile-body"><h3>Concerts and worship nights</h3></div></a>
-        <a class="tile" href={href('/invite')}><img src="/img/ryan-worship-800.webp" alt="" loading="lazy" /><div class="tile-body"><h3>Speaking and teaching</h3></div></a>
-        <a class="tile" href={href('/invite')}><img src="/img/img-8324-800.webp" alt="" loading="lazy" /><div class="tile-body"><h3>Workshops and seminars</h3></div></a>
+        <a class="tile" href={href('/invite')}><img width="800" height="533" src="/img/band-best-800.webp" alt="" loading="lazy" /><div class="tile-body"><h3>Conference worship leading</h3></div></a>
+        <a class="tile" href={href('/invite')}><img width="800" height="533" src="/img/img-8084-800.webp" alt="" loading="lazy" /><div class="tile-body"><h3>Worship nights</h3></div></a>
+        <a class="tile" href={href('/invite')}><img width="800" height="533" src="/img/ryan-worship-800.webp" alt="" loading="lazy" /><div class="tile-body"><h3>Speaking and teaching</h3></div></a>
+        <a class="tile" href={href('/invite')}><img width="800" height="533" src="/img/img-8324-800.webp" alt="" loading="lazy" /><div class="tile-body"><h3>Workshops and seminars</h3></div></a>
       </div>
       <p style="margin-top:24px"><a class="btn primary" href={href('/invite')}>Send an inquiry</a></p>
     </div>
@@ -166,7 +230,7 @@ const STORE_ON = false; // switched on in phase 3
     <div class="wrap">
       <p class="eyebrow">Partner with us</p>
       <h2>Keep the songs free</h2>
-      <p class="lead">Gifts fund new recordings, free charts for churches and Worship Is Warfare. West Coast Revival is a 501(c)(3) nonprofit.</p>
+      <p class="lead">Gifts fund new songs for congregations, free charts for churches and our morning devotional. West Coast Revival is a 501(c)(3) nonprofit.</p>
       <a class="btn primary" href={href('/give')}>Give</a>
     </div>
   </section>

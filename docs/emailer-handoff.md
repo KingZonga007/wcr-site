@@ -1,5 +1,14 @@
 # Emailer handoff (from the cloud Claude Code session, Nov 10 to 27, 2026)
 
+> **Update, Nov 28 2026 (merge into `main`).** Sections 3 to 6 below are history. What changed:
+> - Merged with `main`; the 6 conflicts are resolved as section 5 describes.
+> - Database is **Supabase** (project `wcr-email`), not Neon: Neon's signup check fails in the Claude desktop browser. `pg` works unchanged. Env var renamed to `EMAIL_DATABASE_URL` (+ `DB_PASSWORD`).
+> - All scheduling runs on **Netlify scheduled functions** (`email-run` every 15 minutes, `email-backup` weekly). The GitHub workflows are removed, so no GitHub secrets are needed. Email files are bundled, so `emails/` edits deploy.
+> - Section 4 gaps are built: `DAILY_SEND_LIMIT` across every send (`email/lib/budget.mjs`), priority order confirmations > welcome > release > episode/video > digest > campaigns (`email/lib/runner.mjs`), confirmations wait for budget, campaigns pause and resume, import drips, stats shows the budget.
+> - Ryan's decisions (Nov 28): emails say **Morning Devotional** and link `/devotionals`; signup promise stays "about once a week"; keep the November Resend account.
+> - Other fixes: `/api/subscribe` always answers the same 200; webhook rejects stale signatures and ignores temporary bounces; thanks page states are client-side (the site is static); functions use `config.path` instead of the `/api/*` redirect.
+> - Tests: `npm run test:email`. Runbook: "Email list" in `README.md`.
+
 Everything below lives on the branch **`emailer-v1`** of KingZonga007/wcr-site. It is **not merged into `main`**. Read this file first, then the "Email list" section of `README.md` on this branch, then `docs/emailer-v1-spec.md` **on `main`** (it was finalized after this branch started; see "Gaps" below).
 
 ```bash

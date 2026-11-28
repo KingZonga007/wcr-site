@@ -114,7 +114,10 @@ async function appleCatalog(state) {
     if (!state.appleArtistId) return [];
   }
   const l = await fetch(`https://itunes.apple.com/lookup?id=${state.appleArtistId}&entity=song&limit=200&sort=recent`).then((r) => r.json());
-  return l.results.filter((t) => t.wrapperType === 'track').map((t) => ({
+  // Apple lists a different 1970s band under the same artist page: ignore anything before WCR's first release (2005),
+  // and the album intro track.
+  const keep = (t) => t.releaseDate && t.releaseDate.slice(0, 4) >= '2005' && !/^intro$/i.test(t.trackName || '');
+  return l.results.filter((t) => t.wrapperType === 'track').filter(keep).map((t) => ({
     title: t.trackName.replace(/\s*\((?:live|feat\.[^)]*)\)\s*$/i, ''), fullTitle: t.trackName, album: t.collectionName,
     date: (t.releaseDate || '').slice(0, 10), apple: t.trackViewUrl, artwork: (t.artworkUrl100 || '').replace('100x100', '600x600'),
     single: t.trackCount === 1 || / - single$/i.test(t.collectionName),
@@ -137,6 +140,7 @@ export async function updateReleases(songs) {
   const state = readJSON(relFile, { appleArtistId: null, releases: [] });
   const tracks = await appleCatalog(state);
   const sp = await spotifyReleases();
+  const before = JSON.stringify([state.releases, state.latest]);
   const known = new Map(state.releases.map((r) => [norm(r.title) + r.date, r]));
   for (const t of tracks) {
     const key = norm(t.title) + t.date;
@@ -148,7 +152,9 @@ export async function updateReleases(songs) {
   }
   state.releases = [...known.values()].sort((a, b) => b.date.localeCompare(a.date));
   state.latest = state.releases.find((r) => r.single) || state.releases[0] || null;
-  state.checkedAt = new Date().toISOString();
+  // Only touch checkedAt when something real changed: a timestamp-only commit would trigger a
+  // Netlify deploy (15 credits) every run and use up the free plan.
+  if (JSON.stringify([state.releases, state.latest]) !== before) state.checkedAt = new Date().toISOString();
 
   // Apply exact links to songs; add any song not on the site yet.
   for (const r of [...state.releases].reverse()) {
