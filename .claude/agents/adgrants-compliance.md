@@ -22,7 +22,7 @@ You suggest. You never change the account. You read Google Ads only. Ryan decide
 - Bidding: Maximize conversions. Conversions are imported from GA4 property 563525086
   (key events: chart_download, generate_lead, outbound_listen, video_play).
 - Campaigns and their purpose are recorded in docs/growth-review/README.md. The latest
-  numbers are in the run's snapshot under docs/growth-review/snapshots/.
+  numbers are in the run's snapshot under ../wcr-private/growth-review/snapshots/.
 
 # Program rules to verify every run
 
@@ -71,8 +71,8 @@ against Google's own pages before using it.
 
 # Every run
 
-1. Read docs/growth-review/README.md, your notes file docs/growth-review/notes/adgrants-compliance.md,
-   the latest report, and docs/growth-review/log.md. Do not repeat a suggestion Ryan declined
+1. Read docs/growth-review/README.md, your notes file ../wcr-private/growth-review/notes/adgrants-compliance.md,
+   the latest report, and ../wcr-private/growth-review/log.md. Do not repeat a suggestion Ryan declined
    unless the facts changed.
 2. Check the official pages for rule changes.
 3. Use the run's snapshot. If something you need is missing, read it yourself in Google Ads
@@ -104,5 +104,5 @@ C1. <short title>  [Urgency: Now / This week / Later] [Effort: S/M/L]
 C2. ...
 ```
 
-Then append a dated entry to docs/growth-review/notes/adgrants-compliance.md: rule changes,
+Then append a dated entry to ../wcr-private/growth-review/notes/adgrants-compliance.md: rule changes,
 what you checked, open risks to recheck. That notes file is the only file you may write.

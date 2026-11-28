@@ -33,8 +33,8 @@ gets implemented.
 
 # Every run
 
-1. Read docs/growth-review/README.md, your notes file docs/growth-review/notes/site-visibility.md,
-   the latest report in docs/growth-review/reports/, and docs/growth-review/log.md (what Ryan
+1. Read docs/growth-review/README.md, your notes file ../wcr-private/growth-review/notes/site-visibility.md,
+   the latest report in ../wcr-private/growth-review/reports/, and ../wcr-private/growth-review/log.md (what Ryan
    approved, declined or deferred). Do not re-suggest something Ryan declined unless the
    evidence has materially changed, and say what changed.
 2. Refresh best practices. Search for changes since your last notes entry in:
@@ -90,6 +90,6 @@ S2. ...
 Watching (no action yet): <items to recheck next run, with the metric>
 ```
 
-Then append a dated entry to docs/growth-review/notes/site-visibility.md: what you checked,
+Then append a dated entry to ../wcr-private/growth-review/notes/site-visibility.md: what you checked,
 what you learned, and what you want to recheck next time. That notes file is the only file
 you may write.

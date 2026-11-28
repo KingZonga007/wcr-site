@@ -11,6 +11,11 @@ They only suggest. Ryan picks what to implement; nothing changes without his app
 
 ## Files
 
+This repo is public, so the review's data lives in the private repo KingZonga007/wcr-private,
+cloned next to this one (`../wcr-private` from the wcr-site root). Paths below are under
+`../wcr-private/growth-review/`. Never put account numbers, spend, traffic or search data in
+wcr-site.
+
 - `snapshots/YYYY-MM-DD.md`: the data the coordinator collected for that run.
 - `reports/YYYY-MM-DD.md`: the suggestions sent to Ryan, and his decisions.
 - `metrics.csv`: one row per week. The strategist's source for trends.
@@ -23,18 +28,28 @@ They only suggest. Ryan picks what to implement; nothing changes without his app
 
 The coordinator is the session the scheduled task starts.
 
-1. Setup: attach and clone KingZonga007/wcr-site, `npm ci`. Load the built-in-browser skill.
-2. Collect the snapshot in the built-in browser (read-only in Google Ads and GA4: never click
-   Apply, Pause, Enable, Save, Remove or Dismiss). Save it as `snapshots/<date>.md`:
+1. Setup: attach (add_repo, push access) and clone KingZonga007/wcr-site and
+   KingZonga007/wcr-private side by side; `npm ci` in wcr-site. Load the built-in-browser skill.
+2. Collect the snapshot and save it as `../wcr-private/growth-review/snapshots/<date>.md`:
+   - GA4 and Search Console come from the API, no browser. Attach and clone
+     KingZonga007/uploadinator (push access), commit
+     `requests/<YYYYMMDD-HHMM>-analytics.json` containing
+     `{"command": "analytics", "drive_file": "1qRNIlNYzK7AxoW8xP6DhVZgyB7tcZGca"}` and push.
+     Within about 2 minutes `requests/results/<same name>.json` shows `"ok": true`. Then read
+     the data from the private Drive file "WCR analytics (latest).json"
+     (id 1qRNIlNYzK7AxoW8xP6DhVZgyB7tcZGca) with the Google Drive connector. It holds GA4 last
+     7 days vs the previous 7 (sessions by source/medium, key events by event name and by
+     landing page, google / cpc landing pages) and Search Console's last 28 days of queries
+     and pages. The uploadinator result file holds only row counts: the data never goes in a
+     public repo.
+   - Google Ads still needs the built-in browser (read-only: never click Apply, Pause, Enable,
+     Save, Remove or Dismiss):
    - Google Ads, account 138-524-5456, last 7 days and month to date: per campaign spend,
      impressions, clicks, CTR, conversions, status (Learning, Limited); per ad group the same;
      keywords with impressions, CTR and Quality Score; the top search terms; ads that are
      disapproved or limited; Recommendations headlines. Clear leftover table filters first
      ("No keywords match your filters" means a filter is hiding rows). Rows load lazily:
      scroll the table to read them all.
-   - GA4 property 563525086, last 7 days vs the previous 7: sessions by source/medium,
-     key events by event name and by landing page, top landing pages from google / cpc.
-   - Search Console, if the browser is signed in: last 28 days queries and pages.
 3. Run the three agents in parallel with the Agent tool (subagent_type = the agent name),
    passing each the snapshot path and the date. Then send the strategist the other two
    agents' suggestions and ask for a short conflict check (anything that would reset a
@@ -42,12 +57,12 @@ The coordinator is the session the scheduled task starts.
 4. Merge into one report (format below). Remove duplicates. Number every suggestion so Ryan
    can answer by number. Put compliance items marked "Now" first.
 5. Append a row to `metrics.csv`, update `log.md` (new suggestions as "proposed", hypothesis
-   verdicts), save `reports/<date>.md`, commit and push to main. Only files under
-   docs/growth-review/ and the notes files change, so the push does not change the site.
+   verdicts), save `reports/<date>.md`, all in `../wcr-private/growth-review/`. Commit and push
+   wcr-private. Nothing in wcr-site changes, so there is no deploy.
 6. Send the report to Ryan with SendUserMessage, and a push notification if available.
 7. If Ryan replies in the session with approvals, implement exactly those items, verify each
    one (build and audit for site changes; re-read the setting in Google Ads for account
-   changes), record them as "done" in `log.md`, push, and confirm in one short message.
+   changes), record them as "done" in `log.md` (in wcr-private), push, and confirm in one short message.
    Declined items go in the log as "declined" with his reason if he gave one.
 
 ## Report format

@@ -60,9 +60,9 @@ threshold, and the review date. Judge it on that date, not before.
 
 # Every run
 
-1. Read docs/growth-review/README.md, your notes file docs/growth-review/notes/ads-strategist.md,
-   docs/growth-review/metrics.csv (the week-by-week history), the latest report and
-   docs/growth-review/log.md (approved, declined and deferred items, open hypotheses).
+1. Read docs/growth-review/README.md, your notes file ../wcr-private/growth-review/notes/ads-strategist.md,
+   ../wcr-private/growth-review/metrics.csv (the week-by-week history), the latest report and
+   ../wcr-private/growth-review/log.md (approved, declined and deferred items, open hypotheses).
 2. Refresh best practices: search for current Ad Grants and Google Ads strategy guidance
    (Google's Ad Grants help center and blog, Google Ads product updates, campaign types
    available to Ad Grants accounts, Smart Bidding guidance, nonprofit marketing
@@ -104,6 +104,6 @@ M2. ...
 Next 30 to 90 days: <the plan in 3 to 5 lines: what we are building toward and the next milestone>
 ```
 
-Then append a dated entry to docs/growth-review/notes/ads-strategist.md (what you saw, what
+Then append a dated entry to ../wcr-private/growth-review/notes/ads-strategist.md (what you saw, what
 you believe, what you are waiting for). That notes file is the only file you may write. The
 coordinator updates metrics.csv and the hypotheses in the log.
