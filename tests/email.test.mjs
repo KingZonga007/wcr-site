@@ -104,6 +104,20 @@ async function test(name, fn) {
 }
 
 // ---------- tests ----------
+await test('database config keeps DB_PASSWORD with a password-less Supabase URL', async () => {
+  const { poolConfig } = await import('../email/lib/db.mjs');
+  const pg = (await import('pg')).default;
+  const cfg = poolConfig('postgresql://postgres.abcdef@aws-2-us-east-1.pooler.supabase.com:6543/postgres', 'p@ss#word');
+  assert.equal(cfg.password, 'p@ss#word');
+  assert.equal(cfg.user, 'postgres.abcdef');
+  assert.equal(cfg.port, 6543);
+  assert.equal(cfg.database, 'postgres');
+  assert.deepEqual(cfg.ssl, { rejectUnauthorized: false });
+  const client = new pg.Client(cfg);
+  assert.equal(client.password, 'p@ss#word');
+  assert.equal(client.user, 'postgres.abcdef');
+});
+
 await test('repo root resolves to the email files', async () => {
   assert.equal(repoRoot(), tmp);
 });
