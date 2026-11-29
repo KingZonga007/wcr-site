@@ -145,14 +145,17 @@ def word_img(text, fnt=font, track=TRACK, pad=0):
     return im
 
 SPACE = font.getlength(' ') + 10
+FONT_I = FONT.replace('Bold.ttf', 'BoldItalic.ttf')
+font_i = ImageFont.truetype(FONT_I, FS)
+SPACE_I = font_i.getlength(' ') + 10
 
 def layout_line(L):
     words = [(w[0].upper(), w[1]) for w in L['words']]
     forced = [(w[2] if len(w) > 2 else 0) for w in L['words']]
-    fnt, SPACE_ = font, SPACE
+    fnt, SPACE_ = (font_i, SPACE_I) if L.get('italic') else (font, SPACE)
     if any(forced):   # a round: two fixed rows; shrink the font if a row is too wide
         for sz in range(FS, 59, -4):
-            fnt = ImageFont.truetype(FONT, sz); SPACE_ = fnt.getlength(' ') + 10 * sz / FS
+            fnt = ImageFont.truetype(FONT_I if L.get('italic') else FONT, sz); SPACE_ = fnt.getlength(' ') + 10 * sz / FS
             ws = [sum(word_img(w, fnt).width for (w, _), f in zip(words, forced) if f == r) + SPACE_ * (forced.count(r) - 1) for r in (0, 1)]
             if max(ws) <= 1680: break
     imgs = [word_img(w, fnt, pad=PAD) for w, _ in words]

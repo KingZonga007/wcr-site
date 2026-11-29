@@ -51,6 +51,8 @@ for si, s in enumerate(secs):
     for ln in s['lines']:
         # "lead line // second voice" = a round: both shown at once, second voice on the row below.
         # Mark the lead word after which the second voice enters with ^ (default: middle of the lead line).
+        ital = ln.startswith('*') and ln.endswith('*') and len(ln) > 2   # *line* = italic screen (echo/response)
+        if ital: ln = ln[1:-1].strip()
         p1, p2 = (ln.split('//', 1) + [''])[:2]
         toks, anchor = [], None
         for w in p1.split():
@@ -60,7 +62,7 @@ for si, s in enumerate(secs):
             toks.append([None if hid else d, norm(d)])
         P2 = [[w.strip('()').replace(',', ''), norm(w)] for w in p2.split()]
         if P2 and anchor is None: anchor = max(0, len(toks) // 2 - 1)
-        LINES.append(dict(sec=si, tokens=toks, p2=P2, anchor=anchor))
+        LINES.append(dict(sec=si, tokens=toks, p2=P2, anchor=anchor, italic=ital))
 
 # ---------- audio ----------
 w = wave.open(A.vox); RAW = np.frombuffer(w.readframes(w.getnframes()), np.int16)
@@ -249,7 +251,7 @@ LEAD = 0.3
 out = []
 for L in LINES:
     vis = [[d, round(t, 2)] for d, n, t in L['tokens'] if d] + [[d, round(t, 2), 1] for d, n, t in L['p2']]
-    out.append(dict(words=vis, show=round(vis[0][1] - LEAD, 2), sec=L['sec']))
+    out.append(dict(words=vis, show=round(vis[0][1] - LEAD, 2), sec=L['sec'], **({'italic': True} if L['italic'] else {})))
 for i, l in enumerate(out):
     nxt = out[i + 1]['show'] if i + 1 < len(out) else None
     last = l['words'][-1][1]
