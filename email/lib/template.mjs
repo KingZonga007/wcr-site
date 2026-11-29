@@ -223,7 +223,7 @@ function footerHtml({ unsubscribeUrl, assetBase }) {
   const small = `margin:0 0 8px;font-family:${SANS};font-size:13px;line-height:1.6;color:${C.muted}`;
   return `<tr><td align="center" style="padding:30px 24px 40px">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto 22px"><tr>${icons}</tr></table>
-${unsubscribeUrl ? `<p style="${small}">You're getting this because you signed up at <a href="${CONFIG.siteUrl}" style="color:${C.muted};text-decoration:underline">westcoastrevival.org</a>.</p>` : ''}
+${unsubscribeUrl ? `<p style="${small}">You're getting this because you're on the <a href="${CONFIG.siteUrl}" style="color:${C.muted};text-decoration:underline">West Coast Revival</a> email list.</p>` : ''}
 <p style="${small}">${CONFIG.fromName} &middot; ${CONFIG.address}</p>
 ${unsubscribeUrl ? `<p style="${small}"><a href="${esc(unsubscribeUrl)}" style="color:${C.panelInk};text-decoration:underline">Unsubscribe</a></p>` : ''}
 </td></tr>`;
@@ -282,7 +282,7 @@ ${footerHtml({ unsubscribeUrl, assetBase })}
 </html>`;
 
   const footerText = unsubscribeUrl
-    ? `You're getting this because you signed up at westcoastrevival.org.\n${CONFIG.fromName}, ${CONFIG.address}\nUnsubscribe: ${unsubscribeUrl}`
+    ? `You're getting this because you're on the West Coast Revival email list.\n${CONFIG.fromName}, ${CONFIG.address}\nUnsubscribe: ${unsubscribeUrl}`
     : `${CONFIG.fromName}, ${CONFIG.address}`;
   const text = `${meta.eyebrow ? `${meta.eyebrow.toUpperCase()}\n\n` : ''}${toPlainText(bodyHtml)}\n\n---\n${footerText}`;
   return { html, text };

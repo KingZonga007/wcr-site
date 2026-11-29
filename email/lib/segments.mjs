@@ -1,6 +1,6 @@
 import { query } from './db.mjs';
 
-const TAG_SEGMENTS = new Set(['musician', 'wiw_reminders', 'chart_waitlist']);
+const TAG_SEGMENTS = new Set(['musician', 'wiw_reminders', 'chart_waitlist', 'gmail_import']);
 
 // 'all' and 'test' (handled separately by the caller) aside, a segment name is
 // just a tag every matching subscriber carries. 'wiw_digest' is everyone who
