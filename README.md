@@ -1,5 +1,7 @@
 # West Coast Revival website
 
+Operations overview (what runs where, how to ask for things): [docs/operations.md](docs/operations.md).
+
 Static Astro site. Content lives in files:
 
 - `content/songs.csv`: master song list (source). Run `python3 scripts/build_songs.py content/songs.csv src/data/songs.json` after editing.

@@ -1,5 +1,7 @@
 # wcr-site: rules for Claude sessions
 
+Start with `docs/operations.md`: what runs where across all WCR repos and jobs, and how Ryan asks for things.
+
 ## Deploy budget (read before pushing)
 
 Netlify deploys this site on every push to `main`, and each production deploy costs 15 credits. The plan includes 1,000 credits a month (about 66 deploys). In November 2026 the credits ran out in two weeks because sessions pushed many small commits, and deploys froze until the next cycle.

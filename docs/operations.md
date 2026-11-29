@@ -1,0 +1,68 @@
+# WCR operations: what runs where
+
+The one page to read first. Any Claude session (phone, web, scheduled) can run WCR work from
+here. Updated Nov 28, 2026.
+
+## How Ryan asks for things
+
+Say it in any Claude chat, from any device. Claude commits the change or a request file, and
+the cloud does the rest.
+
+| Ryan says | What Claude does |
+| --- | --- |
+| "upload" plus a start date | Commits an `upload` request to uploadinator (Shorts from the WCR Shorts Drive folder, one a day), then sets each Related video in YouTube Studio and commits `mark-related` |
+| "run comments" or "run a tick" | Commits a `tick` request to uploadinator |
+| "status of the Shorts" | Commits a `status` request and reads the result |
+| A site change | Edits wcr-site and pushes once (see the deploy budget in CLAUDE.md) |
+| Approves a devotional draft | The Tue/Thu draft session publishes it |
+| Approves review items by number | The Monday review session makes those changes |
+
+## Repos
+
+| Repo | Visibility | Holds |
+| --- | --- | --- |
+| KingZonga007/wcr-site | Public | The website (Netlify), the email list code, the content workflow, review process docs, the expert agents |
+| KingZonga007/uploadinator | Public | Shorts upload, Meta scheduling, Instagram, comment replies, Facebook devotional posts, transcripts, analytics pulls. State in `state/` |
+| KingZonga007/wcr-private | Private | Weekly review data: snapshots, reports, metrics, log, agent notes |
+
+Public repos never get secrets, subscriber data, spend, traffic or search data.
+
+## Cloud jobs
+
+| Job | Where | When |
+| --- | --- | --- |
+| Site deploy | Netlify, on push to wcr-site main | Each push (15 credits; about 2 a day max) |
+| New releases and episodes, ESV text | wcr-site GitHub Action `update-content` | Every 2 hours |
+| Email sends (welcome, campaigns) | Netlify scheduled function `email-run` | Every 15 minutes |
+| Email list backup to info@ | Netlify scheduled function `email-backup` | Mondays |
+| Meta scheduling, Instagram at post time, devotional posts (hourly), comment replies (every 2 hours), move finished Shorts to Posted | uploadinator GitHub Action `tick` | Every 10 minutes |
+| Requests (upload, mark-related, mark-meta, status, check, tick, transcript, analytics) | uploadinator GitHub Action `command` | When a `requests/*.json` file is pushed |
+
+Request formats: uploadinator `requests/README.md`. Failures email Ryan through GitHub.
+
+## Scheduled Claude tasks
+
+| Task | When (Arizona) | Needs Ryan's Mac? |
+| --- | --- | --- |
+| Morning Devotional draft | Tue, Thu 9:47am | No. Transcript from YouTube captions. Full text goes to Ryan for approval |
+| Episode recap | Tue, Thu, Fri 1:47pm | No |
+| Weekly growth review | Mon 10:13am | Yes, for Google Ads in the built-in browser. GA4 and Search Console come from the API |
+| Comment likes and hearts | Every 4 hours | Yes, Chrome (YouTube has no API for hearts) |
+| H, J, K campaign check | Daily 12:23pm, until Dec 21 | Yes, Google Ads in the built-in browser |
+
+## Where things live
+
+| Thing | Place |
+| --- | --- |
+| New Shorts | Google Drive folder "WCR Shorts"; finished ones move to its "Posted" subfolder |
+| Analytics pulls | Google Drive "WCR Reports" folder, file "WCR analytics (latest).json" |
+| Upload log, comment state, timers | uploadinator `state/` |
+| Review history | wcr-private `growth-review/` |
+| Songs master list | Google Sheet "West Coast Revival (WCR) Master Song List" |
+| Keys | GitHub secrets (uploadinator), Netlify environment variables (wcr-site), Google Cloud project "WCR Automation" |
+
+## Still on the Mac
+
+Live stream (OBS), video editing (CapCut, also on the phone), lyric video renders, Reservinator,
+and the browser-only steps above. Keep the Mac plugged in and the Claude app open so those
+tasks can reach it.
