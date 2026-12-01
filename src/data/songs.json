@@ -1276,19 +1276,25 @@
   {
     "slug": "depth-of-mercy",
     "title": "Depth of Mercy",
-    "key": null,
+    "key": "A",
     "writers": null,
     "themes": [
       "Hymn",
       "Mercy"
     ],
-    "ccli": null,
+    "ccli": "7215224",
     "charts": {
-      "recording": null,
-      "congregational": null,
+      "recording": {
+        "key": "A",
+        "file": "/charts/depth-of-mercy-A.pdf"
+      },
+      "congregational": {
+        "key": "A",
+        "file": "/charts/depth-of-mercy-A.pdf"
+      },
       "extras": []
     },
-    "lyrics": null,
+    "lyrics": "<h3>Verse 1</h3><p>Depth of mercy can there be<br>Mercy still reserved for me<br>Could my God His wrath forbear<br>Me the chief of sinners spare<br>My Savior’s life poured out that day<br>An endless store of mercy gave<br>Grace exceeding all my sin<br>Grace abounding once again</p><h3>Verse 2</h3><p>I my Master have denied<br>I afresh have crucified<br>And profaned His holy Name<br>Putting him to open shame<br>This you felt that dreadful day<br>You bled and died my soul to save<br>Grace exceeding all my sin<br>Grace abounding once again<br>Grace abounding without end</p><h3>Verse 3</h3><p>Now incline me to repent<br>Let me now my sins lament<br>Spirit use this sweet remorse<br>Weep believe and sin no more<br>You planned to die and make a way<br>Planned that I would ask one day for<br>Grace exceeding all my sin<br>Grace abounding once again<br>Grace abounding without end</p><h3>Verse 4</h3><p>Oh who can see the end of Grace<br>A million miles yet still remain<br>Heights to which I’ll never climb<br>Depths of which I’ll never find<br>Eternal days will find me yet<br>Still with endless praises left<br>Grace exceeding all my sin<br>Grace abounding once again</p>",
     "story": null,
     "youtubeId": null,
     "recordings": [
@@ -1313,7 +1319,22 @@
       "amazon": "https://music.amazon.com/search/West%20Coast%20Revival%20Depth%20of%20Mercy",
       "exact": true
     },
-    "wcrCopyrightYear": 2015
+    "wcrCopyrightYear": 2015,
+    "chartInfo": {
+      "sections": [
+        "Verse 1",
+        "Verse 2",
+        "Verse 3",
+        "Verse 4"
+      ],
+      "chords": [
+        "A",
+        "D",
+        "F#m"
+      ],
+      "tempo": 128,
+      "time": "2/4"
+    }
   },
   {
     "slug": "i-want-to-wake-up",
