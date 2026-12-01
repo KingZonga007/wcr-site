@@ -60,11 +60,12 @@ export function parseEpisode(youtubeId, date, rawTitle, description, songs) {
   const title = parts.filter((p) => !/worship is warfare/i.test(p) && !/friday deep dive/i.test(p)).join(' | ') || `Episode ${num}`;
   const lines = decode(description || '').split('\n').map((l) => l.trim()).filter((l) => l.startsWith('- ')).map((l) => l.slice(2).trim());
   const scripture = [], sung = [];
-  // Descriptions alternate: song, Scripture, song, Scripture. Parity decides, so a song
-  // named like a passage ("Isaiah 53") stays a song.
-  lines.forEach((l, i) => {
-    const isScripture = lines.length % 2 === 0 ? i % 2 === 1 : SCRIPTURE.test(l) && !matchSong(l, songs);
-    if (isScripture) scripture.push((l.match(SCRIPTURE) || [l])[0]); else sung.push(l);
+  // A Bible reference is Scripture, never a song. The one exception is a WCR song whose
+  // title is a reference ("Isaiah 53"): an exact title match stays a song.
+  lines.forEach((l) => {
+    const ref = l.match(SCRIPTURE);
+    const isSongTitle = songs.some((s) => key(s.title) === key(l));
+    if (ref && !isSongTitle) scripture.push(ref[0]); else sung.push(l);
   });
   const wcr = [...new Set(sung.map((s) => matchSong(s, songs)?.slug).filter(Boolean))];
   if (deepDive) { const m = matchSong(title, songs); if (m && !wcr.includes(m.slug)) wcr.push(m.slug); }
@@ -74,11 +75,16 @@ export function parseEpisode(youtubeId, date, rawTitle, description, songs) {
 
 export function mergeEpisodes(existing, incoming) {
   const byNum = new Map(existing.map((e) => [e.number, e]));
-  for (const e of incoming) {
-    if (!e) continue;
+  const list = incoming.filter(Boolean);
+  const feedIds = new Set(list.map((e) => e.youtubeId));
+  const oldest = list.reduce((d, e) => (e.date < d ? e.date : d), '9999');
+  // An episode's video is gone if it falls inside the feed window but is no longer in it
+  // (a failed live stream deleted and re-uploaded as a regular video).
+  const gone = (cur) => list.length > 0 && cur.date >= oldest && !feedIds.has(cur.youtubeId);
+  for (const e of list) {
     const cur = byNum.get(e.number);
     // Keep the original airing; a restream never replaces an original.
-    if (!cur || (cur.restream && !e.restream) || (!e.restream && !cur.restream && e.date < cur.date)) byNum.set(e.number, e);
+    if (!cur || gone(cur) || (cur.restream && !e.restream) || (!e.restream && !cur.restream && e.date < cur.date)) byNum.set(e.number, e);
   }
   return [...byNum.values()].map(({ restream, ...e }) => e).sort((a, b) => b.number - a.number);
 }
@@ -90,7 +96,7 @@ async function fetchYouTubeFeed() {
     date: ((e.match(/<published>([^<]+)/) || [])[1] || '').slice(0, 10),
     title: (e.match(/<title>([^<]+)/) || [])[1] || '',
     desc: (e.match(/<media:description>([\s\S]*?)<\/media:description>/) || [])[1] || '',
-  })).filter((v) => /worship is warfare/i.test(v.title));
+  })).filter((v) => /worship is warfare|morning devotional/i.test(v.title));
 }
 
 // ---------- Releases ----------
