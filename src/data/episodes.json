@@ -1,5 +1,29 @@
 [
   {
+    "number": 157,
+    "slug": "157-the-word-became-flesh",
+    "title": "The Word became flesh",
+    "date": "2026-12-01",
+    "youtubeId": "_IIBF5yF7dE",
+    "kind": "Live",
+    "scripture": [
+      "Isaiah 25:9",
+      "John 1:1-5",
+      "Luke 1:78-79",
+      "John 8:12"
+    ],
+    "sung": [
+      "Isaiah 9:6",
+      "Come Thou Long Expected Jesus",
+      "In The Beginning",
+      "O Come O Come Emmanuel"
+    ],
+    "songs": [
+      "in-the-beginning"
+    ],
+    "summary": null
+  },
+  {
     "number": 156,
     "slug": "156-thanksgiving-special",
     "title": "Thanksgiving Special",

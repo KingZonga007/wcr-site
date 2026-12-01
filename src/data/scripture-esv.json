@@ -995,5 +995,33 @@
         "text": "He who testifies to these things says, “Surely I am coming soon.” Amen. Come, Lord Jesus!"
       }
     ]
+  },
+  "Isaiah 25:9": {
+    "verses": [
+      {
+        "n": 9,
+        "text": "It will be said on that day, “Behold, this is our God; we have waited for him, that he might save us. This is the LORD; we have waited for him; let us be glad and rejoice in his salvation.”"
+      }
+    ]
+  },
+  "Luke 1:78-79": {
+    "verses": [
+      {
+        "n": 78,
+        "text": "because of the tender mercy of our God, whereby the sunrise shall visit us from on high"
+      },
+      {
+        "n": 79,
+        "text": "to give light to those who sit in darkness and in the shadow of death, to guide our feet into the way of peace.”"
+      }
+    ]
+  },
+  "John 8:12": {
+    "verses": [
+      {
+        "n": 12,
+        "text": "Again Jesus spoke to them, saying, “I am the light of the world. Whoever follows me will not walk in darkness, but will have the light of life.”"
+      }
+    ]
   }
 }
