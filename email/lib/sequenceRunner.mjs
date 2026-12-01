@@ -25,6 +25,9 @@ export async function sendDueSequenceSteps(subscriberId) {
 
   for (const step of steps) {
     if (step.delayDays > elapsedDays) break;
+    // A step marked `paused: true` is skipped for now. Nothing is reserved, so
+    // anyone who missed it gets it on the next run after the flag is removed.
+    if (step.meta?.paused) continue;
     if (!canSendNow(lastSentAt)) break;
     const blocked = await blockedReason('high');
     if (blocked) return { sent, stoppedFor: blocked };

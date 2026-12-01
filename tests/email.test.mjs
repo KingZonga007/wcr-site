@@ -72,6 +72,7 @@ await query(readFileSync(path.join(ROOT, 'db', 'schema.sql'), 'utf8')); // re-ru
 const { runAll } = await import('../email/lib/runner.mjs');
 const { makeToken } = await import('../email/lib/token.mjs');
 const { repoRoot } = await import('../email/lib/paths.mjs');
+const { loadSequenceSteps } = await import('../email/lib/content.mjs');
 const subscribe = (await import('../netlify/functions/subscribe.mjs')).default;
 const confirm = (await import('../netlify/functions/confirm.mjs')).default;
 const unsubscribe = (await import('../netlify/functions/unsubscribe.mjs')).default;
@@ -178,9 +179,11 @@ await test('welcome emails 2 and 3 go out on schedule from the scheduled run, ne
   assert.equal(outbox.filter((m) => to(m) === 'alice@example.com').length, 0);
   await query(`update subscribers set confirmed_at = now() - interval '3 days 1 hour', last_sent_at = now() - interval '3 days 1 hour' where email = 'alice@example.com'`);
   await runAll();
-  assert.equal(outbox.filter((m) => to(m) === 'alice@example.com').length, 1);
+  // A welcome step marked `paused: true` (being rewritten) must not go out.
+  const day3Expected = loadSequenceSteps('welcome').find((s) => s.delayDays === 3)?.meta.paused ? 0 : 1;
+  assert.equal(outbox.filter((m) => to(m) === 'alice@example.com').length, day3Expected);
   await runAll();
-  assert.equal(outbox.filter((m) => to(m) === 'alice@example.com').length, 1);
+  assert.equal(outbox.filter((m) => to(m) === 'alice@example.com').length, day3Expected);
   await query(`update subscribers set confirmed_at = now() - interval '8 days', last_sent_at = now() - interval '4 days' where email = 'alice@example.com'`);
   clear();
   await runAll();
