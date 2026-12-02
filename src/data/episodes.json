@@ -1,10 +1,30 @@
 [
   {
+    "number": 158,
+    "slug": "158-the-king-has-come",
+    "title": "The King Has Come",
+    "date": "2026-12-01",
+    "youtubeId": "95bn-0tpCjE",
+    "kind": "Live",
+    "scripture": [
+      "Micah 5:2-5",
+      "2 Samuel 12",
+      "Luke 2:10-12"
+    ],
+    "sung": [
+      "O little Town of Bethlehem",
+      "What Child Is This",
+      "Hark the Herald"
+    ],
+    "songs": [],
+    "summary": null
+  },
+  {
     "number": 157,
     "slug": "157-the-word-became-flesh",
     "title": "The Word became flesh",
     "date": "2026-12-01",
-    "youtubeId": "_IIBF5yF7dE",
+    "youtubeId": "MOcRUiH6k94",
     "kind": "Live",
     "scripture": [
       "Isaiah 9:6",
