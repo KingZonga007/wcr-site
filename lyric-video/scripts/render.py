@@ -172,6 +172,14 @@ def layout_line(L):
             cost = max(a, b) - (160 if words[c][0].strip(',').lower() in ('and','but','for','from','at','into','will','are','to','yes') else 0)
             if best is None or cost < best[0]: best = (cost, c)
         rows = [list(range(best[1])), list(range(best[1], n))]
+        rw2 = lambda a, b: sum(IW[a:b]) + SPACE_ * (b - a - 1)
+        if max(rw2(0, best[1]), rw2(best[1], n)) > MAXW + 60 and n >= 3:   # too long for two rows: use three
+            b3 = None
+            for c1 in range(1, n - 1):
+                for c2 in range(c1 + 1, n):
+                    m = max(rw2(0, c1), rw2(c1, c2), rw2(c2, n))
+                    if b3 is None or m < b3[0]: b3 = (m, c1, c2)
+            rows = [list(range(b3[1])), list(range(b3[1], b3[2])), list(range(b3[2], n))]
     rw = [sum(IW[k] for k in r) + SPACE_ * (len(r) - 1) for r in rows]
     bw = max(rw) + 2 * PADX; bh = LINE_H * len(rows) + 2 * PADY - int(FS * 0.18)
     bx = (W - bw) // 2; by = (H - bh) // 2
