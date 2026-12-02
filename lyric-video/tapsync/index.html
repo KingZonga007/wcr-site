@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WCR Tap Sync</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0c1220; --panel:#141c2e; --line:#26324a; --text:#e8edf7; --dim:#8a96ad; --faint:#4a5670; --accent:#e0a050; --blue:#7fa6e8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Poppins, system-ui, sans-serif; }
+  .wrap { max-width:1100px; margin:0 auto; padding:24px 20px 60px; }
+  h1 { font-size:22px; margin:0 0 4px; letter-spacing:.5px; }
+  .sub { color:var(--dim); font-size:13px; margin-bottom:20px; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+  @media (max-width: 820px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .card h2 { font-size:13px; text-transform:uppercase; letter-spacing:1.5px; color:var(--dim); margin:0 0 10px; font-weight:600; }
+  textarea { width:100%; background:#0b111d; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:10px; font:14px/1.5 Poppins, sans-serif; resize:vertical; }
+  button, select, input[type=number] { background:#1d2840; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px 12px; font:600 13px Poppins, sans-serif; cursor:pointer; }
+  button:hover { border-color:var(--blue); }
+  button.primary { background:var(--accent); color:#1a1006; border-color:var(--accent); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+  .seg button { border-radius:0; margin:0; }
+  .seg button:first-child { border-radius:8px 0 0 8px; } .seg button:last-child { border-radius:0 8px 8px 0; }
+  .seg button.on { background:var(--blue); color:#0c1220; border-color:var(--blue); }
+  .stage { margin-top:16px; text-align:center; padding:28px 16px; border:1px solid var(--line); border-radius:10px; background:radial-gradient(ellipse at center, #1b2742 0%, #0c1220 70%); }
+  .tag { font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--accent); min-height:18px; }
+  .now { font-size:34px; font-weight:700; text-transform:uppercase; min-height:52px; letter-spacing:1px; line-height:1.35; }
+  .now span { color:var(--faint); padding:0 6px; border-bottom:3px solid transparent; }
+  .now span.done { color:var(--text); }
+  .now span.next { color:var(--text); border-bottom-color:var(--accent); }
+  .now .wd { display:inline-block; margin:0 10px; padding:0; border:0; color:inherit; }
+  .now .wd span { padding:0 1px; }
+  .now .dot { color:var(--faint); padding:0 2px; border:0; }
+  .next { font-size:16px; color:var(--dim); margin-top:10px; min-height:24px; text-transform:uppercase; }
+  .clock { font-variant-numeric: tabular-nums; color:var(--blue); font-size:14px; margin-top:12px; }
+  .keys { color:var(--dim); font-size:12px; margin-top:14px; line-height:1.8; }
+  kbd { background:#1d2840; border:1px solid var(--line); border-radius:4px; padding:1px 6px; font:600 11px Poppins, sans-serif; color:var(--text); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td { padding:6px 6px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  td.t { width:84px; font-variant-numeric: tabular-nums; color:var(--blue); cursor:pointer; white-space:nowrap; }
+  td.x .w { color:var(--dim); font-size:11px; font-variant-numeric: tabular-nums; display:block; }
+  td.n { width:210px; text-align:right; white-space:nowrap; }
+  td.n button { padding:3px 8px; font-size:12px; }
+  tr.sec td { color:var(--accent); font-size:12px; text-transform:uppercase; letter-spacing:1.5px; padding-top:14px; }
+  tr.cur td { background:#1b2742; }
+  tr.pending td.t { color:var(--dim); }
+  .list { max-height:460px; overflow:auto; margin-top:12px; }
+  audio { width:100%; margin-top:10px; }
+  .msg { color:var(--accent); font-size:13px; min-height:18px; margin-top:8px; }
+  .small { color:var(--dim); font-size:12px; }
+  input[type=number] { width:80px; cursor:text; }
+  .prog { color:var(--dim); font-size:12px; margin-top:6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>WCR Tap Sync</h1>
+  <div class="sub">Play the song and tap <kbd>Space</kbd> on each line, word or syllable. Copy the timings and paste them to Claude.</div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. Song audio</h2>
+      <input type="file" id="file" accept="audio/*">
+      <audio id="audio" controls></audio>
+      <div class="row">
+        <span class="small">Speed</span>
+        <select id="speed"><option value="1">1x</option><option value="0.85">0.85x</option><option value="0.75">0.75x</option><option value="0.6">0.6x</option></select>
+        <span class="small">Tap latency (sec)</span>
+        <input type="number" id="lat" value="0.15" step="0.05" min="0" max="1">
+      </div>
+    </div>
+    <div class="card">
+      <h2>2. Lyrics, one screen per line</h2>
+      <textarea id="lyrics" rows="8" placeholder="[Verse 1]&#10;Our God is working for the good&#10;&#10;[Bridge]&#10;You will reign forever / Let Your glory fill the earth"></textarea>
+      <div class="row">
+        <div class="seg"><button id="mLine">Tap lines</button><button id="mWord" class="on">Tap every word</button><button id="mSyl">Tap every syllable</button></div>
+        <button id="load">Load lyrics</button>
+      </div>
+      <div class="small" style="margin-top:8px">[Brackets] are section labels. "lead / second" is a round: lead words first, then a second pass for the second voice. Words in (parentheses) are skipped. In syllable mode, force a split with hyphens, e.g. right-eous-ness.</div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="tag" id="tag"></div>
+    <div class="now" id="now">Load audio and lyrics</div>
+    <div class="next" id="next"></div>
+    <div class="prog" id="prog"></div>
+    <div class="clock" id="clock">0:00.0</div>
+    <div class="row" style="justify-content:center">
+      <button class="primary" id="play">Play / Pause</button>
+      <button id="tap">Tap (Space)</button>
+      <button id="undo">Undo last</button>
+      <button id="restart">Start over</button>
+    </div>
+    <div class="keys"><kbd>Space</kbd> tap &nbsp; <kbd>Enter</kbd> play/pause &nbsp; <kbd>Backspace</kbd> undo last tap &nbsp; <kbd>&larr;</kbd><kbd>&rarr;</kbd> back/forward 5 sec</div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="grid" style="margin-top:16px">
+    <div class="card">
+      <h2>3. Review and adjust</h2>
+      <div class="small">Click a time to hear from just before it. <b>Redo</b> re-taps one line: it backs up, plays, and stops after that line. Nudge moves the whole line.</div>
+      <div class="list"><table id="tbl"></table></div>
+    </div>
+    <div class="card">
+      <h2>4. Send to Claude</h2>
+      <textarea id="out" rows="18" readonly></textarea>
+      <div class="row"><button class="primary" id="copy">Copy timings</button><span class="msg" id="copymsg" style="margin:0"></span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const audio = $('audio');
+let mode = 'word';
+let items = [];     // {type:'sec', text} | {type:'line', text, lead:[], w2:[], lt:[], t2:[], t}
+let slots = [];     // [li, key, k]   key: 't' (line mode) | 'lt' | 't2'
+let hist = [];      // tapped slot indices, for undo
+let redo = null;    // line index being re-tapped
+
+const fmt = t => { if (t == null) return '--:--.-'; const m = Math.floor(t / 60); const s = (t - m * 60).toFixed(1).padStart(4, '0'); return m + ':' + s; };
+const KEY = () => 'wcr-tapsync2:' + mode + ':' + $('lyrics').value.length + ':' + $('lyrics').value.slice(0, 60);
+const words = s => s.split(/\s+/).filter(w => w && !/^\(.*\)$/.test(w));
+const SYL_EXC = {
+  every: ['ev', 'ery'], everything: ['ev', 'ery', 'thing'], everyone: ['ev', 'ery', 'one'], heaven: ['heav', 'en'], heavens: ['heav', 'ens'],
+  glorious: ['glo', 'ri', 'ous'], jesus: ['je', 'sus'], savior: ['sav', 'ior'], saviors: ['sav', 'iors'], our: ['our'], hour: ['hour'],
+  fire: ['fire'], power: ['pow', 'er'], prayer: ['prayer'], being: ['be', 'ing'], lion: ['li', 'on'], unsearchable: ['un', 'search', 'a', 'ble'],
+  immovable: ['im', 'mov', 'a', 'ble'], merciful: ['mer', 'ci', 'ful'], righteousness: ['right', 'eous', 'ness'], righteous: ['right', 'eous'],
+  marvelous: ['mar', 've', 'lous'], generous: ['gen', 'er', 'ous'], determined: ['de', 'ter', 'mined'], unsparing: ['un', 'spar', 'ing'],
+  covenant: ['cov', 'e', 'nant'], whelming: ['whelm', 'ing'], faultless: ['fault', 'less'], eternal: ['e', 'ter', 'nal'], forever: ['for', 'ev', 'er'],
+  holy: ['ho', 'ly'], alleluia: ['al', 'le', 'lu', 'ia'], hallelujah: ['hal', 'le', 'lu', 'jah'], israel: ['is', 'ra', 'el'], idea: ['i', 'de', 'a'],
+  goodness: ['good', 'ness'], wonder: ['won', 'der'], creation: ['cre', 'a', 'tion'], nation: ['na', 'tion'], nations: ['na', 'tions'],
+  precious: ['pre', 'cious'], gracious: ['gra', 'cious'], spirit: ['spir', 'it'], lowly: ['low', 'ly'], only: ['on', 'ly'], fountain: ['foun', 'tain'],
+  mountain: ['moun', 'tain'], something: ['some', 'thing'], nothing: ['noth', 'ing'], ground: ['ground'], quiet: ['qui', 'et'], science: ['sci', 'ence'],
+};
+function syllabify(raw) {
+  if (raw.includes('-')) return raw.split('-').filter(Boolean);
+  const key = raw.toLowerCase().replace(/[^a-z]/g, '');
+  if (SYL_EXC[key]) {   // keep the original letters (case, apostrophes) by walking the word
+    const out = []; let i = 0;
+    for (const part of SYL_EXC[key]) {
+      let n = 0, j = i; while (j < raw.length && n < part.length) { if (/[a-z]/i.test(raw[j])) n++; j++; }
+      out.push(raw.slice(i, j)); i = j;
+    }
+    if (i < raw.length) out[out.length - 1] += raw.slice(i);
+    return out;
+  }
+  const s = raw.toLowerCase(), n = s.length;
+  const V = 'aeiou';
+  const isV = i => V.includes(s[i]) || (s[i] === 'y' && i > 0 && /[a-z]/.test(s[i - 1]) && !V.includes(s[i - 1]));
+  const groups = []; let i = 0;
+  while (i < n) { if (isV(i)) { const a = i; while (i < n && isV(i)) i++; groups.push([a, i - 1]); } else i++; }
+  if (groups.length <= 1) return [raw];
+  const letters = s.replace(/[^a-z]/g, '');
+  const last = groups[groups.length - 1];
+  const tail = s.slice(last[0]).replace(/[^a-z]/g, '');
+  const before = s.slice(0, last[0]).replace(/[^a-z]/g, '');
+  const prevC = before.slice(-1), prev2 = before.slice(-2);
+  let drop = false;
+  if (tail === 'e' && !(prevC === 'l' && !V.includes(before.slice(-2, -1)))) drop = true;              // silent e (not -ble/-tle)
+  if (tail === 'ed' && !'td'.includes(prevC)) drop = true;                                            // -ed silent unless after t/d
+  if (tail === 'es' && !/(s|x|z|ch|sh|c|g)$/.test(before)) drop = true;                                // -es silent mostly
+  if (tail === 'e\'s' || tail === 'es\'') drop = false;
+  if (drop) groups.pop();
+  if (groups.length <= 1) return [raw];
+  const cuts = [];
+  for (let g = 0; g < groups.length - 1; g++) {
+    const e1 = groups[g][1], s2 = groups[g + 1][0];
+    const cl = s.slice(e1 + 1, s2);
+    const cons = cl.replace(/[^a-z]/g, '');
+    let cut;
+    if (g + 1 === groups.length - 1 && /^[a-z]le[sd]?$/.test(s.slice(s2 - 2))) cut = s2 - 2;   // a-ble, lit-tle
+    else if (cons === 'y') cut = e1 + 2;                                   // stray-ing, play-er
+    else if (cons.length <= 1) cut = e1 + 1;                               // V-CV
+    else if (cons.length === 2 && /^(th|sh|ch|ph|wh)$/.test(cons)) cut = e1 + 1;   // keep digraph with next
+    else if (/^(ng|ck|gh)/.test(cons)) cut = e1 + 3;                       // sing-ing, pick-ing, high-er
+    else cut = e1 + 2;                                                     // VC-CV
+    cuts.push(Math.min(cut, s2));
+  }
+  const out = []; let p = 0;
+  for (const c of cuts) { out.push(raw.slice(p, c)); p = c; }
+  out.push(raw.slice(p));
+  return out.filter(x => x.length);
+}
+
+
+function save() {
+  try {
+    localStorage.setItem(KEY(), JSON.stringify(items.map(i => i.type === 'line' ? [i.t, i.lt, i.t2, i.ls, i.s2] : null)));
+    localStorage.setItem('wcr-tapsync:last', $('lyrics').value);
+    localStorage.setItem('wcr-tapsync:mode', mode);
+  } catch (e) {}
+}
+function restore() {
+  try {
+    const v = JSON.parse(localStorage.getItem(KEY()) || 'null');
+    if (v && v.length === items.length) v.forEach((x, k) => { if (x && items[k].type === 'line') { items[k].t = x[0]; items[k].lt = x[1]; items[k].t2 = x[2]; if (x[3]) items[k].ls = x[3]; if (x[4]) items[k].s2 = x[4]; } });
+  } catch (e) {}
+}
+
+function parse() {
+  items = []; hist = []; redo = null;
+  $('lyrics').value.split('\n').map(s => s.trim()).filter(Boolean).forEach(s => {
+    const m = s.match(/^\[(.*)\]$/);
+    if (m) { items.push({ type: 'sec', text: m[1] }); return; }
+    const parts = s.split(' / ');
+    const lead = words(parts[0]), w2 = parts[1] ? words(parts.slice(1).join(' ')) : [];
+    const lsyl = lead.map(syllabify), s2syl = w2.map(syllabify);
+    items.push({ type: 'line', text: s, lead: lead.map(w => w.replace(/-/g, '')), w2: w2.map(w => w.replace(/-/g, '')), lsyl, s2syl,
+                 lt: lead.map(() => null), t2: w2.map(() => null), ls: lsyl.map(a => a.map(() => null)), s2: s2syl.map(a => a.map(() => null)), t: null });
+  });
+  restore(); buildSlots(); render();
+}
+
+function buildSlots() {
+  slots = [];
+  items.forEach((it, li) => {
+    if (it.type !== 'line') return;
+    if (mode === 'line') slots.push([li, 't', 0]);
+    else if (mode === 'word') it.lead.forEach((_, k) => slots.push([li, 'lt', k]));
+    else it.lsyl.forEach((a, k) => a.forEach((_, j) => slots.push([li, 'ls', k, j])));
+  });
+  if (mode === 'word') items.forEach((it, li) => { if (it.type === 'line') it.w2.forEach((_, k) => slots.push([li, 't2', k])); });
+  if (mode === 'syl') items.forEach((it, li) => { if (it.type === 'line') it.s2syl.forEach((a, k) => a.forEach((_, j) => slots.push([li, 's2', k, j]))); });
+}
+const SECOND = k => k === 't2' || k === 's2';
+const getT = s => s[1] === 't' ? items[s[0]].t : (s.length > 3 ? items[s[0]][s[1]][s[2]][s[3]] : items[s[0]][s[1]][s[2]]);
+function setT(s, v) {
+  const it = items[s[0]];
+  if (s[1] === 't') { it.t = v; return; }
+  if (s[1] === 'ls' || s[1] === 's2') {   // syllable tap: the first syllable is the word's start
+    it[s[1]][s[2]][s[3]] = v;
+    if (s[3] !== 0) return;
+    s = [s[0], s[1] === 'ls' ? 'lt' : 't2', s[2]];
+  }
+  it[s[1]][s[2]] = v; if (s[1] === 'lt' && s[2] === 0) it.t = v;
+}
+function curSlot() {
+  for (let i = 0; i < slots.length; i++) {
+    if (redo != null && slots[i][0] !== redo) continue;
+    if (redo != null && SECOND(slots[i][1])) continue;
+    if (getT(slots[i]) == null) return i;
+  }
+  return -1;
+}
+
+function lineTime(it) { return it.t != null ? it.t : (it.lt.find(x => x != null) ?? null); }
+
+function render() {
+  const tbl = $('tbl'); tbl.innerHTML = '';
+  const ci = curSlot(); const cs = ci >= 0 ? slots[ci] : null;
+  items.forEach((it, li) => {
+    const tr = document.createElement('tr');
+    if (it.type === 'sec') { tr.className = 'sec'; tr.innerHTML = '<td colspan="3"></td>'; tr.firstChild.textContent = it.text; tbl.appendChild(tr); return; }
+    if (cs && cs[0] === li) tr.className = 'cur';
+    const lt = lineTime(it); if (lt == null) tr.className += ' pending';
+    tr.innerHTML = '<td class="t"></td><td class="x"><span class="l"></span><span class="w"></span></td><td class="n"><button data-d="-0.1">-0.1</button> <button data-d="0.1">+0.1</button> <button data-redo="1">Redo</button></td>';
+    tr.querySelector('.t').textContent = fmt(lt);
+    tr.querySelector('.l').textContent = it.text;
+    if (mode !== 'line') {
+      const a = it.lead.map((w, k) => w + ' ' + (it.lt[k] == null ? '-' : it.lt[k].toFixed(1))).join('  ');
+      const b = it.w2.length ? '  //  ' + it.w2.map((w, k) => w + ' ' + (it.t2[k] == null ? '-' : it.t2[k].toFixed(1))).join('  ') : '';
+      tr.querySelector('.w').textContent = a + b;
+    }
+    tr.querySelector('.t').onclick = () => { if (lt != null) { audio.currentTime = Math.max(0, lt - 2); audio.play().catch(() => {}); } };
+    tr.querySelectorAll('button').forEach(b => b.onclick = () => {
+      if (b.dataset.redo) { startRedo(li); return; }
+      const d = parseFloat(b.dataset.d), f = x => x == null ? null : Math.max(0, +(x + d).toFixed(2));
+      it.t = f(it.t); it.lt = it.lt.map(f); it.t2 = it.t2.map(f); it.ls = it.ls.map(a => a.map(f)); it.s2 = it.s2.map(a => a.map(f)); save(); render();
+    });
+    tbl.appendChild(tr);
+  });
+
+  // stage
+  const now = $('now'); now.innerHTML = '';
+  if (!cs) {
+    const tapped = slots.length && slots.every(s => getT(s) != null);
+    $('tag').textContent = ''; now.textContent = slots.length ? (tapped ? 'All taps done' : 'Ready') : 'Load audio and lyrics';
+    $('next').textContent = tapped ? 'Review below, then Copy timings' : '';
+  } else {
+    const it = items[cs[0]];
+    const sec = [...items.slice(0, cs[0])].reverse().find(x => x.type === 'sec');
+    $('tag').textContent = (SECOND(cs[1]) ? 'Second voice' : (sec ? sec.text : '')) + (redo != null ? '  (redo)' : '');
+    if (cs[1] === 't') { now.textContent = it.text; }
+    else if (cs[1] === 'ls' || cs[1] === 's2') {
+      const sy = cs[1] === 's2' ? it.s2syl : it.lsyl, ts = cs[1] === 's2' ? it.s2 : it.ls;
+      sy.forEach((a, k) => {
+        const wd = document.createElement('span'); wd.className = 'wd';
+        a.forEach((p, j) => {
+          if (j) { const d = document.createElement('span'); d.className = 'dot'; d.textContent = '·'; wd.appendChild(d); }
+          const sp = document.createElement('span'); sp.textContent = p;
+          sp.className = ts[k][j] != null ? 'done' : (k === cs[2] && j === cs[3] ? 'next' : '');
+          wd.appendChild(sp);
+        });
+        now.appendChild(wd);
+      });
+    }
+    else {
+      const ws = cs[1] === 't2' ? it.w2 : it.lead, ts = cs[1] === 't2' ? it.t2 : it.lt;
+      ws.forEach((w, k) => { const sp = document.createElement('span'); sp.textContent = w; sp.className = ts[k] != null ? 'done' : (k === cs[2] ? 'next' : ''); now.appendChild(sp); });
+    }
+    const nx = slots.slice(ci + 1).find(s => s[0] !== cs[0] || s[1] !== cs[1]);
+    $('next').textContent = nx ? 'Next: ' + (SECOND(nx[1]) ? '(second voice) ' + items[nx[0]].w2.join(' ') : (nx[1] === 't' ? items[nx[0]].text : items[nx[0]].lead.join(' '))) : '';
+  }
+  const done = slots.filter(s => getT(s) != null).length;
+  $('prog').textContent = slots.length ? `${done} of ${slots.length} taps` : '';
+  out();
+  const c = tbl.querySelector('tr.cur'); if (c) c.scrollIntoView({ block: 'nearest' });
+}
+
+function out() {
+  const name = ($('file').files[0] || {}).name || 'song';
+  const L = ['TAP SYNC' + (mode === 'word' ? ' (words)' : mode === 'syl' ? ' (syllables)' : '') + ': ' + name];
+  items.forEach(it => {
+    if (it.type === 'sec') { L.push('[' + it.text + ']'); return; }
+    let s = fmt(lineTime(it)) + ' | ' + it.text;
+    if (mode !== 'line') {
+      s += ' || ' + it.lt.map(x => x == null ? '-' : x.toFixed(2)).join(' ');
+      if (it.w2.length) s += ' // ' + it.t2.map(x => x == null ? '-' : x.toFixed(2)).join(' ');
+    }
+    L.push(s);
+  });
+  $('out').value = L.join('\n');
+}
+
+function tap() {
+  if (!slots.length) { $('msg').textContent = 'Load lyrics first.'; return; }
+  const ci = curSlot();
+  if (ci < 0) { $('msg').textContent = 'All taps are done. Use Redo on a line, or Undo.'; return; }
+  const t = Math.max(0, audio.currentTime - (parseFloat($('lat').value) || 0));
+  const s = slots[ci]; setT(s, +t.toFixed(2)); hist.push(ci); $('msg').textContent = '';
+  if (redo != null && curSlot() < 0) { audio.pause(); redo = null; $('msg').textContent = 'Line re-tapped.'; }
+  else if (redo == null && (s[1] === 'lt' || s[1] === 'ls')) {
+    // finished all lead words and second-voice words remain: start the second pass
+    const nci = curSlot();
+    if (nci >= 0 && SECOND(slots[nci][1]) && slots[ci + 1] && SECOND(slots[ci + 1][1])) {
+      audio.pause();
+      const first = items[slots[nci][0]];
+      audio.currentTime = Math.max(0, (first.t ?? 2) - 2);
+      $('msg').textContent = 'Lead done. Second pass: tap the second voice. Press Enter to play.';
+    }
+  }
+  save(); render();
+}
+function undo() {
+  if (!hist.length) return;
+  const ci = hist.pop(); const v = getT(slots[ci]); setT(slots[ci], null);
+  if (v != null) audio.currentTime = Math.max(0, v - 3);
+  save(); render();
+}
+function startRedo(li) {
+  const it = items[li];
+  const prev = lineTime(it);
+  if (mode === 'line') it.t = null; else { it.lt = it.lt.map(() => null); it.ls = it.ls.map(a => a.map(() => null)); it.t = null; }
+  redo = li;
+  let back = prev;
+  if (back == null) { const p = items.slice(0, li).reverse().find(x => x.type === 'line' && lineTime(x) != null); back = p ? lineTime(p) : 0; }
+  audio.currentTime = Math.max(0, back - 2);
+  audio.play().catch(() => { $('msg').textContent = 'Press Enter to play, then tap the line.'; });
+  save(); render();
+}
+function togglePlay() { if (audio.paused) audio.play().catch(() => { $('msg').textContent = 'Click Play / Pause to start audio.'; }); else audio.pause(); }
+function setMode(m) {
+  mode = m; ['mLine', 'mWord', 'mSyl'].forEach(id => $(id).classList.toggle('on', ({ mLine: 'line', mWord: 'word', mSyl: 'syl' })[id] === m));
+  if (items.length) parse();
+}
+
+$('file').onchange = e => { const f = e.target.files[0]; if (!f) return; audio.src = URL.createObjectURL(f); audio.playbackRate = +$('speed').value; out(); };
+$('speed').onchange = () => audio.playbackRate = +$('speed').value;
+$('load').onclick = parse;
+$('mLine').onclick = () => setMode('line');
+$('mWord').onclick = () => setMode('word');
+$('mSyl').onclick = () => setMode('syl');
+$('play').onclick = togglePlay;
+$('tap').onclick = tap;
+$('undo').onclick = undo;
+$('restart').onclick = () => { items.forEach(i => { if (i.type === 'line') { i.t = null; i.lt = i.lt.map(() => null); i.t2 = i.t2.map(() => null); i.ls = i.ls.map(a => a.map(() => null)); i.s2 = i.s2.map(a => a.map(() => null)); } }); hist = []; redo = null; audio.currentTime = 0; save(); render(); };
+$('copy').onclick = () => {
+  const v = $('out').value;
+  const done = () => { $('copymsg').textContent = 'Copied. Paste it to Claude.'; };
+  try { navigator.clipboard.writeText(v).then(done, () => { $('out').select(); $('copymsg').textContent = 'Press Cmd+C to copy.'; }); }
+  catch (e) { $('out').select(); $('copymsg').textContent = 'Press Cmd+C to copy.'; }
+};
+setInterval(() => { $('clock').textContent = fmt(audio.currentTime) + (audio.paused ? '  (paused)' : ''); }, 100);
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+  if (e.code === 'Space') { e.preventDefault(); tap(); }
+  else if (e.code === 'Enter') { e.preventDefault(); togglePlay(); }
+  else if (e.code === 'Backspace') { e.preventDefault(); undo(); }
+  else if (e.code === 'ArrowLeft') { e.preventDefault(); audio.currentTime = Math.max(0, audio.currentTime - 5); }
+  else if (e.code === 'ArrowRight') { e.preventDefault(); audio.currentTime += 5; }
+});
+try {
+  const m = localStorage.getItem('wcr-tapsync:mode'); if (m) { mode = m; ['mLine', 'mWord', 'mSyl'].forEach(id => $(id).classList.toggle('on', ({ mLine: 'line', mWord: 'word', mSyl: 'syl' })[id] === m)); }
+  const last = localStorage.getItem('wcr-tapsync:last'); if (last) { $('lyrics').value = last; parse(); }
+} catch (e) {}
+</script>
+</body>
+</html>
