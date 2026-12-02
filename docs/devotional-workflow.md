@@ -3,9 +3,14 @@
 Every Tuesday and Thursday livestream becomes a devotional page. Claude drafts it, Ryan approves it, then it is published.
 Friday Deep Dives and restreams are skipped.
 
+## Skipped episodes
+Episodes Ryan chose not to turn into devotionals. They count as done when finding the new episode.
+- Christmas season 2026: Ryan said to skip the Christmas-themed episodes (about 8 after #156). Skip any episode whose title, songs or readings are Christmas or Advent themed, through early January. Add each skipped number here.
+- Skipped: 157, 158
+
 ## 1. Find the new episode
 - The GitHub Action (`.github/workflows/update-content.yml`) adds new YouTube episodes to `src/data/episodes.json` every 2 hours. `git pull` first.
-- The new episode is the highest `number` in `episodes.json` with no file in `src/data/devotionals/`.
+- The new episode is the highest `number` in `episodes.json` with no file in `src/data/devotionals/` and not on the skipped list above.
 - If it is a Friday Deep Dive or a restream, stop.
 
 ## 2. Transcript (YouTube captions, no browser)
