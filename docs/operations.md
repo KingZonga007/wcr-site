@@ -38,7 +38,7 @@ Public repos never get secrets, subscriber data, spend, traffic or search data.
 | Meta scheduling, Instagram at post time, devotional posts (hourly), comment replies (every 2 hours), move finished Shorts to Posted | uploadinator GitHub Action `tick` | Every 10 minutes |
 | Facebook/Instagram comments: like positive Facebook comments, hide spam, flag questions/prayer requests/negatives, queue the rest to the private Drive file "WCR Meta comment queue.json" | uploadinator GitHub Action `tick` (meta_engage.py) | Every 2 hours |
 | Personalized replies to queued Facebook/Instagram comments, flagged items sent to Ryan | Scheduled task "WCR Meta comment replies" (Claude, cloud) | Every 2 hours, 7am to 9pm AZ |
-| Invite people who reacted to Page posts (Meta Business Suite bulk Send invites) | Scheduled task "WCR weekly Facebook invites" (built-in browser on Ryan's computer) | Mondays |
+| Invite people who reacted to Page posts: checks Meta Business Suite, tells Ryan how many can be invited and the Automatic Invitations status, sends the bulk invite only on his yes | Scheduled task "WCR weekly Facebook invites" (built-in browser on Ryan's computer) | Mondays 10:41am AZ |
 | Requests (upload, mark-related, mark-meta, status, check, tick, transcript, analytics, meta-collect, meta-reply, meta-insights, meta-token) | uploadinator GitHub Action `command` | When a `requests/*.json` file is pushed |
 
 Request formats: uploadinator `requests/README.md`. Failures email Ryan through GitHub.
