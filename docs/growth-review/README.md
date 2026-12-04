@@ -42,6 +42,15 @@ The coordinator is the session the scheduled task starts.
      landing page, google / cpc landing pages) and Search Console's last 28 days of queries
      and pages. The uploadinator result file holds only row counts: the data never goes in a
      public repo.
+   - Facebook and Instagram come from the Meta API, no browser. In the same uploadinator clone,
+     commit `requests/<YYYYMMDD-HHMM>-meta-insights.json` containing
+     `{"command": "meta-insights", "drive_file": "1lAukEtyXrcf5hymw7K0ynKMSycSuZYwk"}` and push.
+     When the result shows `"ok": true`, read the private Drive file "WCR Meta insights
+     (latest).json" (id 1lAukEtyXrcf5hymw7K0ynKMSycSuZYwk). It holds Page follows and media
+     views last 7 days vs the previous 7, each Facebook post and Reel of the last 28 days
+     (views, reactions, comments, shares, Reel plays), Instagram account totals and the last 25
+     media, and posts that tag WCR on Instagram. Its `errors` list names metrics Meta refused
+     (usually a missing token permission): note them in the snapshot, do not stop.
    - Google Ads still needs the built-in browser (read-only: never click Apply, Pause, Enable,
      Save, Remove or Dismiss):
    - Google Ads, account 138-524-5456, last 7 days and month to date: per campaign spend,
@@ -50,6 +59,9 @@ The coordinator is the session the scheduled task starts.
      disapproved or limited; Recommendations headlines. Clear leftover table filters first
      ("No keywords match your filters" means a filter is hiding rows). Rows load lazily:
      scroll the table to read them all.
+   The coordinator itself writes the Social section of the report from the Meta data: top 3
+   Reels by plays and why they likely worked, what to clip next, follower change on Facebook
+   and Instagram, and any posts that tagged WCR worth thanking or resharing (with links).
 3. Run the three agents in parallel with the Agent tool (subagent_type = the agent name),
    passing each the snapshot path and the date. Then send the strategist the other two
    agents' suggestions and ask for a short conflict check (anything that would reset a
@@ -78,6 +90,8 @@ Suggested changes (reply with the numbers you want done):
 1. [Compliance, Now] ...  Why: ...  Effect: ...
 2. [Strategy] ...
 3. [Site] ...
+
+Social: Facebook follows +X, Instagram +Y. Top Reels: ... Clip next: ... Tagged WCR: <links>
 
 Leave alone this week: <items and the date each gets judged>
 Next 30 to 90 days: <two lines from the strategist>
