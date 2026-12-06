@@ -49,6 +49,7 @@ Request formats: uploadinator `requests/README.md`. Failures email Ryan through 
 | --- | --- | --- |
 | Morning Devotional draft | Tue, Thu 9:47am | No. Transcript from YouTube captions. Full text goes to Ryan for approval |
 | Episode recap | Tue, Thu, Fri 1:47pm | No |
+| Platform research (YouTube, Google Ads, Meta, APIs, paid resources; feeds the review) | Mon 5:37am | No. Web research only; reading paid sources after a subscription needs the built-in browser |
 | Weekly growth review | Mon 10:13am | Yes, for Google Ads in the built-in browser. GA4 and Search Console come from the API |
 | Comment likes and hearts | Every 4 hours | Yes, Chrome (YouTube has no API for hearts) |
 | H, J, K campaign check | Daily 12:23pm, until Dec 21 | Yes, Google Ads in the built-in browser |
@@ -61,6 +62,7 @@ Request formats: uploadinator `requests/README.md`. Failures email Ryan through 
 | Analytics pulls | Google Drive "WCR Reports" folder, file "WCR analytics (latest).json" |
 | Upload log, comment state, timers | uploadinator `state/` |
 | Review history | wcr-private `growth-review/` |
+| Platform research, playbook, paid resources | wcr-private `research/` |
 | Songs master list | Google Sheet "West Coast Revival (WCR) Master Song List" |
 | Keys | GitHub secrets (uploadinator), Netlify environment variables (wcr-site), Google Cloud project "WCR Automation" |
 

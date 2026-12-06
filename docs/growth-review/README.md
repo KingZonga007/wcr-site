@@ -62,12 +62,17 @@ The coordinator is the session the scheduled task starts.
    The coordinator itself writes the Social section of the report from the Meta data: top 3
    Reels by plays and why they likely worked, what to clip next, follower change on Facebook
    and Instagram, and any posts that tagged WCR worth thanking or resharing (with links).
+   - Platform research: read `../wcr-private/research/latest.md` (written by the Monday 5:37am
+     research run; spec in `../wcr-private/research/README.md`). If its date is not today, say
+     "Research run missing" in the report and carry on.
 3. Run the three agents in parallel with the Agent tool (subagent_type = the agent name),
    passing each the snapshot path and the date. Then send the strategist the other two
    agents' suggestions and ask for a short conflict check (anything that would reset a
    learning period or work against the plan).
 4. Merge into one report (format below). Remove duplicates. Number every suggestion so Ryan
-   can answer by number. Put compliance items marked "Now" first.
+   can answer by number. Put compliance items marked "Now" first. Add up to 3 `[Research]`
+   items from `latest.md` (on top of the usual cap), after giving the strategist a chance to
+   flag conflicts with the plan. Copy the invites watch line and paid picks as written.
 5. Append a row to `metrics.csv`, update `log.md` (new suggestions as "proposed", hypothesis
    verdicts), save `reports/<date>.md`, all in `../wcr-private/growth-review/`. Commit and push
    wcr-private. Nothing in wcr-site changes, so there is no deploy.
@@ -75,7 +80,10 @@ The coordinator is the session the scheduled task starts.
 7. If Ryan replies in the session with approvals, implement exactly those items, verify each
    one (build and audit for site changes; re-read the setting in Google Ads for account
    changes), record them as "done" in `log.md` (in wcr-private), push, and confirm in one short message.
-   Declined items go in the log as "declined" with his reason if he gave one.
+   Declined items go in the log as "declined" with his reason if he gave one. For `[Research]`
+   items, also set their status in `../wcr-private/research/log.md` (adopted or declined) and
+   add adopted practices to `../wcr-private/research/playbook.md`. If Ryan says he bought a paid
+   resource, mark it `subscribed` in `research/paid-resources.md`.
 
 ## Report format
 
@@ -92,6 +100,9 @@ Suggested changes (reply with the numbers you want done):
 3. [Site] ...
 
 Social: Facebook follows +X, Instagram +Y. Top Reels: ... Clip next: ... Tagged WCR: <links>
+
+Research: Invites watch: <line>. Items: [Research] numbered above. Worth paying for: <name,
+price, what it unlocks> (or "none new").
 
 Leave alone this week: <items and the date each gets judged>
 Next 30 to 90 days: <two lines from the strategist>
