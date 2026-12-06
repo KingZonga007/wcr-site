@@ -69,3 +69,11 @@ Request formats: uploadinator `requests/README.md`. Failures email Ryan through 
 Live stream (OBS), video editing (CapCut, also on the phone), lyric video renders, Reservinator,
 and the browser-only steps above. Keep the Mac plugged in and the Claude app open so those
 tasks can reach it.
+
+## Timer for the uploadinator tick (Dec 5, 2026)
+
+GitHub's own schedule for `tick.yml` was starting it only every 8 to 12 hours. Google Cloud Scheduler job
+`wcr-uploadinator-tick` (project WCR Automation, us-central1, every 10 minutes UTC) now starts it through
+GitHub's workflow_dispatch API, using the fine-grained key "WCR Cloud Scheduler tick" (uploadinator only,
+Actions read and write, no expiry). GitHub's schedule stays as a backup; the workflow's concurrency group
+keeps runs from overlapping. If ticks stop, check the job's "Status of last execution" in Cloud Scheduler.
