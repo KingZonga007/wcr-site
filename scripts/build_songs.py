@@ -117,7 +117,7 @@ if os.path.exists(OUT):
         p = prev.get(slug)
         if not p:
             continue
-        for k in ("charts", "lyrics", "story", "ccli", "youtubeId", "writers", "key"):
+        for k in ("charts", "lyrics", "lyricsCredit", "story", "ccli", "youtubeId", "writers", "key"):
             if p.get(k):
                 s[k] = p[k]
         if p.get("listen", {}).get("exact"):

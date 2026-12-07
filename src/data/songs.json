@@ -1059,7 +1059,7 @@
       "extras": []
     },
     "lyrics": "<h3>Verse 1</h3><p>We three kings of Orient are<br>Bearing gifts we traverse afar<br>Field and fountain moor and mountain<br>Following yonder star</p><h3>Verse 2</h3><p>Born a King on Bethlehem&#x27;s plain<br>Gold I bring to crown Him again<br>King forever ceasing never<br>Over us all to reign</p><h3>Chorus</h3><p>Star of wonder star of night<br>Star with royal beauty bright<br>Westward leading still proceeding<br>Guide us to Thy perfect light</p><h3>Verse 3</h3><p>Frankincense to offer have I<br>Incense owns a Deity nigh<br>Prayer and praising all men raising<br>Worshiping God most high</p><h3>Verse 4</h3><p>Myrrh is mine its bitter perfume<br>Breathes a life of gathering gloom<br>Sorrowing sighing bleeding dying<br>Sealed in the stone-cold tomb</p><h3>Verse 5</h3><p>Glorious now behold Him arise<br>King and God and sacrifice<br>Alleluia Alleluia<br>Heaven to earth replies</p>",
-    "story": null,
+    "story": "John Henry Hopkins Jr. wrote We Three Kings in 1857 for a Christmas pageant in New York. It follows the wise men of Matthew 2, with a verse for each gift: gold for a King, frankincense for God, and myrrh for His death. The last verse moves past the cross to the resurrection.",
     "youtubeId": null,
     "recordings": [
       {
@@ -1104,7 +1104,8 @@
       "tempo": 112,
       "time": "4/4"
     },
-    "wcrCopyrightYear": 2020
+    "wcrCopyrightYear": 2020,
+    "lyricsCredit": "Words: John Henry Hopkins Jr. (1857), public domain, adapted. Arrangement and recording © 2020 West Coast Revival Music (ASCAP). Administered worldwide by Songtrust."
   },
   {
     "slug": "behold-our-god",

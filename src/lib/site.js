@@ -2,7 +2,13 @@ export const PREVIEW = import.meta.env.PUBLIC_PREVIEW === '1';
 
 // Root-relative link that also works in flat-file preview builds.
 export function href(p) {
-  if (!PREVIEW || /^(https?:|mailto:|#)/.test(p)) return p;
+  if (/^(https?:|mailto:|#)/.test(p)) return p;
+  if (!PREVIEW) {
+    // One URL form per page: directory URLs end in a slash (matches canonicals and the sitemap).
+    const [path, hash] = p.split('#');
+    const out = path.endsWith('/') || /\.[a-z0-9]+$/i.test(path) ? path : path + '/';
+    return out + (hash ? '#' + hash : '');
+  }
   const [path, hash] = p.split('#');
   const out = path === '/' ? '/index.html' : path.replace(/\/$/, '') + '.html';
   return out + (hash ? '#' + hash : '');

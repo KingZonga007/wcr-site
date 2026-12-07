@@ -20,7 +20,7 @@ const schema = [{
   '@context': 'https://schema.org',
   '@type': 'MusicRecording',
   name: song.title,
-  url: `${SITE.url}/songs/${song.slug}`,
+  url: `${SITE.url}/songs/${song.slug}/`,
   byArtist: { '@id': `${SITE.url}/#artist` },
   ...(song.unreleased ? {} : { datePublished: String(song.year) }),
   ...(song.writers ? { recordingOf: { '@type': 'MusicComposition', name: song.title, composer: song.writers } } : {}),
@@ -78,10 +78,11 @@ const about = [
   song.writers ? `It was written by ${song.writers}${/[.?!]$/.test(song.writers) ? '' : '.'}` : '',
   song.recordings.length > 1 && Math.max(...song.recordings.map((r) => r.year)) > (song.firstYear || song.year) ? `There are ${song.recordings.length} recordings of it, the most recent from ${Math.max(...song.recordings.map((r) => r.year))}.` : '',
   song.themes.includes('Hymn') ? 'It is a hymn arrangement.' : '',
-  song.themes.filter((t) => t !== 'Hymn').length ? `Its themes are ${list(song.themes.filter((t) => t !== 'Hymn').map((t) => (/^[A-Z][a-z]+$/.test(t) && t !== 'Christmas' ? t.toLowerCase() : t)))}.` : '',
+  !song.story && song.themes.filter((t) => t !== 'Hymn').length ? `Its themes are ${list(song.themes.filter((t) => t !== 'Hymn').map((t) => (/^[A-Z][a-z]+$/.test(t) && t !== 'Christmas' ? t.toLowerCase() : t)))}.` : '',
   inEpisodes.length ? `We ${inEpisodes.length > 1 ? `have sung or talked about it on ${inEpisodes.length} episodes` : 'sang or talked about it on an episode'} of our morning devotional livestream, most recently #${inEpisodes[0].number}.` : '',
 ].filter(Boolean);
 const hasLyrics = !!song.lyrics;
+const lyricsChart = song.charts.congregational || song.charts.recording;
 const desc = `Free ${song.title} chord chart (PDF) in ${keys.length > 1 ? 'the keys of ' + list(keys) : 'the key of ' + keys[0]}${hasLyrics ? ', with lyrics' : ''}${ci.tempo ? `, ${ci.tempo} bpm` : ''}. From West Coast Revival, free for your church.`;
 ---
 <Base title={`${song.title} ${hasLyrics ? 'Chords and Lyrics' : 'Chords'} (Free PDF Chart)`} description={desc} image="/img/img-8084-1600.webp" schema={schema} current="songs">
@@ -109,7 +110,7 @@ const desc = `Free ${song.title} chord chart (PDF) in ${keys.length > 1 ? 'the k
     <div class="wrap grid two" style="align-items:start">
       <div>
         <h2 id="charts">Free charts</h2>
-        <p class="muted" style="margin-top:0">Each chart is a printable PDF with the chords written above the lyrics.</p>
+        <p class="muted" style="margin-top:0">Each chart is a printable PDF with the chords written above the lyrics.{song.lyrics && <> <a href="#lyrics">Lyrics</a></>}</p>
         {(song.charts.recording || song.charts.congregational) && (
         <div class={song.charts.recording && song.charts.congregational && !sameChart ? 'grid two' : 'grid'} style="gap:16px;margin-bottom:20px">
           {[['recording', 'Recording key', 'Matches the recording'], ['congregational', 'Congregational key', 'Easier for most congregations to sing']].filter(([k]) => song.charts[k] && !(k === 'recording' && sameChart)).map(([k, label, note]) => {
@@ -165,7 +166,7 @@ const desc = `Free ${song.title} chord chart (PDF) in ${keys.length > 1 ? 'the k
         <h2 style="margin-top:40px">About the song</h2>
         <div class="prose"><p>{about.join(' ')}</p>{song.story && <p>{song.story}</p>}</div>
 
-        {song.lyrics && (<><h2 style="margin-top:48px">{song.title} lyrics</h2><div class="prose lyrics" set:html={song.lyrics} />{(song.lyricsCredit || song.writers || wcrCredit) && <p class="muted" style="font-size:.85rem">{song.lyricsCredit ? song.lyricsCredit : [song.writers ? `Words and music: ${song.writers}${/[.?!]$/.test(song.writers) ? '' : '.'}` : '', wcrCredit].filter(Boolean).join(' ')}</p>}</>)}
+        {song.lyrics && (<><h2 id="lyrics" style="margin-top:48px">{song.title} lyrics</h2><div class="prose lyrics" set:html={song.lyrics} />{lyricsChart && <p style="margin:20px 0"><a class="btn primary chart-dl" href={lyricsChart.file} download data-song={song.slug} data-chart="lyrics">Download lyrics with chords (PDF)</a></p>}{(song.lyricsCredit || song.writers || wcrCredit) && <p class="muted" style="font-size:.85rem">{song.lyricsCredit ? song.lyricsCredit : [song.writers ? `Words and music: ${song.writers}${/[.?!]$/.test(song.writers) ? '' : '.'}` : '', wcrCredit].filter(Boolean).join(' ')}</p>}</>)}
         {!song.lyrics && wcrCredit && <p class="muted" style="font-size:.85rem;margin-top:24px">{wcrCredit}</p>}
 
       </div>

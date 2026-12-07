@@ -15,7 +15,7 @@ const schema = [{
   '@type': 'MusicRecording',
   name: 'We Three Kings',
   byArtist: { '@id': `${SITE.url}/#artist` },
-  url: `${SITE.url}/songs/we-three-kings`,
+  url: `${SITE.url}/songs/we-three-kings/`,
   datePublished: String(kings.year),
 }];
 ---
@@ -28,7 +28,7 @@ const schema = [{
       <p class="xmas-sub">Free chord chart for your church</p>
       <p class="lead" style="color:var(--ink)">Our arrangement of the Christmas carol, with a free chord chart in E for your worship team. Plus a Christmas worship set built from our songs.</p>
       <div class="btn-row" style="margin-top:24px">
-        {hasCharts(kings) && <a class="btn xmas-btn" href={href('/songs/we-three-kings') + '#charts'}>Get the free chart</a>}
+        {hasCharts(kings) && <a class="btn xmas-btn chart-dl" href={(kings.charts.congregational || kings.charts.recording).file} download data-song="we-three-kings" data-chart="christmas-hero">Download the free chart (PDF)</a>}
         <a class="btn ghost" href={kings.listen.apple} data-out="apple_music">Listen on Apple Music</a>
         <a class="btn ghost" href={kings.listen.spotify} data-out="spotify">Spotify</a>
       </div>
@@ -81,4 +81,11 @@ const schema = [{
       </div>
     </div>
   </section>
+  <script is:inline>
+    document.querySelectorAll('.chart-dl').forEach(function (a) {
+      a.addEventListener('click', function () {
+        window.wcrTrack('chart_download', { song: a.dataset.song, file: a.getAttribute('href'), chart: a.dataset.chart });
+      });
+    });
+  </script>
 </Base>

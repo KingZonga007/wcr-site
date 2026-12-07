@@ -13,6 +13,13 @@ for (const e of eps) {
     lines.push(`${from} ${to} 301`, `${from}/ ${to} 301`);
   }
 }
+// Draft preview URLs of devotionals that are now published go to the published page.
+for (const d of Object.values(devs)) {
+  const e = eps.find((x) => x.number === d.number);
+  if (!e || !d.draftKey) continue;
+  const to = `/devotionals/${pageSlug(e, d)}/`;
+  lines.push(`/devotionals/draft/${d.draftKey} ${to} 301`, `/devotionals/draft/${d.draftKey}/ ${to} 301`);
+}
 lines.push('/worship-is-warfare/draft/* /devotionals/draft/:splat 301');
 const base = fs.existsSync('public/_redirects') ? fs.readFileSync('public/_redirects', 'utf8').trimEnd() + '\n' : '';
 fs.writeFileSync('dist/_redirects', base + lines.join('\n') + '\n');
