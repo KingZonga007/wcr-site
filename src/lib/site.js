@@ -42,6 +42,8 @@ export const SITE = {
     youtubeLive: 'https://www.youtube.com/@westcoastrevival/streams',
     youtubeSubscribe: 'https://www.youtube.com/@westcoastrevival?sub_confirmation=1',
     podcastRss: 'https://anchor.fm/s/10d3ef9dc/podcast/rss',
+    facebook: 'https://www.facebook.com/1716877360446420',
+    instagram: 'https://www.instagram.com/westcoastrevival/',
   },
   wiw: {
     days: [2, 4], // Tuesday, Thursday
