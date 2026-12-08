@@ -9,8 +9,34 @@ import { SITE, href, PREVIEW } from '../lib/site.js';
 import { passage, ESV_NOTICE } from '../lib/scripture.js';
 import { hasPage, songUrl } from '../lib/songs.js';
 import songs from '../data/songs.json';
+import episodes from '../data/episodes.json';
+import { publishedDevotional, epPath } from '../lib/devotionals.js';
 
 const { ep, dev, draft = false } = Astro.props;
+
+// Related devotionals: previous/next published devotional by date, and up to 4 on the same
+// book (same chapter first) so passage pages link to each other.
+const refParts = (ref) => {
+  const m = /^(.*?)\s+(\d+)(?::[\d\-,\s]+)?$/.exec(ref.trim());
+  return m ? { book: m[1].toLowerCase(), chapter: Number(m[2]) } : { book: ref.toLowerCase(), chapter: null };
+};
+const published = draft ? [] : episodes
+  .map((e) => ({ ep: e, dev: publishedDevotional(e.number) }))
+  .filter((x) => x.dev)
+  .sort((a, b) => a.ep.date.localeCompare(b.ep.date) || a.ep.number - b.ep.number);
+const at = published.findIndex((x) => x.ep.number === ep.number);
+const prevDev = at > 0 ? published[at - 1] : null;
+const nextDev = at >= 0 && at < published.length - 1 ? published[at + 1] : null;
+const here = refParts(dev.opening);
+const related = published
+  .filter((x) => x.ep.number !== ep.number && refParts(x.dev.opening).book === here.book)
+  .map((x) => ({ ...x, same: refParts(x.dev.opening).chapter === here.chapter }))
+  .sort((a, b) => Number(b.same) - Number(a.same) || b.ep.date.localeCompare(a.ep.date))
+  .slice(0, 4);
+const bookName = dev.opening.replace(/\s+\d[\d:\-,\s]*$/, '');
+const relatedHeading = here.chapter && related.some((x) => x.same)
+  ? `More on ${bookName} ${here.chapter}`
+  : `More from ${/^psalms?$/i.test(bookName) ? 'the Psalms' : bookName}`;
 const date = new Date(ep.date + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const watch = `https://www.youtube.com/watch?v=${ep.youtubeId}`;
 const stored = (ref) => passage(ref);
@@ -99,6 +125,18 @@ const live = [opening, closing].filter((p) => p && !p.stored).map((p) => p.ref);
           <EmailForm source={`devotional:${ep.number}`} event="reminder_signup" cta="Remind me" compact thanks="Almost done. Check your inbox to confirm, and we'll email you each new devotional once the replay is up." />
         </aside>
       </div>
+      {related.length > 0 && (
+        <section class="devo-related" aria-label={relatedHeading} style="margin-top:36px">
+          <h2 style="font-size:1.4rem">{relatedHeading}</h2>
+          {related.map((x) => <p style="margin:6px 0"><a href={href(epPath(x.ep))}>{x.dev.opening}: {x.dev.title}</a></p>)}
+        </section>
+      )}
+      {(prevDev || nextDev) && (
+        <div class="ep-nav">
+          {prevDev ? <a href={href(epPath(prevDev.ep))}>Previous: {prevDev.dev.opening}, {prevDev.dev.title}</a> : <span></span>}
+          {nextDev ? <a href={href(epPath(nextDev.ep))}>Next: {nextDev.dev.opening}, {nextDev.dev.title}</a> : <span></span>}
+        </div>
+      )}
       <p class="muted" style="font-size:.8rem;margin-top:28px;max-width:820px">{ESV_NOTICE}</p>
     </div>
   </section>

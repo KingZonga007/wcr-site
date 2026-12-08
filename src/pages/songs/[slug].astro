@@ -161,12 +161,12 @@ const desc = `Free ${song.title} chord chart (PDF) in ${keys.length > 1 ? 'the k
           </div>
         )}
 
+        {song.lyrics && (<><h2 id="lyrics" style="margin-top:40px">{song.title} lyrics</h2><div class="prose lyrics" set:html={song.lyrics} />{lyricsChart && <p style="margin:20px 0"><a class="btn primary chart-dl" href={lyricsChart.file} download data-song={song.slug} data-chart="lyrics">Download lyrics with chords (PDF)</a></p>}{(song.lyricsCredit || song.writers || wcrCredit) && <p class="muted" style="font-size:.85rem">{song.lyricsCredit ? song.lyricsCredit : [song.writers ? `Words and music: ${song.writers}${/[.?!]$/.test(song.writers) ? '' : '.'}` : '', wcrCredit].filter(Boolean).join(' ')}</p>}</>)}
+
         <h2 style="margin-top:40px">Playing {song.title}</h2>
         <div class="prose">{playing.map((t) => <p>{fk(t)}</p>)}</div>
         <h2 style="margin-top:40px">About the song</h2>
         <div class="prose"><p>{about.join(' ')}</p>{song.story && <p>{song.story}</p>}</div>
-
-        {song.lyrics && (<><h2 id="lyrics" style="margin-top:48px">{song.title} lyrics</h2><div class="prose lyrics" set:html={song.lyrics} />{lyricsChart && <p style="margin:20px 0"><a class="btn primary chart-dl" href={lyricsChart.file} download data-song={song.slug} data-chart="lyrics">Download lyrics with chords (PDF)</a></p>}{(song.lyricsCredit || song.writers || wcrCredit) && <p class="muted" style="font-size:.85rem">{song.lyricsCredit ? song.lyricsCredit : [song.writers ? `Words and music: ${song.writers}${/[.?!]$/.test(song.writers) ? '' : '.'}` : '', wcrCredit].filter(Boolean).join(' ')}</p>}</>)}
         {!song.lyrics && wcrCredit && <p class="muted" style="font-size:.85rem;margin-top:24px">{wcrCredit}</p>}
 
       </div>
