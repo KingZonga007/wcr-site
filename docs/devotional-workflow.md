@@ -6,7 +6,7 @@ Friday Deep Dives and restreams are skipped.
 ## Skipped episodes
 Episodes Ryan chose not to turn into devotionals. They count as done when finding the new episode.
 - Christmas season 2026: Ryan said to skip the Christmas-themed episodes (about 8 after #156). These are Scripture readings and songs with no spoken exhortation or prayer. Get each new episode's transcript as usual. If it has no spoken exhortation, skip it and add its number here. Start drafting again with the first episode that returns to the old format (a spoken exhortation, usually with a closing prayer), then delete this bullet.
-- Skipped: 157, 158
+- Skipped: 157, 158, 159
 
 ## 1. Find the new episode
 - The GitHub Action (`.github/workflows/update-content.yml`) adds new YouTube episodes to `src/data/episodes.json` every 2 hours. `git pull` first.
