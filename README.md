@@ -19,6 +19,7 @@ Deploys on Netlify from the main branch. Design spec: see the WCR Website Design
 - Anything from SongSelect: remove the SongSelect logo and the CCLI song number, CCLI license number and "For use solely with SongSelect" lines. Keep the copyright line. Use `scripts/transpose_chart.py IN OUT KEY KEY --clean`.
 - New keys: `scripts/transpose_chart.py IN OUT FROM TO --clean` keeps the original layout. No approval needed: publish transposed charts directly.
 - Files live in `public/charts/` as `<slug>-<KEY>.pdf` (guitar: `<slug>-<KEY>-capo-<N>.pdf`).
+- Chart-only arrangements (no recording planned, e.g. the Christmas hymns): add `"chartOnly": true` with `"unreleased": true`. Pages say "Simple arrangement" and skip the recordings row. Christmas hymn order lives in `src/lib/christmas.js`.
 - Unreleased songs: set `"unreleased": true` and `"source": "manual"` in songs.json. Charts are downloadable; listen buttons show "coming soon" until the release script finds the song.
 - Featured order (Songs page default view and the home page's first six) is `src/data/featured.json`.
 - When the recording and congregational charts are the same file, the page shows only the congregational card. Ryan says when a recording key differs.

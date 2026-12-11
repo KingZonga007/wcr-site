@@ -2943,5 +2943,311 @@
       "amazon": "https://music.amazon.com/search/West%20Coast%20Revival%20Your%20Beauty%20and%20Your%20Majesty",
       "exact": false
     }
+  },
+  {
+    "slug": "come-thou-long-expected-jesus",
+    "title": "Come Thou Long Expected Jesus",
+    "key": "E",
+    "writers": "Charles Wesley",
+    "themes": [
+      "Christmas",
+      "Hymn"
+    ],
+    "ccli": null,
+    "charts": {
+      "recording": {
+        "key": "E",
+        "file": "/charts/come-thou-long-expected-jesus-E.pdf"
+      },
+      "congregational": {
+        "key": "E",
+        "file": "/charts/come-thou-long-expected-jesus-E.pdf"
+      },
+      "extras": []
+    },
+    "lyrics": "<h3>Verse 1</h3><p>Come Thou long expected Jesus<br>Born to set Thy people free<br>From our fears and sins release us<br>Let us find our rest in Thee<br>Israel&#x27;s strength and consolation<br>Hope of all the earth Thou art<br>Dear desire of every nation<br>Joy of every longing heart</p><h3>Verse 2</h3><p>Born Thy people to deliver<br>Born a child and yet a King<br>Born to reign in us forever<br>Now Thy gracious Kingdom bring<br>By Thine own eternal Spirit<br>Rule in all our hearts alone<br>By Thine all sufficient merit<br>Raise us to Thy glorious throne</p>",
+    "story": null,
+    "youtubeId": null,
+    "recordings": [],
+    "year": 2026,
+    "firstYear": 2026,
+    "publisher": "West Coast Revival",
+    "listen": null,
+    "unreleased": true,
+    "source": "manual",
+    "wcrCopyrightYear": null,
+    "chartInfo": {
+      "sections": [
+        "Verse 1",
+        "Interlude",
+        "Verse 2"
+      ],
+      "chords": [
+        "E",
+        "A",
+        "B",
+        "E/G#",
+        "G#m",
+        "F#m",
+        "Bsus"
+      ]
+    },
+    "chartOnly": true
+  },
+  {
+    "slug": "hark-the-herald-angels-sing",
+    "title": "Hark the Herald Angels Sing",
+    "key": "E",
+    "writers": "Charles Wesley, Felix Mendelssohn",
+    "themes": [
+      "Christmas",
+      "Hymn"
+    ],
+    "ccli": null,
+    "charts": {
+      "recording": {
+        "key": "E",
+        "file": "/charts/hark-the-herald-angels-sing-E.pdf"
+      },
+      "congregational": {
+        "key": "E",
+        "file": "/charts/hark-the-herald-angels-sing-E.pdf"
+      },
+      "extras": []
+    },
+    "lyrics": "<h3>Verse 1</h3><p>Hark the herald angels sing<br>Glory to the newborn King<br>Peace on earth and mercy mild<br>God and sinners reconciled<br>Joyful all ye nations rise<br>Join the triumph of the skies<br>With th&#x27;angelic hosts proclaim<br>Christ is born in Bethlehem<br>Hark the herald angels sing<br>Glory to the newborn King</p><h3>Verse 2</h3><p>Christ by highest heav&#x27;n adored<br>Christ the everlasting Lord<br>Late in time behold Him come<br>Offspring of the Virgin&#x27;s womb<br>Veiled in flesh the Godhead see<br>Hail th&#x27;incarnate Deity<br>Pleased as man with men to dwell<br>Jesus our Emmanuel<br>Hark the herald angels sing<br>Glory to the newborn King</p><h3>Verse 3</h3><p>Hail the heav&#x27;n-born Prince of Peace<br>Hail the Sun of Righteousness<br>Light and life to all He brings<br>Ris&#x27;n with healing in His wings<br>Mild He lays His glory by<br>Born that man no more may die<br>Born to raise the sons of earth<br>Born to give them second birth<br>Hark the herald angels sing<br>Glory to the newborn King</p>",
+    "story": null,
+    "youtubeId": null,
+    "recordings": [],
+    "year": 2026,
+    "firstYear": 2026,
+    "publisher": "West Coast Revival",
+    "listen": null,
+    "unreleased": true,
+    "source": "manual",
+    "wcrCopyrightYear": null,
+    "chartInfo": {
+      "sections": [
+        "Verse 1",
+        "Verse 2",
+        "Verse 3"
+      ],
+      "chords": [
+        "E",
+        "B",
+        "E/G#",
+        "A",
+        "F#",
+        "F#m",
+        "C#"
+      ]
+    },
+    "chartOnly": true
+  },
+  {
+    "slug": "angels-we-have-heard-on-high",
+    "title": "Angels We Have Heard on High",
+    "key": "D",
+    "writers": "Traditional French carol",
+    "themes": [
+      "Christmas",
+      "Hymn"
+    ],
+    "ccli": null,
+    "charts": {
+      "recording": {
+        "key": "D",
+        "file": "/charts/angels-we-have-heard-on-high-D.pdf"
+      },
+      "congregational": {
+        "key": "D",
+        "file": "/charts/angels-we-have-heard-on-high-D.pdf"
+      },
+      "extras": []
+    },
+    "lyrics": "<h3>Verse 1</h3><p>Angels we have heard on high<br>Sweetly singing o&#x27;er the plains<br>And the mountains in reply<br>Echoing their joyous strains</p><h3>Chorus</h3><p>Gloria<br>In excelsis Deo<br>Gloria<br>In excelsis Deo</p><h3>Verse 2</h3><p>Shepherds why this jubilee<br>Why your joyous strains prolong<br>What the gladsome tidings be<br>Which inspire your heav&#x27;nly song</p><h3>Verse 3</h3><p>Come to Bethlehem and see<br>Christ whose birth the angels sing<br>Come adore on bended knee<br>Christ the Lord the newborn King</p><h3>Verse 4</h3><p>See Him in a manger laid<br>Whom the choirs of angels praise<br>Mary Joseph lend your aid<br>While our hearts in love we raise</p>",
+    "story": null,
+    "youtubeId": null,
+    "recordings": [],
+    "year": 2026,
+    "firstYear": 2026,
+    "publisher": "West Coast Revival",
+    "listen": null,
+    "unreleased": true,
+    "source": "manual",
+    "wcrCopyrightYear": null,
+    "chartInfo": {
+      "sections": [
+        "Verse 1",
+        "Chorus",
+        "Verse 2",
+        "Verse 3",
+        "Verse 4"
+      ],
+      "chords": [
+        "D",
+        "Bm",
+        "Em7",
+        "A",
+        "D/F#",
+        "G",
+        "Asus",
+        "D/A"
+      ]
+    },
+    "chartOnly": true
+  },
+  {
+    "slug": "go-tell-it-on-the-mountain",
+    "title": "Go Tell It on the Mountain",
+    "key": "E",
+    "writers": "African American spiritual, John Wesley Work Jr.",
+    "themes": [
+      "Christmas",
+      "Hymn"
+    ],
+    "ccli": null,
+    "charts": {
+      "recording": {
+        "key": "E",
+        "file": "/charts/go-tell-it-on-the-mountain-E.pdf"
+      },
+      "congregational": {
+        "key": "E",
+        "file": "/charts/go-tell-it-on-the-mountain-E.pdf"
+      },
+      "extras": []
+    },
+    "lyrics": "<h3>Verse 1</h3><p>While shepherds kept their watching<br>O&#x27;er silent flocks by night<br>Behold throughout the heavens<br>There shone a holy light</p><h3>Chorus</h3><p>Go tell it on the mountain<br>Over the hills and ev&#x27;rywhere<br>Go tell it on the mountain<br>That Jesus Christ is born</p><h3>Verse 2</h3><p>The shepherds feared and trembled<br>When lo above the earth<br>Rang out the angel chorus<br>That hailed the Savior&#x27;s birth</p><h3>Verse 3</h3><p>Down in a lowly manger<br>The humble Christ was born<br>And God sent us salvation<br>That blessed Christmas morn</p>",
+    "story": null,
+    "youtubeId": null,
+    "recordings": [],
+    "year": 2026,
+    "firstYear": 2026,
+    "publisher": "West Coast Revival",
+    "listen": null,
+    "unreleased": true,
+    "source": "manual",
+    "wcrCopyrightYear": null,
+    "chartInfo": {
+      "sections": [
+        "Intro",
+        "Verse 1",
+        "Chorus",
+        "Interlude",
+        "Verse 2",
+        "Verse 3"
+      ],
+      "chords": [
+        "E",
+        "F#m",
+        "A",
+        "B"
+      ]
+    },
+    "chartOnly": true
+  },
+  {
+    "slug": "o-come-all-ye-faithful",
+    "title": "O Come All Ye Faithful",
+    "key": "G",
+    "writers": "John Francis Wade, Frederick Oakeley",
+    "themes": [
+      "Christmas",
+      "Hymn"
+    ],
+    "ccli": null,
+    "charts": {
+      "recording": {
+        "key": "G",
+        "file": "/charts/o-come-all-ye-faithful-G.pdf"
+      },
+      "congregational": {
+        "key": "G",
+        "file": "/charts/o-come-all-ye-faithful-G.pdf"
+      },
+      "extras": []
+    },
+    "lyrics": "<h3>Verse 1</h3><p>O Come All Ye Faithful<br>Joyful and triumphant<br>O come ye, O come ye to Bethlehem<br>Come and behold Him<br>Born the King of Angels</p><h3>Chorus</h3><p>O come, let us adore Him<br>O come, let us adore Him<br>O come let us adore Him<br>Christ the Lord.</p><h3>Verse 3</h3><p>O Sing choirs of angels<br>Sing in exultation<br>Sing all ye citizens of Heaven above<br>Glory to God all<br>Glory in the Highest</p><h3>Verse 4</h3><p>Yea Lord we greet Thee<br>Born this happy morning,<br>Jesus, to thee be all glory giv&#x27;n<br>Word of the Father<br>Now in flesh appearing</p>",
+    "story": null,
+    "youtubeId": null,
+    "recordings": [],
+    "year": 2026,
+    "firstYear": 2026,
+    "publisher": "West Coast Revival",
+    "listen": null,
+    "unreleased": true,
+    "source": "manual",
+    "wcrCopyrightYear": null,
+    "chartInfo": {
+      "sections": [
+        "Intro",
+        "Verse 1",
+        "Chorus",
+        "Interlude",
+        "Verse 3",
+        "Verse 4"
+      ],
+      "chords": [
+        "G",
+        "D",
+        "C",
+        "Em",
+        "A"
+      ]
+    },
+    "chartOnly": true
+  },
+  {
+    "slug": "o-come-o-come-emmanuel",
+    "title": "O Come O Come Emmanuel",
+    "key": "Em",
+    "writers": "Traditional, John Mason Neale",
+    "themes": [
+      "Christmas",
+      "Hymn"
+    ],
+    "ccli": null,
+    "charts": {
+      "recording": {
+        "key": "Em",
+        "file": "/charts/o-come-o-come-emmanuel-Em.pdf"
+      },
+      "congregational": {
+        "key": "Em",
+        "file": "/charts/o-come-o-come-emmanuel-Em.pdf"
+      },
+      "extras": []
+    },
+    "lyrics": "<h3>Verse 1</h3><p>O come O come Emmanuel<br>And ransom captive Israel<br>That mourns in lonely exile here<br>Until the Son of God appear</p><h3>Chorus</h3><p>Rejoice rejoice Emmanuel<br>Shall come to thee O Israel</p><h3>Verse 2</h3><p>O come Thou Dayspring<br>Come and cheer<br>Our spirits by Thine advent here<br>Disperse the gloomy clouds of night<br>And death&#x27;s dark shadows put to flight</p><h3>Verse 3</h3><p>O come Thou Wisdom from on high<br>And order all things far and nigh<br>To us the path of knowledge show<br>And cause us in her ways to go</p><h3>Verse 4</h3><p>O come Desire of nations bind<br>All peoples in one heart and mind<br>Bid envy strife and quarrels cease<br>Fill the whole world<br>With heaven&#x27;s peace</p>",
+    "story": null,
+    "youtubeId": null,
+    "recordings": [],
+    "year": 2026,
+    "firstYear": 2026,
+    "publisher": "West Coast Revival",
+    "listen": null,
+    "unreleased": true,
+    "source": "manual",
+    "wcrCopyrightYear": null,
+    "chartInfo": {
+      "sections": [
+        "Verse 1",
+        "Chorus",
+        "Verse 2",
+        "Verse 3",
+        "Verse 4"
+      ],
+      "chords": [
+        "Em",
+        "D",
+        "G",
+        "Am",
+        "C",
+        "D/F#",
+        "Bm"
+      ]
+    },
+    "chartOnly": true
   }
 ]

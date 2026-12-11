@@ -4,6 +4,8 @@ import Base from '../layouts/Base.astro';
 import EmailForm from '../components/EmailForm.astro';
 import songs from '../data/songs.json';
 import { SITE, href } from '../lib/site.js';
+import { XMAS_HYMNS } from '../lib/christmas.js';
+import { songUrl } from '../lib/songs.js';
 
 const kings = songs.find((s) => s.slug === 'we-three-kings');
 const grace = songs.find((s) => s.slug === 'grace-a-christmas-lullaby');
@@ -20,7 +22,7 @@ const schema = [{
 }];
 ---
 <Base title="We Three Kings Chords and Free Christmas Worship Charts" current="christmas" schema={schema}
-  description="West Coast Revival's We Three Kings with a free chord chart for your church, plus a Christmas set and our Christmas lullaby, Grace.">
+  description="Free Christmas chord charts: We Three Kings plus simple arrangements of six Christmas hymns, a Christmas worship set and our lullaby, Grace.">
   <section class="xmas-hero">
     <div class="wrap">
       <p class="eyebrow xmas-eyebrow">Christmas with West Coast Revival</p>
@@ -31,6 +33,13 @@ const schema = [{
         {hasCharts(kings) && <a class="btn xmas-btn chart-dl" href={(kings.charts.congregational || kings.charts.recording).file} download data-song="we-three-kings" data-chart="christmas-hero">Download the free chart (PDF)</a>}
         <a class="btn ghost" href={kings.listen.apple} data-out="apple_music">Listen on Apple Music</a>
         <a class="btn ghost" href={kings.listen.spotify} data-out="spotify">Spotify</a>
+      </div>
+      <div class="xmas-simple-block" style="margin-top:28px">
+        <p class="xmas-sub" style="margin-bottom:6px">Simple arrangements</p>
+        <p style="color:var(--ink);margin:0">Six Christmas hymns arranged simply for any worship team, with free chord charts.</p>
+        <ul class="xmas-hymns">
+          {XMAS_HYMNS.map((s) => <li><a href={href(songUrl(s))}>{s.title} <span class="muted">({s.key})</span></a></li>)}
+        </ul>
       </div>
     </div>
   </section>

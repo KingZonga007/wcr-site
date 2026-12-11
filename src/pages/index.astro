@@ -10,6 +10,7 @@ import episodes from '../data/episodes.json';
 import { updates, fmtDate } from '../lib/updates.js';
 import { devotionals, publishedDevotional, epPath } from '../lib/devotionals.js';
 import releases from '../data/releases.json';
+import { XMAS_HYMNS } from '../lib/christmas.js';
 
 // Most popular first (Ryan's order)
 // Order set in src/data/featured.json (also the default view on /songs).
@@ -77,6 +78,7 @@ const STORE_ON = false; // switched on in phase 3
           <p class="eyebrow xmas-eyebrow" style="margin:0">Christmas with West Coast Revival</p>
           <h2>We Three Kings</h2>
           <p>Free chord chart for your church, plus a Christmas worship set.</p>
+          <p class="xmas-simple"><strong>New: simple arrangements</strong> of six Christmas hymns, free charts: {XMAS_HYMNS.map((s, i) => <>{i > 0 && ', '}<a href={href(songUrl(s))}>{s.title}</a></>)}.</p>
         </div>
         <div class="btn-row">
           <a class="btn xmas-btn" href={href('/christmas')}>Christmas charts</a>
