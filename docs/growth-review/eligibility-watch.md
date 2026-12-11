@@ -16,6 +16,8 @@ here.
    sender whose subject mentions Ad Grants, policy, disapproved, suspended, deactivated,
    paused, compliance, CTR, website, destination, verification or eligibility. Read each new
    message in full. Weekly results digests and promotional tips are not warnings.
+   Check the Customer ID in each message: only mail about the Ad Grants account (or Google for
+   Nonprofits mail about the program) counts below. Mail about the paid account is a Watch item.
 2. Traffic. Commit an uploadinator `analytics` request (see uploadinator requests/README.md,
    same Drive file as the weekly review) and read "WCR analytics (latest).json". Compare
    google / cpc sessions for the last 7 days with the previous 7. Also note `chart_gate_view`,
