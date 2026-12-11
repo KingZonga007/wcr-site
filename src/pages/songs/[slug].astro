@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import EmailForm from '../../components/EmailForm.astro';
+import ChartGate from '../../components/ChartGate.astro';
 import { SITE, href } from '../../lib/site.js';
 import songs from '../../data/songs.json';
 import episodes from '../../data/episodes.json';
@@ -166,8 +167,8 @@ const desc = `Free ${song.title} chord chart (PDF) in ${keys.length > 1 ? 'the k
         )}
         {!song.charts.recording && !song.charts.congregational && (
           <div class="card">
-            <p><strong>Want the charts for {song.title}?</strong> We post new charts regularly. Join the list and we'll email you when this one is ready. Every chart already on the site downloads free, no signup needed.</p>
-            <EmailForm source={`chart-waitlist:${song.slug}`} event="chart_signup" song={song.slug} cta="Send me the charts" musicianOption thanks="Almost done. Check your inbox to confirm, and we'll let you know when this one is posted." />
+            <p><strong>Want the charts for {song.title}?</strong> We post new charts regularly. Join the list and we'll email you when this one is ready. Your email also unlocks every free chart already on the site.</p>
+            <EmailForm source={`chart-waitlist:${song.slug}`} event="chart_signup" song={song.slug} cta="Send me the charts" musicianOption thanks="You're in. Every chart on the site is now unlocked. Check your inbox to confirm, and we'll let you know when this one is posted." />
           </div>
         )}
 
@@ -219,11 +220,5 @@ const desc = `Free ${song.title} chord chart (PDF) in ${keys.length > 1 ? 'the k
     </section>
   )}
 
-  <script is:inline>
-    document.querySelectorAll('.chart-dl').forEach(function (a) {
-      a.addEventListener('click', function () {
-        window.wcrTrack('chart_download', { song: a.dataset.song, file: a.getAttribute('href'), chart: a.dataset.chart });
-      });
-    });
-  </script>
+  <ChartGate song={song.slug} />
 </Base>

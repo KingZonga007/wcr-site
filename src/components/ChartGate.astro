@@ -1,0 +1,51 @@
+---
+// Email step before chord chart downloads (Ryan, Dec 11 2026). Every `.chart-dl` link on the
+// page keeps its real href, so the PDF still works without JavaScript and for crawlers. With
+// JavaScript, the first download asks for an email; signing up unlocks every chart in this
+// browser right away (localStorage `wcr_subscribed`, set by EmailForm), and the chart starts
+// downloading. Email links (utm_medium=email) and /thanks?confirmed=1 unlock too.
+// GA4: chart_gate_view when the step opens, chart_signup + generate_lead from EmailForm,
+// chart_download for every download (gated or not).
+// To turn the gate off fast (for example after an Ad Grants warning), set GATE_ON to false.
+import EmailForm from './EmailForm.astro';
+const { song = '' } = Astro.props;
+const GATE_ON = true;
+---
+{GATE_ON && (
+  <dialog id="chart-gate" aria-labelledby="gate-title">
+    <h3 id="gate-title">Unlock all free charts</h3>
+    <p class="muted">Enter your email once and every chart on the site is yours to download, free.</p>
+    <EmailForm source={`chart-gate:${song}`} event="chart_signup" song={song} cta="Unlock downloads" musicianOption thanks="Unlocked. Your download is starting." />
+    <p class="gate-fallback" id="gate-fallback" hidden></p>
+    <form method="dialog" style="margin-top:14px"><button class="btn ghost" type="submit">Close</button></form>
+  </dialog>
+)}
+<script is:inline define:vars={{ gateOn: GATE_ON }}>
+  (function () {
+    var gate = document.getElementById('chart-gate'), pending = null;
+    function track(a) {
+      window.wcrTrack('chart_download', { song: a.dataset.song, file: a.getAttribute('href'), chart: a.dataset.chart, gated: gateOn ? 'yes' : 'no' });
+    }
+    function start(a) {
+      track(a);
+      var d = document.createElement('a'); d.href = a.getAttribute('href'); d.download = ''; document.body.appendChild(d); d.click(); d.remove();
+    }
+    document.querySelectorAll('.chart-dl').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (!gateOn || !gate || typeof gate.showModal !== 'function' || window.wcrStore.get('wcr_subscribed')) return track(a);
+        e.preventDefault();
+        pending = a;
+        gate.showModal();
+        window.wcrTrack('chart_gate_view', { song: a.dataset.song, chart: a.dataset.chart });
+      });
+    });
+    if (gate) gate.addEventListener('wcr:subscribed', function () {
+      if (!pending) return;
+      var box = document.getElementById('gate-fallback'), link = document.createElement('a');
+      link.href = pending.getAttribute('href'); link.download = ''; link.textContent = "Download didn't start? Open the chart.";
+      box.textContent = ''; box.appendChild(link); box.hidden = false;
+      start(pending);
+      pending = null;
+    });
+  })();
+</script>

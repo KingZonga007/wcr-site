@@ -165,13 +165,22 @@ const nav = [
           var open = n.classList.toggle('open'); t.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
         document.addEventListener('click', function (e) {
-          var a = e.target.closest && e.target.closest('a[data-out]');
-          if (a) window.wcrTrack('outbound_listen', { platform: a.getAttribute('data-out'), page: location.pathname });
+          var a = e.target.closest && e.target.closest('a[href]');
+          if (!a) return;
+          var out = a.getAttribute('data-out');
+          if (!out) {
+            // Any other link to a listening platform counts too (YouTube and Spotify plays are an Ad Grants goal).
+            var h = a.hostname || '';
+            out = /(^|\.)youtube\.com$|^youtu\.be$/.test(h) ? 'youtube' : /(^|\.)spotify\.com$|^spotify\.link$/.test(h) ? 'spotify' : /^music\.apple\.com$/.test(h) ? 'apple_music' : /^podcasts\.apple\.com$/.test(h) ? 'apple_podcasts' : null;
+          }
+          if (out) window.wcrTrack('outbound_listen', { platform: out, page: location.pathname, link_url: a.href });
         });
         // Remember UTM tags for attribution on signups.
         try {
           var p = new URLSearchParams(location.search);
           ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (p.get(k)) sessionStorage.setItem(k, p.get(k)); });
+          // Links in our emails carry utm_medium=email: subscribers skip the chart email step.
+          if (p.get('utm_medium') === 'email') window.wcrStore.set('wcr_subscribed', '1');
         } catch (e) {}
       })();
     </script>

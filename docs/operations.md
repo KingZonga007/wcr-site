@@ -50,7 +50,8 @@ Request formats: uploadinator `requests/README.md`. Failures email Ryan through 
 | Morning Devotional draft | Tue, Thu 9:47am | No. Transcript from YouTube captions. Full text goes to Ryan for approval |
 | Episode recap | Tue, Thu, Fri 1:47pm | No |
 | Platform research (YouTube, Google Ads, Meta, APIs, paid resources; feeds the review) | Mon 5:37am | No. Web research only; reading paid sources after a subscription needs the built-in browser |
-| Weekly growth review | Mon 10:13am | Yes, for Google Ads in the built-in browser. GA4 and Search Console come from the API |
+| Ad Grants eligibility watch (policy and eligibility after the chart email step) | Daily | No. Gmail and GA4 from the cloud |
+| Weekly growth review (Ad Grants changes applied on its own; paid account recommend-only) | Mon 10:13am | Yes, for Google Ads in the built-in browser. GA4, Search Console, Meta and Gmail come from the cloud |
 | Comment likes and hearts | Every 4 hours | Yes, Chrome (YouTube has no API for hearts) |
 | H, J, K campaign check | Daily 12:23pm, until Dec 21 | Yes, Google Ads in the built-in browser |
 

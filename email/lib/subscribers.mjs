@@ -13,6 +13,7 @@ export function tagsFor({ musician, source, event }) {
   const tags = [];
   if (musician) tags.push('musician');
   if (source && source.startsWith('chart-waitlist')) tags.push('chart_waitlist');
+  if (source && source.startsWith('chart-gate')) tags.push('chart_gate');
   if (event === 'reminder_signup') tags.push('wiw_reminders');
   return tags;
 }
