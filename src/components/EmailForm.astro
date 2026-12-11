@@ -44,15 +44,17 @@ const {
         ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
           try { var v = sessionStorage.getItem(k); if (v) data.append(k, v); } catch (err) {}
         });
-        var done = function () {
+        // Count the signup (chart_signup / generate_lead) only when the server accepted it.
+        // The form still completes and unlocks downloads either way.
+        var done = function (ok) {
           f.classList.add('done');
           window.wcrStore.set('wcr_subscribed', '1');
-          window.wcrTrack(f.dataset.event, { source: f.dataset.source, song: f.dataset.song || undefined, musician: data.get('musician') === 'yes' });
+          if (ok) window.wcrTrack(f.dataset.event, { source: f.dataset.source, song: f.dataset.song || undefined, musician: data.get('musician') === 'yes' });
           f.dispatchEvent(new CustomEvent('wcr:subscribed', { bubbles: true }));
         };
-        if (f.dataset.preview === '1') return done();
+        if (f.dataset.preview === '1') return done(true);
         fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() })
-          .then(done).catch(done);
+          .then(function (r) { done(r.ok); }).catch(function () { done(false); });
       });
     });
   })();
