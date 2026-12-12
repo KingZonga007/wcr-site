@@ -23,7 +23,7 @@ const schema = [{
 }];
 ---
 <Base title="We Three Kings Chords and Free Christmas Worship Charts" current="christmas" schema={schema}
-  description="Free Christmas chord charts: We Three Kings plus simple arrangements of six Christmas hymns, a Christmas worship set and our lullaby, Grace.">
+  description="Free Christmas chord charts: We Three Kings plus simple arrangements of seven Christmas hymns, a Christmas worship set and our lullaby, Grace.">
   <section class="xmas-hero">
     <div class="wrap">
       <p class="eyebrow xmas-eyebrow">Christmas with West Coast Revival</p>
@@ -37,7 +37,7 @@ const schema = [{
       </div>
       <div class="xmas-simple-block" style="margin-top:28px">
         <p class="xmas-sub" style="margin-bottom:6px">Simple arrangements</p>
-        <p style="color:var(--ink);margin:0">Six Christmas hymns arranged simply for any worship team, with free chord charts.</p>
+        <p style="color:var(--ink);margin:0">Seven Christmas hymns arranged simply for any worship team, with free chord charts.</p>
         <ul class="xmas-hymns">
           {XMAS_HYMNS.map((s) => <li><a href={href(songUrl(s))}>{s.title} <span class="muted">({s.key})</span></a></li>)}
         </ul>
@@ -54,7 +54,7 @@ const schema = [{
           <p class="muted">Three songs that move from the wonder of Christ's birth to the worship He deserves.</p>
           <ol class="xmas-set">
             <li><a href={href('/songs/we-three-kings')}>We Three Kings</a><span>Open with the carol. The wise men's journey sets the theme: we come to worship.</span></li>
-            <li><strong>Joy to the World</strong><span>A carol everyone knows. Let the whole room sing that the Lord has come.</span></li>
+            <li><a href={href(songUrlBySlug('joy-to-the-world'))}>Joy to the World</a><span>A carol everyone knows. Let the whole room sing that the Lord has come.</span></li>
             <li><a href={href('/songs/behold-our-god')}>Behold Our God</a><span>The child in the manger is the King on the throne. Close with a full declaration.</span></li>
           </ol>
           <p class="fine">Free charts are on each song's page. Charts we haven't posted yet come to email subscribers first.</p>

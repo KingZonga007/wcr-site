@@ -8,5 +8,6 @@ export const XMAS_HYMN_SLUGS = [
   'angels-we-have-heard-on-high',
   'o-come-all-ye-faithful',
   'go-tell-it-on-the-mountain',
+  'joy-to-the-world',
 ];
 export const XMAS_HYMNS = XMAS_HYMN_SLUGS.map((slug) => songs.find((s) => s.slug === slug)).filter(Boolean);
