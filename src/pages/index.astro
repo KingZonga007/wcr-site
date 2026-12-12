@@ -32,6 +32,24 @@ const ep = episodes[0];
 const STORE_ON = false; // switched on in phase 3
 ---
 <Base current="home">
+  <!-- 0. Christmas banner (seasonal), directly under the nav -->
+  {inSeason('christmas') && (
+    <section class="xmas-band" data-season-end={SITE.season.christmas.to} aria-label="Christmas">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow xmas-eyebrow" style="margin:0">Christmas with West Coast Revival</p>
+          <h2>We Three Kings</h2>
+          <p>Free chord chart for your church, plus a Christmas worship set.</p>
+          <p class="xmas-simple"><strong>New: simple arrangements</strong> of six Christmas hymns, free charts: {XMAS_HYMNS.map((s, i) => <>{i > 0 && ', '}<a href={href(songUrl(s))}>{s.title}</a></>)}.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn xmas-btn" href={href('/christmas')}>Christmas charts</a>
+          <a class="btn ghost" href={href('/songs/we-three-kings')}>See the song</a>
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- 1. Hero -->
   <section class="hero">
     <picture>
@@ -69,25 +87,6 @@ const STORE_ON = false; // switched on in phase 3
       </ul>
     </div>
   </section>
-
-  <!-- 1b2. Christmas (seasonal) -->
-  {inSeason('christmas') && (
-    <section class="xmas-band" data-season-end={SITE.season.christmas.to} aria-label="Christmas">
-      <div class="wrap">
-        <div>
-          <p class="eyebrow xmas-eyebrow" style="margin:0">Christmas with West Coast Revival</p>
-          <h2>We Three Kings</h2>
-          <p>Free chord chart for your church, plus a Christmas worship set.</p>
-          <p class="xmas-simple"><strong>New: simple arrangements</strong> of six Christmas hymns, free charts: {XMAS_HYMNS.map((s, i) => <>{i > 0 && ', '}<a href={href(songUrl(s))}>{s.title}</a></>)}.</p>
-        </div>
-        <div class="btn-row">
-          <a class="btn xmas-btn" href={href('/christmas')}>Christmas charts</a>
-          <a class="btn ghost" href={href('/songs/we-three-kings')}>See the song</a>
-        </div>
-      </div>
-    </section>
-  )}
-
 
   <!-- 1c. Latest updates -->
   <section class="section" aria-label="Latest updates">
