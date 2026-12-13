@@ -37,8 +37,8 @@ const xmasRank = (s) => {
       <div class="filters">
         <input type="search" id="q" placeholder="Search songs" aria-label="Search songs" />
         <span class="muted" style="align-self:center;font-size:.9rem">Sort:</span>
-        {sorts.map((o, i) => <button type="button" data-sort={o.key} aria-pressed={i === 0 ? 'true' : 'false'}>{o.label}</button>)}
         <button type="button" class="xmas-sort" data-sort="christmas" aria-pressed="false" data-season-from={xmasSeason.from} data-season-end={xmasSeason.to} hidden={!inSeason('christmas')}>Christmas</button>
+        {sorts.map((o, i) => <button type="button" data-sort={o.key} aria-pressed={i === 0 ? 'true' : 'false'}>{o.label}</button>)}
       </div>
       <h2 class="sr-only">Songs with free chord charts</h2>
       <div class="grid three" id="list">

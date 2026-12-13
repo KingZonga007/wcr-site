@@ -187,8 +187,33 @@ dialog::backdrop { background: rgba(0,0,0,.65); }
 .xmas-set a { font-weight: 600; color: var(--ink); }
 .xmas-set span { display: block; color: var(--muted); font-size: .95rem; }
 .nav a.nav-xmas { color: var(--xmas-gold); }
-.filters button.xmas-sort { border-color: var(--xmas-gold); color: var(--xmas-gold); }
+/* Christmas sort button, ringed with a string of red and green lights that twinkle in turn */
+.filters button.xmas-sort { position: relative; margin: 4px 12px 4px 10px; border-color: var(--xmas-gold); color: var(--xmas-gold); }
 .filters button.xmas-sort[aria-pressed='true'] { background: var(--xmas-gold); color: #2a0d14; }
+.filters button.xmas-sort::before, .filters button.xmas-sort::after {
+  content: ''; position: absolute; inset: -8px -10px; pointer-events: none;
+  background-repeat: space no-repeat, space no-repeat, no-repeat;
+  background-size: 22px 10px, 22px 10px, 100% 100%;
+  background-position: 0 0, 0 100%, 0 0;
+}
+.filters button.xmas-sort::before {
+  background-image:
+    radial-gradient(circle at 25% 50%, #ff3b47 0 3px, transparent 3.5px),
+    radial-gradient(circle at 75% 50%, #ff3b47 0 3px, transparent 3.5px),
+    radial-gradient(circle at 5px 50%, #ff3b47 0 3px, transparent 3.5px);
+  filter: drop-shadow(0 0 3px #ff3b47);
+  animation: xmas-twinkle 1.6s ease-in-out infinite;
+}
+.filters button.xmas-sort::after {
+  background-image:
+    radial-gradient(circle at 75% 50%, #2fd16b 0 3px, transparent 3.5px),
+    radial-gradient(circle at 25% 50%, #2fd16b 0 3px, transparent 3.5px),
+    radial-gradient(circle at calc(100% - 5px) 50%, #2fd16b 0 3px, transparent 3.5px);
+  filter: drop-shadow(0 0 3px #2fd16b);
+  animation: xmas-twinkle 1.6s ease-in-out .8s infinite;
+}
+@keyframes xmas-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .filters button.xmas-sort::before, .filters button.xmas-sort::after { animation: none; } }
 .xmas-band { background: linear-gradient(90deg, #5c1016, #2a0d14 50%, #0f2b1f); border-top: 2px solid var(--xmas-gold); border-bottom: 2px solid var(--xmas-gold); padding: 18px 0; }
 .xmas-band .wrap { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; }
 .xmas-band h2 { font-family: var(--head); text-transform: uppercase; margin: 0; font-size: clamp(1.5rem, 3.5vw, 2.2rem); }
