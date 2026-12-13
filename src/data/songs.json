@@ -208,56 +208,6 @@
     "chartOnly": true
   },
   {
-    "slug": "joy-to-the-world",
-    "title": "Joy to the World",
-    "key": "C",
-    "writers": "Isaac Watts, George Frideric Handel, Lowell Mason",
-    "themes": [
-      "Christmas",
-      "Hymn"
-    ],
-    "ccli": null,
-    "charts": {
-      "recording": {
-        "key": "C",
-        "file": "/charts/joy-to-the-world-C.pdf"
-      },
-      "congregational": {
-        "key": "C",
-        "file": "/charts/joy-to-the-world-C.pdf"
-      },
-      "extras": []
-    },
-    "lyrics": "<h3>Verse 1</h3><p>Joy to the world the Lord is come<br>Let earth receive her King<br>Let ev&#x27;ry heart prepare Him room<br>And heav&#x27;n and nature sing<br>And heav&#x27;n and nature sing<br>And heav&#x27;n and heav&#x27;n and nature sing</p><h3>Verse 2</h3><p>Joy to the earth the Savior reigns<br>Let men their songs employ<br>While fields and floods<br>Rocks hills and plains<br>Repeat the sounding joy<br>Repeat the sounding joy<br>Repeat repeat the sounding joy</p><h3>Verse 3</h3><p>No more let sins and sorrows grow<br>Nor thorns infest the ground<br>He comes to make His blessings flow<br>Far as the curse is found<br>Far as the curse is found<br>Far as far as the curse is found</p><h3>Verse 4</h3><p>He rules the world with truth and grace<br>And makes the nations prove<br>The glories of His righteousness<br>And wonders of His love<br>And wonders of His love<br>And wonders wonders of His love</p>",
-    "story": null,
-    "youtubeId": null,
-    "recordings": [],
-    "year": 2026,
-    "firstYear": 2026,
-    "publisher": "West Coast Revival",
-    "listen": null,
-    "unreleased": true,
-    "source": "manual",
-    "wcrCopyrightYear": null,
-    "chartInfo": {
-      "sections": [
-        "Verse 1",
-        "Verse 2",
-        "Verse 3",
-        "Verse 4"
-      ],
-      "chords": [
-        "C",
-        "F",
-        "G",
-        "Am",
-        "C/G",
-        "Csus"
-      ]
-    },
-    "chartOnly": true
-  },
-  {
     "slug": "hark-the-herald-angels-sing",
     "title": "Hark the Herald Angels Sing",
     "key": "E",
@@ -432,6 +382,56 @@
       ]
     },
     "wcrCopyrightYear": 2026
+  },
+  {
+    "slug": "joy-to-the-world",
+    "title": "Joy to the World",
+    "key": "C",
+    "writers": "Isaac Watts, George Frideric Handel, Lowell Mason",
+    "themes": [
+      "Christmas",
+      "Hymn"
+    ],
+    "ccli": null,
+    "charts": {
+      "recording": {
+        "key": "C",
+        "file": "/charts/joy-to-the-world-C.pdf"
+      },
+      "congregational": {
+        "key": "C",
+        "file": "/charts/joy-to-the-world-C.pdf"
+      },
+      "extras": []
+    },
+    "lyrics": "<h3>Verse 1</h3><p>Joy to the world the Lord is come<br>Let earth receive her King<br>Let ev&#x27;ry heart prepare Him room<br>And heav&#x27;n and nature sing<br>And heav&#x27;n and nature sing<br>And heav&#x27;n and heav&#x27;n and nature sing</p><h3>Verse 2</h3><p>Joy to the earth the Savior reigns<br>Let men their songs employ<br>While fields and floods<br>Rocks hills and plains<br>Repeat the sounding joy<br>Repeat the sounding joy<br>Repeat repeat the sounding joy</p><h3>Verse 3</h3><p>No more let sins and sorrows grow<br>Nor thorns infest the ground<br>He comes to make His blessings flow<br>Far as the curse is found<br>Far as the curse is found<br>Far as far as the curse is found</p><h3>Verse 4</h3><p>He rules the world with truth and grace<br>And makes the nations prove<br>The glories of His righteousness<br>And wonders of His love<br>And wonders of His love<br>And wonders wonders of His love</p>",
+    "story": null,
+    "youtubeId": null,
+    "recordings": [],
+    "year": 2026,
+    "firstYear": 2026,
+    "publisher": "West Coast Revival",
+    "listen": null,
+    "unreleased": true,
+    "source": "manual",
+    "wcrCopyrightYear": null,
+    "chartInfo": {
+      "sections": [
+        "Verse 1",
+        "Verse 2",
+        "Verse 3",
+        "Verse 4"
+      ],
+      "chords": [
+        "C",
+        "F",
+        "G",
+        "Am",
+        "C/G",
+        "Csus"
+      ]
+    },
+    "chartOnly": true
   },
   {
     "slug": "o-come-all-ye-faithful",
