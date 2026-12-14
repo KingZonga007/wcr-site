@@ -155,7 +155,8 @@
         "Bsus"
       ]
     },
-    "chartOnly": true
+    "chartOnly": true,
+    "lyricist": "Charles Wesley"
   },
   {
     "slug": "go-tell-it-on-the-mountain",
@@ -205,7 +206,9 @@
         "B"
       ]
     },
-    "chartOnly": true
+    "chartOnly": true,
+    "lyricist": "John Wesley Work Jr.",
+    "composer": "African American spiritual"
   },
   {
     "slug": "hark-the-herald-angels-sing",
@@ -255,7 +258,9 @@
         "C#"
       ]
     },
-    "chartOnly": true
+    "chartOnly": true,
+    "lyricist": "Charles Wesley",
+    "composer": "Felix Mendelssohn"
   },
   {
     "slug": "have-you-been-to-jesus",
@@ -431,7 +436,9 @@
         "Csus"
       ]
     },
-    "chartOnly": true
+    "chartOnly": true,
+    "lyricist": "Isaac Watts",
+    "composer": "George Frideric Handel, Lowell Mason"
   },
   {
     "slug": "o-come-all-ye-faithful",
@@ -482,7 +489,9 @@
         "A"
       ]
     },
-    "chartOnly": true
+    "chartOnly": true,
+    "lyricist": "John Francis Wade, Frederick Oakeley",
+    "composer": "John Francis Wade"
   },
   {
     "slug": "o-come-o-come-emmanuel",
@@ -534,7 +543,9 @@
         "Bm"
       ]
     },
-    "chartOnly": true
+    "chartOnly": true,
+    "lyricist": "Traditional, John Mason Neale",
+    "composer": "Traditional"
   },
   {
     "slug": "o-for-a-thousand-tongues-to-sing",
