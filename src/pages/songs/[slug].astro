@@ -145,7 +145,7 @@ const desc = `Free ${song.title} chord chart (PDF) in ${keys.length > 1 ? 'the k
             {btnExtras.map((c) => (
               <div class="card">
                 <h3 set:html={hk(c.label)} />
-                <p class="muted" style="margin-top:0">{fk(capoNote(c))}</p>
+                <p class="muted" style="margin-top:0">{fk(c.note || capoNote(c))}</p>
                 <a class="btn primary chart-dl" href={c.file} download data-song={song.slug} data-chart={c.label}>Download PDF</a>
               </div>
             ))}
