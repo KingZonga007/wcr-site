@@ -17,6 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { airedInfo, fetchVideoDetails } from '../src/lib/youtube-status.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'src/data');
@@ -87,6 +88,25 @@ export function mergeEpisodes(existing, incoming) {
     if (!cur || gone(cur) || (cur.restream && !e.restream) || (!e.restream && !cur.restream && e.date < cur.date)) byNum.set(e.number, e);
   }
   return [...byNum.values()].map(({ restream, ...e }) => e).sort((a, b) => b.number - a.number);
+}
+
+// Only videos YouTube says have aired become episodes, dated the day they aired. The feed
+// lists scheduled livestreams early (dated the day they were scheduled), and anything in
+// episodes.json gets a page, a recap, a devotional draft and an episode email.
+export function keepAired(parsed, details) {
+  return parsed.filter(Boolean).flatMap((e) => {
+    const info = airedInfo(details.get(e.youtubeId));
+    return info.aired ? [{ ...e, date: info.date }] : [];
+  });
+}
+
+// Drop stored episodes YouTube now reports as scheduled or live (added before this check
+// existed, or rescheduled). Videos YouTube doesn't return are left to mergeEpisodes.
+export function dropUnaired(episodes, details) {
+  return episodes.filter((e) => {
+    const item = details.get(e.youtubeId);
+    return !item || airedInfo(item).aired;
+  });
 }
 
 async function fetchYouTubeFeed() {
@@ -196,8 +216,14 @@ async function main() {
   } else {
     try {
       const feed = await fetchYouTubeFeed();
-      episodes = mergeEpisodes(episodes, feed.map((v) => parseEpisode(v.id, v.date, v.title, v.desc, songs)));
-    } catch (e) { console.error('YouTube feed failed:', e.message); }
+      const details = await fetchVideoDetails([...feed.map((v) => v.id), ...episodes.slice(0, 20).map((e) => e.youtubeId)]);
+      episodes = dropUnaired(episodes, details);
+      episodes = mergeEpisodes(episodes, keepAired(feed.map((v) => parseEpisode(v.id, v.date, v.title, v.desc, songs)), details));
+    } catch (e) {
+      // No key or an API error: add nothing this run rather than risk a scheduled stream.
+      console.error('Episodes not updated:', e.message);
+      process.exitCode = 1;
+    }
     try {
       const { state, relFile } = await updateReleases(songs);
       if (writeJSON(relFile, state)) changed.push('releases');

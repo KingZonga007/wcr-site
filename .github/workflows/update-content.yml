@@ -20,7 +20,12 @@ jobs:
         with:
           node-version: 20
       - name: Check YouTube, Apple Music and Spotify for new content
+        id: update
+        # Without YOUTUBE_API_KEY (or on a YouTube API error) no episodes are added, the
+        # release updates still commit, and the run is marked failed below so Ryan hears.
+        continue-on-error: true
         env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
         run: node scripts/update-content.mjs
@@ -42,3 +47,8 @@ jobs:
             fi
             git push
           fi
+      - name: Fail the run if episodes could not be checked
+        if: steps.update.outcome == 'failure'
+        run: |
+          echo "::error::Episodes were not updated: YOUTUBE_API_KEY missing or the YouTube API failed. See the first step's log."
+          exit 1

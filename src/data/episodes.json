@@ -1,50 +1,5 @@
 [
   {
-    "number": 163,
-    "slug": "163-behold-i-am-doing-a-new-thing",
-    "title": "Behold I am Doing A New Thing",
-    "date": "2026-12-15",
-    "youtubeId": "teKZeTBp_74",
-    "kind": "Live",
-    "scripture": [
-      "Isaiah 43:19",
-      "Ezekiel 34:11-12",
-      "Psalm 85:10-11",
-      "Psalm 95:6-7",
-      "Revelation 19:6"
-    ],
-    "sung": [
-      "It Came Upon the Midnight Clear (verse 1&3)",
-      "O Come All Yeah Faithful"
-    ],
-    "songs": [],
-    "summary": null
-  },
-  {
-    "number": 162,
-    "slug": "162-go-and-tell",
-    "title": "Go and Tell",
-    "date": "2026-12-15",
-    "youtubeId": "jJ1wbuhUvNM",
-    "kind": "Live",
-    "scripture": [
-      "Matthew 2:1-2",
-      "Matthew 2:10-11",
-      "Phillipians 2:10-11",
-      "Luke 2:15-20",
-      "Matthew 11:4-6"
-    ],
-    "sung": [
-      "We Three Kings",
-      "Go Tell It On The Mountain"
-    ],
-    "songs": [
-      "we-three-kings",
-      "go-tell-it-on-the-mountain"
-    ],
-    "summary": null
-  },
-  {
     "number": 161,
     "slug": "161-good-news-of-great-joy",
     "title": "Good News Of Great Joy",

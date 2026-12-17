@@ -5,6 +5,7 @@ import { fillTemplate } from './fill.mjs';
 import { CONFIG } from './config.mjs';
 import { normTitle } from './releases.mjs';
 import { pageSlug } from '../../src/lib/slug.mjs';
+import { youtubeVideoStatus } from '../../src/lib/youtube-status.mjs';
 
 import { repoRoot } from './paths.mjs';
 
@@ -126,14 +127,12 @@ export function isMusicVideoTitle(title) {
   return !WIW.test(title) && MUSIC_VIDEO.test(title);
 }
 
-// 'upcoming' (scheduled, not started), 'live' (streaming now) or 'available'.
+// 'available' only once YouTube's API says the video has aired. Scheduled ('upcoming'),
+// live, or unknown (no YOUTUBE_API_KEY, API error, not found) all wait for a later run,
+// so a scheduled stream or premiere is never emailed. (This used to read the watch page
+// and sent when the page couldn't be read.)
 export async function videoStatus(id) {
-  try {
-    const html = await (await fetch(watchUrl(id), { headers: { 'accept-language': 'en-US' } })).text();
-    if (/"isUpcoming":true/.test(html)) return 'upcoming';
-    if (/"isLiveNow":true/.test(html)) return 'live';
-  } catch {}
-  return 'available';
+  return youtubeVideoStatus(id);
 }
 
 // YouTube serves /shorts/<id> directly for a Short and redirects for anything else.

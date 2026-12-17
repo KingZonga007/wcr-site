@@ -38,6 +38,7 @@ Object.assign(process.env, {
   SEND_SPACING_MS: '0',
   EMAIL_REPO_ROOT: tmp,
   EMAIL_NOW: '2026-11-27T16:00:00Z', // a Friday, the day after the test episode
+  YOUTUBE_API_KEY: 'test-key',
 });
 
 // ---------- fake Resend and YouTube ----------
@@ -60,7 +61,11 @@ globalThis.fetch = async (url, opts = {}) => {
   if (u.includes('/feeds/videos.xml')) return new Response('<feed></feed>');
   if (u.includes('/shorts/')) return new Response('', { status: 303 });
   if (u.includes('maxresdefault')) return new Response('', { status: 404 });
-  if (u.includes('youtube.com/watch')) return new Response('<html>"isLiveNow":false</html>');
+  if (u.startsWith('https://www.googleapis.com/youtube/v3/videos')) {
+    // Every test video has aired (a finished upload).
+    const ids = new URL(u).searchParams.get('id').split(',');
+    return new Response(JSON.stringify({ items: ids.map((id) => ({ id, snippet: { liveBroadcastContent: 'none', publishedAt: '2026-11-26T14:00:00Z' } })) }), { headers: { 'content-type': 'application/json' } });
+  }
   if (u.includes('img.youtube.com')) return new Response('', { status: 200 });
   throw new Error(`unexpected fetch ${u}`);
 };

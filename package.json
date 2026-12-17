@@ -10,7 +10,8 @@
     "preview": "PUBLIC_PREVIEW=1 astro build",
     "audit": "python3 scripts/adgrants-audit.py",
     "test:email": "node tests/email.test.mjs",
-    "test:esv": "node --test tests/esv-fill.test.mjs"
+    "test:esv": "node --test tests/esv-fill.test.mjs",
+    "test:episodes": "node --test tests/episodes-aired.test.mjs"
   },
   "keywords": [],
   "author": "",

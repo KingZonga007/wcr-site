@@ -111,6 +111,8 @@ Photos for email must be JPGs in `public/img/email/` (Outlook can't show .webp):
 
 The scheduled `email-run` function detects and sends these on its own (`scripts/email/send-triggered.mjs`). Wording lives in `emails/templates/`.
 
+Only aired videos go out. The YouTube channel feed lists scheduled livestreams early, so `update-content` adds an episode to `episodes.json` only once the YouTube Data API says the stream has ended (dated the day it aired), and `email-run` checks the same API before any episode or video email. Both need `YOUTUBE_API_KEY` (wcr-site GitHub secret and Netlify environment variable). Without it, or on an API error, nothing new is added or sent, and the `update-content` run fails so GitHub emails Ryan. Code: `src/lib/youtube-status.mjs`, tests: `npm run test:episodes`.
+
 - **Morning Devotional episode** (`wiw-episode.md`): once a new episode in `src/data/episodes.json` has its replay up on YouTube, to "Remind me" subscribers (`wiw_reminders`). Waits while a stream is upcoming or live.
 - **Weekly digest** (`wiw-digest.md`): Saturdays after 7:30am Arizona time, the week's episodes, to everyone else.
 - **New video** (`new-video.md`): music and lyric videos (title says "Official Video", "Lyric Video", "Lyrics", "Music Video" or "Visualizer"), to everyone. Shorts are skipped.
