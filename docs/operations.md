@@ -67,6 +67,16 @@ Request formats: uploadinator `requests/README.md`. Failures email Ryan through 
 | Songs master list | Google Sheet "West Coast Revival (WCR) Master Song List" |
 | Keys | GitHub secrets (uploadinator; wcr-site has `YOUTUBE_API_KEY`), Netlify environment variables (wcr-site, including `YOUTUBE_API_KEY`), Google Cloud project "WCR Automation" |
 
+## New-song promo band (Dec 21, 2026)
+
+`SITE.promo` in `src/lib/site.js` drives a dated band on the home page, a pre-save button on the
+song page and one on the links page. Pre-save shows from `from` to the day before `release`;
+"Out now" shows from `release` to `to` (Arizona days). The browser switches them on time
+(`window.wcrDated` in `Base.astro`), so no deploy is needed on those dates. For the next song,
+change `SITE.promo` and add `public/img/<slug>-plate-1600.webp`, `-plate-800.webp` and
+`-cover-320.webp`. Release listings (newest song, updates, listen links) still update on their
+own through `update-content`.
+
 ## Still on the Mac
 
 Live stream (OBS), video editing (CapCut, also on the phone), lyric video renders, Reservinator,
