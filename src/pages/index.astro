@@ -3,6 +3,7 @@ import { songUrl, songUrlBySlug, hasPage, keyLabel } from '../lib/songs.js';
 import Base from '../layouts/Base.astro';
 import EmailForm from '../components/EmailForm.astro';
 import LiveStatus from '../components/LiveStatus.astro';
+import PromoBand from '../components/PromoBand.astro';
 import { SITE, href, inSeason } from '../lib/site.js';
 import featuredList from '../data/featured.json';
 import songs from '../data/songs.json';
@@ -49,6 +50,9 @@ const STORE_ON = false; // switched on in phase 3
       </div>
     </section>
   )}
+
+  <!-- 0b. New-song promo band (dated, see SITE.promo) -->
+  <PromoBand />
 
   <!-- 1. Hero -->
   <section class="hero">

@@ -1,0 +1,39 @@
+---
+// New-song promo band for the home page (SITE.promo). Pre-save before release, "Out now" after.
+// Both versions are in the page; the browser shows the one for today (see wcrDated in Base).
+import { SITE, href, azToday, promoWindows, inWindow } from '../lib/site.js';
+import { songUrlBySlug } from '../lib/songs.js';
+import songs from '../data/songs.json';
+
+const p = SITE.promo;
+const w = promoWindows(p);
+const today = azToday();
+const show = p && today <= p.to;
+const song = p && songs.find((s) => s.slug === p.slug);
+const listen = song && !song.unreleased && song.listen?.spotify ? song.listen.spotify : p?.presave;
+---
+{show && (
+  <section class="promo-band" aria-label={`New song: ${p.title}`} data-show-from={p.from} data-show-until={p.to} hidden={!inWindow({ from: p.from, until: p.to }, today)}>
+    <picture>
+      <source media="(max-width: 700px)" srcset={`/img/${p.slug}-plate-800.webp`} />
+      <img class="bg" width="1600" height="900" src={`/img/${p.slug}-plate-1600.webp`} alt="" loading="eager" />
+    </picture>
+    <div class="wrap">
+      <img class="cover" width="320" height="320" src={`/img/${p.slug}-cover-320.webp`} alt={`${p.title} cover art`} />
+      <div class="promo-copy">
+        <p class="eyebrow" style="margin:0">
+          <span data-show-from={w.presave.from} data-show-until={w.presave.until} hidden={!inWindow(w.presave, today)}>New song · Out {p.releaseLabel}</span>
+          <span data-show-from={w.out.from} data-show-until={w.out.until} hidden={!inWindow(w.out, today)}>New song · Out now</span>
+        </p>
+        <h2>{p.title}</h2>
+        <p>Our new recording of the Charles Wesley hymn, with free chord charts for your church.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn primary" href={p.presave} data-out="presave" data-show-from={w.presave.from} data-show-until={w.presave.until} hidden={!inWindow(w.presave, today)}>Pre-save now</a>
+        <a class="btn primary" href={listen} data-out="spotify" data-show-from={w.out.from} data-show-until={w.out.until} hidden={!inWindow(w.out, today)}>Listen now</a>
+        <a class="btn ghost" href={href(songUrlBySlug(p.slug))}>Free chord charts</a>
+      </div>
+    </div>
+  </section>
+)}
+{show && <script is:inline>window.wcrDated && window.wcrDated();</script>}

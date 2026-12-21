@@ -84,6 +84,15 @@ const nav = [
         var today = new Date().toISOString().slice(0, 10);
         document.querySelectorAll('[data-season-end]').forEach(function (el) { if (today > el.getAttribute('data-season-end')) el.hidden = true; });
       });
+      // Dated elements (new-song promo): shown only between data-show-from and data-show-until,
+      // Arizona days, so they switch on time even when the page was built earlier.
+      window.wcrDated = function () {
+        var az = new Date(Date.now() - 7 * 3600e3).toISOString().slice(0, 10);
+        document.querySelectorAll('[data-show-from]').forEach(function (el) {
+          el.hidden = !(az >= el.getAttribute('data-show-from') && az <= el.getAttribute('data-show-until'));
+        });
+      };
+      document.addEventListener('DOMContentLoaded', window.wcrDated);
       window.wcrStore = {
         get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
         set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },

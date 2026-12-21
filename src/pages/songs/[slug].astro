@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import EmailForm from '../../components/EmailForm.astro';
 import ChartGate from '../../components/ChartGate.astro';
-import { SITE, href } from '../../lib/site.js';
+import { SITE, href, azToday, dayBefore, promoWindows, inWindow } from '../../lib/site.js';
 import songs from '../../data/songs.json';
 import episodes from '../../data/episodes.json';
 import { paged, fk } from '../../lib/songs.js';
@@ -12,6 +12,11 @@ export function getStaticPaths() {
   return paged.map((s) => ({ params: { slug: s.slug }, props: { song: s } }));
 }
 const { song } = Astro.props;
+// New-song promo (SITE.promo): pre-save before release, then a listen link until the content
+// job marks the song released (it removes `unreleased` once Apple Music and Spotify list it).
+const promo = SITE.promo && SITE.promo.slug === song.slug && song.unreleased ? SITE.promo : null;
+const pw = promo && promoWindows(promo);
+const today = azToday();
 const related = paged.filter((s) => s.slug !== song.slug && Math.abs(s.year - song.year) <= 2).slice(0, 3);
 const inEpisodes = episodes.filter((e) => e.songs.includes(song.slug));
 const isSGM = song.recordings.some((r) => r.publisher === 'Sovereign Grace Music');
@@ -104,7 +109,15 @@ const desc = `Free ${song.title} chord chart (PDF) in ${keys.length > 1 ? 'the k
       <p class="lead">{song.writers ? `Written by ${song.writers}` : 'West Coast Revival'}</p>
       {song.unreleased ? (
         <>
-          <p class="muted" style="margin-top:12px">{song.chartOnly ? 'A simple arrangement for worship teams. The chord chart below is free to use.' : 'The recording of this song has not been released yet. The chord charts below are free to use now.'}</p>
+          <p class="muted" style="margin-top:12px" {...(promo ? { 'data-show-from': '2000-01-01', 'data-show-until': dayBefore(promo.from), hidden: today >= promo.from } : {})}>{song.chartOnly ? 'A simple arrangement for worship teams. The chord chart below is free to use.' : 'The recording of this song has not been released yet. The chord charts below are free to use now.'}</p>
+          {promo && <p class="muted" style="margin-top:12px" data-show-from={pw.presave.from} data-show-until={pw.presave.until} hidden={!inWindow(pw.presave, today)}>The recording comes out {promo.releaseLabel}. The chord charts below are free to use now.</p>}
+          {promo && (
+            <div class="listen-row" style="margin-top:18px">
+              <a class="btn primary" href={promo.presave} data-out="presave" data-show-from={pw.presave.from} data-show-until={pw.presave.until} hidden={!inWindow(pw.presave, today)}>Pre-save now</a>
+              <a class="btn primary" href={promo.presave} data-out="distrokid" data-show-from={pw.out.from} data-show-until="9999-12-31" hidden={today < pw.out.from}>Listen now</a>
+            </div>
+          )}
+          {promo && <script is:inline>window.wcrDated && window.wcrDated();</script>}
         </>
       ) : (
         <div class="listen-row" style="margin-top:18px">

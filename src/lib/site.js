@@ -28,6 +28,18 @@ export const SITE = {
   email: 'info@westcoastrevival.org', // forwards via Porkbun
   // Seasonal features. Shown at build time inside the window, and hidden in the browser after `to`.
   season: { christmas: { from: '2026-11-01', to: '2026-12-31' } },
+  // New-song promo band (home page) and pre-save button (song page, links page). Dates are
+  // Arizona days. Pre-save shows from `from` to the day before `release`; "Out now" shows from
+  // `release` to `to`. Pages built before a date still switch on time in the browser.
+  promo: {
+    slug: 'and-can-it-be',
+    title: 'And Can It Be',
+    presave: 'https://distrokid.com/hyperfollow/westcoastrevival/and-can-it-be',
+    from: '2027-01-26',
+    release: '2027-02-05',
+    to: '2027-02-25',
+    releaseLabel: 'February 5',
+  },
   gaId: 'G-GT6LKH05SW', // Google Analytics 4 (owner: westcoastrevival@gmail.com)
   // Legal identity shown in the footer, Give and Contact pages.
   // Matches the IRS record (Pub 78) and the Arizona Corporation Commission filing (entity 23831063).
@@ -58,4 +70,25 @@ export function inSeason(name) {
   if (!w) return false;
   const today = new Date().toISOString().slice(0, 10);
   return today >= w.from && today <= w.to;
+}
+
+// Today's date in Arizona (no daylight saving), YYYY-MM-DD.
+export function azToday(now = Date.now()) {
+  return new Date(now - 7 * 3600e3).toISOString().slice(0, 10);
+}
+
+// The day before an ISO date.
+export function dayBefore(d) {
+  return new Date(Date.parse(d + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
+}
+
+// Promo windows: pre-save [from, release - 1 day], out now [release, to].
+export function promoWindows(p = SITE.promo) {
+  if (!p) return null;
+  return { presave: { from: p.from, until: dayBefore(p.release) }, out: { from: p.release, until: p.to } };
+}
+
+// True when `today` falls inside a window.
+export function inWindow(w, today = azToday()) {
+  return !!w && today >= w.from && today <= w.until;
 }

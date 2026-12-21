@@ -2,9 +2,13 @@
 import { songUrl, songUrlBySlug, hasPage } from '../lib/songs.js';
 import Base from '../layouts/Base.astro';
 import EmailForm from '../components/EmailForm.astro';
-import { SITE, href } from '../lib/site.js';
+import { SITE, href, azToday, promoWindows, inWindow } from '../lib/site.js';
 import songs from '../data/songs.json';
 const latest = songs.find((s) => !s.unreleased);
+// New-song pre-save (SITE.promo), shown in its window only.
+const promo = SITE.promo;
+const pw = promo && promoWindows(promo);
+const today = azToday();
 ---
 <Base title="Links" description="West Coast Revival: newest song, morning devotional, free charts and more.">
   <section class="section" style="padding-top:48px">
@@ -14,6 +18,8 @@ const latest = songs.find((s) => !s.unreleased);
       <p class="muted" style="text-align:center">{SITE.tagline}</p>
       <div class="card" style="margin:20px 0"><p style="font-weight:600;margin-top:0">Get new songs and free charts first</p><EmailForm source="links" cta="Join" compact /></div>
       <div class="grid" style="gap:12px">
+        {promo && today <= pw.presave.until && <a class="btn primary" href={promo.presave} data-out="presave" data-show-from={pw.presave.from} data-show-until={pw.presave.until} hidden={!inWindow(pw.presave, today)}>Pre-save: {promo.title} (out {promo.releaseLabel})</a>}
+        {promo && today <= pw.presave.until && <script is:inline>window.wcrDated && window.wcrDated();</script>}
         <a class="btn primary" href={href(songUrl(latest))}>New: {latest.title}</a>
         <a class="btn ghost" href={href('/devotionals')}>Morning devotional (live Tue and Thu)</a>
         <a class="btn ghost" href={SITE.social.spotify} data-out="spotify">Spotify</a>
