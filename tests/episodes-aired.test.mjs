@@ -3,7 +3,7 @@
 // stream has ended. Run: npm run test:episodes
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { airedInfo, fetchVideoDetails, youtubeVideoStatus } from '../src/lib/youtube-status.mjs';
+import { AIRED_URL, airedInfo, fetchVideoDetails, youtubeVideoStatus } from '../src/lib/youtube-status.mjs';
 import { keepAired, dropUnaired } from '../scripts/update-content.mjs';
 
 const upcoming = { id: 'UP', snippet: { liveBroadcastContent: 'upcoming', publishedAt: '2026-12-15T04:00:00Z' }, liveStreamingDetails: { scheduledStartTime: '2026-12-22T13:30:00Z' } };
@@ -41,8 +41,30 @@ test('dropUnaired removes stored episodes YouTube says are scheduled or live, an
   assert.deepEqual(out.map((e) => e.number), [161, 160]);
 });
 
-test('fetchVideoDetails needs a key and fails on an API error', async () => {
-  await assert.rejects(fetchVideoDetails(['A'], { key: '' }), /YOUTUBE_API_KEY/);
+const airedFile = (updated, items) => async (url) => {
+  assert.equal(url, AIRED_URL);
+  return { ok: true, json: async () => ({ updated, items }) };
+};
+
+test('without a key, fetchVideoDetails reads uploadinator aired.json', async () => {
+  const now = Date.parse('2026-12-22T15:00:00Z');
+  const { id: _a, ...endedItem } = ended;
+  const { id: _b, ...upcomingItem } = upcoming;
+  const map = await fetchVideoDetails(['DONE', 'UP', 'OTHER'], { key: '', now, fetch: airedFile('2026-12-22T14:10:00Z', { DONE: endedItem, UP: upcomingItem }) });
+  assert.deepEqual([...map.keys()], ['DONE', 'UP']);
+  assert.deepEqual(airedInfo(map.get('DONE')), { aired: true, date: '2026-12-15' });
+  assert.equal(airedInfo(map.get('UP')).aired, false);
+  assert.equal(await youtubeVideoStatus('DONE', { key: '', now, fetch: airedFile('2026-12-22T14:10:00Z', { DONE: endedItem }) }), 'available');
+});
+
+test('without a key, a stale or missing aired.json holds everything back', async () => {
+  const now = Date.parse('2026-12-22T15:00:00Z');
+  await assert.rejects(fetchVideoDetails(['A'], { key: '', now, fetch: airedFile('2026-12-22T08:00:00Z', {}) }), /stale/);
+  await assert.rejects(fetchVideoDetails(['A'], { key: '', now, fetch: airedFile(undefined, {}) }), /stale/);
+  await assert.rejects(fetchVideoDetails(['A'], { key: '', now, fetch: async () => ({ ok: false, status: 404 }) }), /aired.json 404/);
+});
+
+test('fetchVideoDetails fails on an API error', async () => {
   const bad = async () => ({ ok: false, status: 403, text: async () => 'quota' });
   await assert.rejects(fetchVideoDetails(['A'], { key: 'k', fetch: bad }), /403/);
 });
@@ -68,5 +90,5 @@ test('youtubeVideoStatus: available only when YouTube confirms it aired; unknown
   assert.equal(await youtubeVideoStatus('LIVE', { key: 'k', fetch: reply(liveNow) }), 'live');
   assert.equal(await youtubeVideoStatus('X', { key: 'k', fetch: reply(null) }), 'unknown');
   assert.equal(await youtubeVideoStatus('X', { key: 'k', fetch: async () => { throw new Error('net'); } }), 'unknown');
-  assert.equal(await youtubeVideoStatus('X', { key: '' }), 'unknown');
+  assert.equal(await youtubeVideoStatus('X', { key: '', fetch: async () => { throw new Error('net'); } }), 'unknown');
 });

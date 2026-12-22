@@ -21,8 +21,9 @@ jobs:
           node-version: 20
       - name: Check YouTube, Apple Music and Spotify for new content
         id: update
-        # Without YOUTUBE_API_KEY (or on a YouTube API error) no episodes are added, the
-        # release updates still commit, and the run is marked failed below so Ryan hears.
+        # Aired status comes from YOUTUBE_API_KEY if set, else uploadinator's state/aired.json
+        # (refreshed hourly). If neither works, no episodes are added, release updates still
+        # commit, and the run is marked failed below so Ryan hears.
         continue-on-error: true
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
@@ -50,5 +51,5 @@ jobs:
       - name: Fail the run if episodes could not be checked
         if: steps.update.outcome == 'failure'
         run: |
-          echo "::error::Episodes were not updated: YOUTUBE_API_KEY missing or the YouTube API failed. See the first step's log."
+          echo "::error::Episodes were not updated: aired status unavailable (uploadinator aired.json stale or YouTube API error). See the first step's log."
           exit 1

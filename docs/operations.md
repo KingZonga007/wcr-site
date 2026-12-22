@@ -32,7 +32,7 @@ Public repos never get secrets, subscriber data, spend, traffic or search data.
 | Job | Where | When |
 | --- | --- | --- |
 | Site deploy | Netlify, on push to wcr-site main | Each push (15 credits; about 2 a day max) |
-| New releases and episodes (aired only, checked with `YOUTUBE_API_KEY`), ESV text | wcr-site GitHub Action `update-content` | Every 2 hours |
+| New releases and episodes (aired only, checked against uploadinator `state/aired.json`), ESV text | wcr-site GitHub Action `update-content` | Every 2 hours |
 | Email sends (welcome, campaigns) | Netlify scheduled function `email-run` | Every 15 minutes |
 | Email list backup to info@ | Netlify scheduled function `email-backup` | Mondays |
 | Meta scheduling, Instagram at post time, devotional posts (hourly), comment replies (every 2 hours), move finished Shorts to Posted | uploadinator GitHub Action `tick` | Every 10 minutes |
@@ -65,7 +65,7 @@ Request formats: uploadinator `requests/README.md`. Failures email Ryan through 
 | Review history | wcr-private `growth-review/` |
 | Platform research, playbook, paid resources | wcr-private `research/` |
 | Songs master list | Google Sheet "West Coast Revival (WCR) Master Song List" |
-| Keys | GitHub secrets (uploadinator; wcr-site has `YOUTUBE_API_KEY`), Netlify environment variables (wcr-site, including `YOUTUBE_API_KEY`), Google Cloud project "WCR Automation" |
+| Keys | GitHub secrets (uploadinator), Netlify environment variables (wcr-site), Google Cloud project "WCR Automation". No `YOUTUBE_API_KEY`: aired status comes from uploadinator `state/aired.json` |
 
 ## New-song promo band (Dec 21, 2026)
 
