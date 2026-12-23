@@ -27,7 +27,7 @@ export const SITE = {
   give: 'https://secure.ncfgiving.com/GXDonateNow?id=a0UVx000007gBnqMAE', // National Christian Foundation
   email: 'info@westcoastrevival.org', // forwards via Porkbun
   // Seasonal features. Shown at build time inside the window, and hidden in the browser after `to`.
-  season: { christmas: { from: '2026-11-01', to: '2026-12-31' } },
+  season: { christmas: { from: '2026-11-01', to: '2027-01-07' } },
   // New-song promo band (home page) and pre-save button (song page, links page). Dates are
   // Arizona days. Pre-save shows from `from` to the day before `release`; "Out now" shows from
   // `release` to `to`. Pages built before a date still switch on time in the browser.
