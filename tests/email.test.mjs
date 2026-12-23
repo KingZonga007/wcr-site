@@ -143,7 +143,7 @@ await test('1. signup: pending, tags, consent, confirmation email', async () => 
 });
 
 await test('chart gate signup: active right away, welcome email instead of a confirmation', async () => {
-  const r = await post({ email: 'gate@example.com', source: 'chart-gate:we-three-kings', song: 'we-three-kings', event: 'chart_signup', consent_text: 'About once a week.' });
+  const r = await post({ email: 'gate@example.com', source: 'chart-gate:we-three-kings', song: 'we-three-kings', event: 'chart_signup', consent_text: 'About once a week.' }, '2.2.2.2');
   assert.equal(r.status, 200);
   const s = await sub('gate@example.com');
   assert.equal(s.status, 'active');
@@ -154,12 +154,12 @@ await test('chart gate signup: active right away, welcome email instead of a con
   assert.equal(outbox[0].headers['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click');
   // A second gate signup changes nothing and sends nothing.
   clear();
-  await post({ email: 'gate@example.com', source: 'chart-gate:joy-to-the-world' });
+  await post({ email: 'gate@example.com', source: 'chart-gate:joy-to-the-world' }, '2.2.2.2');
   assert.equal(outbox.length, 0);
   assert.equal((await sub('gate@example.com')).status, 'active');
   // Bounced and complained addresses stay that way.
   await query(`insert into subscribers (email, status, tags) values ('gone@example.com', 'bounced', '{}')`);
-  await post({ email: 'gone@example.com', source: 'chart-gate:we-three-kings' });
+  await post({ email: 'gone@example.com', source: 'chart-gate:we-three-kings' }, '2.2.2.2');
   assert.equal((await sub('gone@example.com')).status, 'bounced');
   assert.equal(outbox.length, 0);
   await query(`delete from sends where subscriber_id in (select id from subscribers where email in ('gate@example.com','gone@example.com'))`);
