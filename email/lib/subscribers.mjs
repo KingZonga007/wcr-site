@@ -83,3 +83,21 @@ export async function upsertSubscriber({
   await logEvent(row.id, 'resubscribed', { source, song, tags, previousStatus: existing.status });
   return { subscriber: row, isNew: false };
 }
+
+// Chart gate signups skip double opt-in (Ryan, Dec 23 2026): giving an address to unlock a
+// chart is the intent signal. Only a pending row is activated (new, or someone who
+// unsubscribed and signed up again); bounced and complained rows are never touched.
+// Returns true when the row was activated.
+export const skipsConfirmation = (source) => Boolean(source && source.startsWith('chart-gate'));
+
+export async function activateWithoutConfirmation(subscriberId, source) {
+  const { rows } = await query(
+    `update subscribers set status = 'active', confirmed_at = now()
+     where id = $1 and status = 'pending'
+     returning id`,
+    [subscriberId]
+  );
+  if (!rows[0]) return false;
+  await logEvent(subscriberId, 'confirmed', { via: 'chart_gate', source });
+  return true;
+}

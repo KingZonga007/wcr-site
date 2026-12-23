@@ -1,4 +1,5 @@
-import { normalizeEmail, isValidEmail, tagsFor, rateLimited, upsertSubscriber } from '../../email/lib/subscribers.mjs';
+import { normalizeEmail, isValidEmail, tagsFor, rateLimited, upsertSubscriber, skipsConfirmation, activateWithoutConfirmation } from '../../email/lib/subscribers.mjs';
+import { sendDueSequenceSteps } from '../../email/lib/sequenceRunner.mjs';
 import { sendConfirmationEmail } from '../../email/lib/confirmation.mjs';
 
 // Always the same 200 answer (except a wrong method), so the endpoint can't reveal who is
@@ -36,9 +37,14 @@ export default async (req, context) => {
       consentIp: ip,
       consentUserAgent: userAgent,
     });
-    // Pending (new, or re-subscribing after unsubscribing) gets a confirmation email now if
-    // the daily budget allows; otherwise the scheduled job sends it later.
-    if (subscriber.status === 'pending') await sendConfirmationEmail(subscriber, { resend: !isNew });
+    if (subscriber.status === 'pending' && skipsConfirmation(source)) {
+      // Chart gate: active at once, and the welcome email goes out in place of a confirmation.
+      if (await activateWithoutConfirmation(subscriber.id, source)) await sendDueSequenceSteps(subscriber.id);
+    } else if (subscriber.status === 'pending') {
+      // Pending (new, or re-subscribing after unsubscribing) gets a confirmation email now if
+      // the daily budget allows; otherwise the scheduled job sends it later.
+      await sendConfirmationEmail(subscriber, { resend: !isNew });
+    }
   } catch (err) {
     console.error('subscribe failed:', err.message);
   }
