@@ -47,7 +47,7 @@ Request formats: uploadinator `requests/README.md`. Failures email Ryan through 
 
 | Task | When (Arizona) | Needs Ryan's Mac? |
 | --- | --- | --- |
-| Morning Devotional draft | Thu 9:47am (show is Thursdays 6am, pre-recorded) | No. Transcript from YouTube captions. Full text goes to Ryan for approval |
+| Morning Devotional draft | Day after the Thursday 6am episode (pre-recorded) | No. Transcript from YouTube captions. Full text goes to Ryan for approval |
 | Episode recap | Tue, Thu, Fri 1:47pm | No |
 | Platform research (YouTube, Google Ads, Meta, APIs, paid resources; feeds the review) | Mon 5:37am | No. Web research only; reading paid sources after a subscription needs the built-in browser |
 | Ad Grants eligibility watch (policy and eligibility after the chart email step) | Daily | No. Gmail and GA4 from the cloud |
