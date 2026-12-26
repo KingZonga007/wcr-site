@@ -7,7 +7,7 @@ import inter400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 import inter600 from '@fontsource/inter/files/inter-latin-600-normal.woff2?url';
 import oswald500 from '@fontsource/oswald/files/oswald-latin-500-normal.woff2?url';
 
-const { title, description = SITE.description, image = '/img/band-best-1600.webp', schema = [], current = '', noindex = false } = Astro.props;
+const { title, description = SITE.description, image = '/img/band-best-1600.webp', schema = [], current = '', noindex = false, unlisted = false } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.name}` : SITE.homeTitle;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const orgSchema = {
@@ -52,6 +52,8 @@ const nav = [
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {/* Unlisted: a share link kept out of search (the song page is the search page). Analytics still run. */}
+    {unlisted && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
@@ -116,7 +118,7 @@ const nav = [
 
     <main id="main"><slot /></main>
 
-    {!['give', 'thanks'].includes(current) && (
+    {!['give', 'thanks', 'listen'].includes(current) && (
       <section class="involve" aria-label="Get involved">
         <div class="wrap">
           <p class="eyebrow">Get involved</p>
