@@ -7,7 +7,7 @@ import inter400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 import inter600 from '@fontsource/inter/files/inter-latin-600-normal.woff2?url';
 import oswald500 from '@fontsource/oswald/files/oswald-latin-500-normal.woff2?url';
 
-const { title, description = SITE.description, image = '/img/band-best-1600.webp', schema = [], current = '', noindex = false, unlisted = false } = Astro.props;
+const { title, description = SITE.description, image = '/img/band-best-1600.webp', schema = [], current = '', noindex = false, unlisted = false, involveTitle = 'Join what God is doing through song' } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.name}` : SITE.homeTitle;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const orgSchema = {
@@ -122,10 +122,10 @@ const nav = [
       <section class="involve" aria-label="Get involved">
         <div class="wrap">
           <p class="eyebrow">Get involved</p>
-          <h2>Join what God is doing through song</h2>
+          <h2>{involveTitle}</h2>
           <div class="grid">
             <a class="card" href={href('/songs')}><strong>Get free charts</strong><span>Chord charts in two keys for your worship team</span></a>
-            <a class="card" href={href('/devotionals')}><strong>Morning devotional, live</strong><span>Tuesdays and Thursdays, 6am MST</span></a>
+            <a class="card" href={href('/devotionals')}><strong>Morning devotional</strong><span>Thursdays, 6am MST</span></a>
             <a class="card" href={href('/invite')}><strong>Invite us</strong><span>Worship nights, services and workshops</span></a>
             <a class="card" href={href('/give')}><strong>Give</strong><span>Keep the songs and charts free for every church</span></a>
           </div>

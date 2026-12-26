@@ -22,7 +22,7 @@ export const SITE = {
   tagline: 'Timeless truth. Untamed affection.',
   homeTitle: 'West Coast Revival | Nonprofit Worship Ministry',
   description:
-    'West Coast Revival is a 501(c)(3) nonprofit worship ministry serving churches and communities with free chord charts, worship songs and a morning devotional, a live broadcast and podcast of worship and Scripture.',
+    'West Coast Revival is a 501(c)(3) nonprofit worship ministry serving churches and communities with free chord charts, worship songs and a morning devotional, a broadcast and podcast of worship and Scripture.',
   credential: 'The writers of "Behold Our God" and the popular adaptation of "All Creatures of Our God and King."',
   give: 'https://secure.ncfgiving.com/GXDonateNow?id=a0UVx000007gBnqMAE', // National Christian Foundation
   email: 'info@westcoastrevival.org', // forwards via Porkbun
@@ -69,9 +69,9 @@ export const SITE = {
     instagram: 'https://www.instagram.com/westcoastrevival/',
   },
   wiw: {
-    days: [2, 4], // Tuesday, Thursday
+    days: [4], // Thursday
     hour: 6, // 6am MST (Arizona, no daylight saving)
-    label: 'Tuesdays and Thursdays, 6am MST',
+    label: 'Thursdays, 6am MST',
   },
 };
 

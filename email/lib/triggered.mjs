@@ -34,12 +34,6 @@ function longDate(dateStr) {
   return new Date(`${dateStr}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
 }
 
-// Streams are Tuesday and Thursday; the next one after a given date.
-function nextStreamDay(dateStr) {
-  const dow = new Date(`${dateStr}T12:00:00Z`).getUTCDay();
-  return dow === 2 ? 'Thursday' : 'Tuesday';
-}
-
 function songLinks(sung, songs) {
   const bySlug = new Map(songs.map((s) => [normTitle(s.title), s.slug]));
   return sung
@@ -61,7 +55,7 @@ export function buildEpisodeEmail(ep, songs, thumbnail) {
   const devotionalUrl = dev && dev.status === 'published' ? `${CONFIG.siteUrl}/devotionals/${pageSlug(ep, dev)}/` : '';
   const scripture = (ep.scripture || []).join(', ');
   const sungPlain = (ep.sung || []).join(', ');
-  const preheader = [scripture && `Scripture: ${scripture}.`, sungPlain && `Songs: ${sungPlain}.`].filter(Boolean).join(' ') || 'The replay is up.';
+  const preheader = [scripture && `Scripture: ${scripture}.`, sungPlain && `Songs: ${sungPlain}.`].filter(Boolean).join(' ') || 'The devotional is up.';
   return fromTemplate('wiw-episode.md', {
     show,
     number: ep.number,
@@ -73,7 +67,6 @@ export function buildEpisodeEmail(ep, songs, thumbnail) {
     date_long: longDate(ep.date),
     scripture,
     songs: songLinks(ep.sung || [], songs),
-    next_stream: nextStreamDay(ep.date),
     devotional_url: devotionalUrl,
   });
 }

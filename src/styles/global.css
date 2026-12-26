@@ -106,7 +106,6 @@ h3 { font-size: 1.35rem; font-weight: 500; }
 .song-card .badge { align-self: flex-start; }
 .song-card .meta { color: var(--muted); font-size: .88rem; }
 .badge { display: inline-block; font: 600 .72rem/1 var(--body); text-transform: uppercase; letter-spacing: .08em; padding: 6px 8px; border-radius: 6px; background: rgba(242,163,58,.14); color: var(--accent); }
-.badge.live { background: #d92d3a; color: #fff; }
 
 /* Forms */
 .form { display: grid; gap: 12px; max-width: 560px; }

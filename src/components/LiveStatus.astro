@@ -1,12 +1,10 @@
 ---
-// Shows LIVE NOW during the stream window, otherwise a countdown to the next one.
-// Schedule: Tue + Thu, 6:00 to 7:00 America/Phoenix (UTC-7 all year).
-// At launch, live status will come from the YouTube API instead of the clock.
+// Countdown to the next Morning Devotional. It is pre-recorded, not live.
+// Schedule: Thursdays, 6:00 America/Phoenix (UTC-7 all year).
 import { SITE } from '../lib/site.js';
 ---
 <div class="wiw-status" data-days={SITE.wiw.days.join(',')} data-hour={SITE.wiw.hour}>
-  <span class="badge live" hidden data-live>Live now</span>
-  <span data-next>Next live stream: <span class="countdown" data-count>{SITE.wiw.label}</span></span>
+  <span>Next devotional: <span class="countdown" data-count>{SITE.wiw.label}</span></span>
 </div>
 <script is:inline>
   (function () {
@@ -15,10 +13,6 @@ import { SITE } from '../lib/site.js';
       var OFFSET = 7 * 3600e3; // MST = UTC-7
       function tick() {
         var now = Date.now(), az = new Date(now - OFFSET);
-        var live = days.indexOf(az.getUTCDay()) > -1 && az.getUTCHours() === hour;
-        el.querySelector('[data-live]').hidden = !live;
-        el.querySelector('[data-next]').hidden = live;
-        if (live) return;
         for (var i = 0; i < 8; i++) {
           var d = new Date(Date.UTC(az.getUTCFullYear(), az.getUTCMonth(), az.getUTCDate() + i, hour));
           if (days.indexOf(d.getUTCDay()) > -1 && d.getTime() > az.getTime()) {

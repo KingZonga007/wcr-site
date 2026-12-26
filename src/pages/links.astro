@@ -21,7 +21,7 @@ const today = azToday();
         {promo && today <= pw.presave.until && <a class="btn primary" href={promo.presave} data-out="presave" data-show-from={pw.presave.from} data-show-until={pw.presave.until} hidden={!inWindow(pw.presave, today)}>Pre-save: {promo.title} (out {promo.releaseLabel})</a>}
         {promo && today <= pw.presave.until && <script is:inline>window.wcrDated && window.wcrDated();</script>}
         <a class="btn primary" href={href(songUrl(latest))}>New: {latest.title}</a>
-        <a class="btn ghost" href={href('/devotionals')}>Morning devotional (live Tue and Thu)</a>
+        <a class="btn ghost" href={href('/devotionals')}>Morning devotional (Thursdays)</a>
         <a class="btn ghost" href={SITE.social.spotify} data-out="spotify">Spotify</a>
         <a class="btn ghost" href={SITE.social.youtube} data-out="youtube">YouTube</a>
         <a class="btn ghost" href={href('/songs')}>Free chord charts</a>

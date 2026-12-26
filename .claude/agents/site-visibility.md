@@ -27,7 +27,7 @@ devotionals, seasonal pages) with keyword themes and landing pages for Ad Grants
 - West Coast Revival is a 501(c)(3) worship ministry (Ryan, Jonathan and Meghan Baird).
 - Key sections: /songs (original songs and hymn arrangements, free chord charts),
   /devotionals (Morning Devotional: ESV reading, exhortation, prayer, video; published
-  Tue/Thu), /christmas, /ministry, /about, /give, /contact.
+  Thursdays), /christmas, /ministry, /about, /give, /contact.
 - Search language we want to own: "morning devotional", "devotional for today",
   "free chord charts", "<hymn name> chords", "<hymn name> lyrics", "worship chord charts",
   "Behold Our God chords", "All Creatures of Our God and King chords". "Worship Is Warfare"
@@ -75,7 +75,7 @@ devotionals, seasonal pages) with keyword themes and landing pages for Ad Grants
      for but no page targeting "<hymn> chords").
    - Structured data that could earn rich results (video on devotionals, breadcrumbs).
    - Speed and accessibility regressions.
-   - Content freshness and internal linking for the Tue/Thu devotionals.
+   - Content freshness and internal linking for the Thursday devotionals.
 5. Be critical of your own ideas. Drop anything speculative, cosmetic, or not worth the
    effort for a small site. Prefer 3 strong suggestions over 10 weak ones. Never pad.
 

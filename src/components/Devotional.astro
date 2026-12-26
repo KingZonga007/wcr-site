@@ -121,8 +121,8 @@ const live = [opening, closing].filter((p) => p && !p.stored).map((p) => p.ref);
             </>
           )}
           <h3 style="margin-top:20px">Start your morning with us</h3>
-          <p class="muted" style="margin-top:0">Live worship and Scripture {SITE.wiw.label}. Get each one by email once the replay is up.</p>
-          <EmailForm source={`devotional:${ep.number}`} event="reminder_signup" cta="Remind me" compact thanks="Almost done. Check your inbox to confirm, and we'll email you each new devotional once the replay is up." />
+          <p class="muted" style="margin-top:0">Worship and Scripture {SITE.wiw.label}. Get each one by email once it's up.</p>
+          <EmailForm source={`devotional:${ep.number}`} event="reminder_signup" cta="Remind me" compact thanks="Almost done. Check your inbox to confirm, and we'll email you each new devotional once it's up." />
         </aside>
       </div>
       {related.length > 0 && (

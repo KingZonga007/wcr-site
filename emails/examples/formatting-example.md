@@ -17,11 +17,11 @@ Jonathan and Ryan
 
 ## A photo that links somewhere
 
-[![Morning Devotional, live](/img/email/wiw-live.jpg)](https://westcoastrevival.org/devotionals)
+[![Morning Devotional](/img/email/wiw-live.jpg)](https://westcoastrevival.org/devotionals)
 
-The Morning Devotional is live Tuesdays and Thursdays at 6am MST. A single button sits centered under a paragraph:
+The Morning Devotional is new Thursdays at 6am MST. A single button sits centered under a paragraph:
 
-[Watch live](https://www.youtube.com/@westcoastrevival/streams){button}
+[Watch](https://www.youtube.com/@westcoastrevival/streams){button}
 
 ::: verse
 Oh sing to the Lord a new song; sing to the Lord, all the earth!

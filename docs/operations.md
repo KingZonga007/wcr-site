@@ -14,7 +14,7 @@ the cloud does the rest.
 | "run comments" or "run a tick" | Commits a `tick` request to uploadinator |
 | "status of the Shorts" | Commits a `status` request and reads the result |
 | A site change | Edits wcr-site and pushes once (see the deploy budget in CLAUDE.md) |
-| Approves a devotional draft | The Tue/Thu draft session publishes it |
+| Approves a devotional draft | The Thursday draft session publishes it |
 | Approves review items by number | The Monday review session makes those changes |
 
 ## Repos
@@ -47,7 +47,7 @@ Request formats: uploadinator `requests/README.md`. Failures email Ryan through 
 
 | Task | When (Arizona) | Needs Ryan's Mac? |
 | --- | --- | --- |
-| Morning Devotional draft | Tue, Thu 9:47am | No. Transcript from YouTube captions. Full text goes to Ryan for approval |
+| Morning Devotional draft | Thu 9:47am (show is Thursdays 6am, pre-recorded) | No. Transcript from YouTube captions. Full text goes to Ryan for approval |
 | Episode recap | Tue, Thu, Fri 1:47pm | No |
 | Platform research (YouTube, Google Ads, Meta, APIs, paid resources; feeds the review) | Mon 5:37am | No. Web research only; reading paid sources after a subscription needs the built-in browser |
 | Ad Grants eligibility watch (policy and eligibility after the chart email step) | Daily | No. Gmail and GA4 from the cloud |

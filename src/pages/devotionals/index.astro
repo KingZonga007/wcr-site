@@ -25,20 +25,20 @@ const schema = [{
   url: `${SITE.url}/devotionals/`,
   webFeed: SITE.social.podcastRss,
   author: { '@id': `${SITE.url}/#artist` },
-  description: 'A morning devotional with worship and Scripture: an ESV reading, a short encouragement, a prayer and worship songs, live Tuesdays and Thursdays.',
+  description: 'A morning devotional with worship and Scripture: an ESV reading, a short encouragement, a prayer and worship songs, every Thursday.',
 }];
 ---
-<Base title="Morning Devotional: Worship and Scripture to Start Your Day" description={`Free morning devotionals from West Coast Revival: an ESV Scripture reading, a short encouragement, a prayer and worship songs. ${devoEps.length} devotionals, with new ones live Tuesdays and Thursdays at 6am MST.`} image="/img/wiw-live-graphic-1600.webp" schema={schema} current="wiw">
+<Base title="Morning Devotional: Worship and Scripture to Start Your Day" description={`Free morning devotionals from West Coast Revival: an ESV Scripture reading, a short encouragement, a prayer and worship songs. ${devoEps.length} devotionals, with new ones Thursdays at 6am MST.`} image="/img/wiw-live-graphic-1600.webp" schema={schema} current="wiw">
   <section class="hero" style="min-height:min(78vh,720px)">
     <img width="1200" height="800" class="bg" src="/img/ryan-worship-1600.webp" alt="" />
     <div class="wrap">
-      <p class="eyebrow">Live {SITE.wiw.label}</p>
+      <p class="eyebrow">{SITE.wiw.label}</p>
       <h1>Morning Devotional</h1>
       <p class="lead">Worship and Scripture to start your day</p>
       <LiveStatus />
       <div class="btn-row" style="margin-top:22px">
         {latestDevoEp && <a class="btn primary" href={href(epPath(latestDevoEp))}>Read today's devotional</a>}
-        <a class="btn ghost" href={SITE.social.youtubeLive} data-out="youtube">Watch live on YouTube</a>
+        <a class="btn ghost" href={SITE.social.youtubeLive} data-out="youtube">Watch on YouTube</a>
         <a class="btn ghost" href={SITE.social.applePodcasts} data-out="apple_podcasts">Apple Podcasts</a>
         <a class="btn ghost" href={SITE.social.spotify} data-out="spotify">Spotify</a>
       </div>
@@ -55,7 +55,7 @@ const schema = [{
         )}
       </div>
       <div>
-        <p class="eyebrow">Latest livestream · {fmt(latest.date)}</p>
+        <p class="eyebrow">Latest episode · {fmt(latest.date)}</p>
         <h2>{publishedDevotional(latest.number) ? `${publishedDevotional(latest.number).opening}: ${publishedDevotional(latest.number).title}` : latest.title}</h2>
         {latest.scripture.length > 0 && <p class="muted">Scripture: {latest.scripture.join(' · ')}</p>}
         {latest.sung.length > 0 && <p class="muted">Songs: {latest.sung.join(' · ')}</p>}
@@ -73,7 +73,7 @@ const schema = [{
         <p class="eyebrow">Why we do this</p>
         <h2>Start the day with Christ</h2>
         <p class="lead">Who will you serve? Will the day be decided by what is screaming the loudest and demanding your attention, or will you be about the business of your King?</p>
-        <p>Each morning devotional pairs worship songs with an exhortation from Scripture, to help you start the day lifting your eyes above earthly concerns, setting your face to see the glory of God, and putting your first steps of the day on holy ground. We believe worship is spiritual warfare: the fight to make Christ our greatest delight. That's why the live broadcast and podcast is called Worship Is Warfare.</p>
+        <p>Each morning devotional pairs worship songs with an exhortation from Scripture, to help you start the day lifting your eyes above earthly concerns, setting your face to see the glory of God, and putting your first steps of the day on holy ground. We believe worship is spiritual warfare: the fight to make Christ our greatest delight. That's why the broadcast and podcast is called Worship Is Warfare.</p>
         <p>Every devotional below has the ESV reading, the encouragement from that morning, the closing prayer and a closing Scripture, with the full video and the songs we sang.</p>
       </div>
       <div>
@@ -83,9 +83,9 @@ const schema = [{
         </blockquote>
         <p style="margin-top:24px">That's what we're after: to help you strap on your spiritual armor every morning, and to put on Christ by worshiping Christ.</p>
         <div class="card" style="margin-top:24px">
-          <h3>Never miss a live devotional</h3>
-          <p class="muted">We'll email you each one once the replay is up.</p>
-          <EmailForm source="wiw-hub" event="reminder_signup" cta="Remind me" thanks="Almost done. Check your inbox to confirm, and we'll email you each new devotional once the replay is up." />
+          <h3>Never miss a devotional</h3>
+          <p class="muted">We'll email you each one once it's up.</p>
+          <EmailForm source="wiw-hub" event="reminder_signup" cta="Remind me" thanks="Almost done. Check your inbox to confirm, and we'll email you each new devotional once it's up." />
         </div>
       </div>
     </div>
@@ -104,7 +104,7 @@ const schema = [{
       </div>
       {otherEps.length > 0 && (
         <details style="margin-top:28px">
-          <summary>More livestream episodes ({otherEps.length})</summary>
+          <summary>More episodes ({otherEps.length})</summary>
           <div>
             {otherEps.map((e) => (
               <a class="episode" href={href(epPath(e))}>
@@ -115,7 +115,7 @@ const schema = [{
           </div>
         </details>
       )}
-      <p style="margin-top:24px"><a class="btn ghost" href={SITE.social.youtubeLive} data-out="youtube">All {latest.number}+ livestreams on YouTube</a></p>
+      <p style="margin-top:24px"><a class="btn ghost" href={SITE.social.youtubeLive} data-out="youtube">All {latest.number}+ episodes on YouTube</a></p>
     </div>
   </section>
 </Base>

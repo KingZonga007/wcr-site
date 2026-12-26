@@ -99,7 +99,7 @@ const about = [
   song.recordings.length > 1 && Math.max(...song.recordings.map((r) => r.year)) > (song.firstYear || song.year) ? `There are ${song.recordings.length} recordings of it, the most recent from ${Math.max(...song.recordings.map((r) => r.year))}.` : '',
   song.themes.includes('Hymn') ? 'It is a hymn arrangement.' : '',
   !song.story && song.themes.filter((t) => t !== 'Hymn').length ? `Its themes are ${list(song.themes.filter((t) => t !== 'Hymn').map((t) => (/^[A-Z][a-z]+$/.test(t) && t !== 'Christmas' ? t.toLowerCase() : t)))}.` : '',
-  inEpisodes.length ? `We ${inEpisodes.length > 1 ? `have sung or talked about it on ${inEpisodes.length} episodes` : 'sang or talked about it on an episode'} of our morning devotional livestream, most recently #${inEpisodes[0].number}.` : '',
+  inEpisodes.length ? `We ${inEpisodes.length > 1 ? `have sung or talked about it on ${inEpisodes.length} episodes` : 'sang or talked about it on an episode'} of our morning devotional, most recently #${inEpisodes[0].number}.` : '',
 ].filter(Boolean);
 const hasLyrics = !!song.lyrics;
 const lyricsChart = song.charts.congregational || song.charts.recording;

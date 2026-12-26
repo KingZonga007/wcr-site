@@ -2,10 +2,10 @@ name: Update releases and episodes
 
 on:
   schedule:
-    # Every 2 hours, plus right after Worship Is Warfare goes live (Tue/Thu ~6:30 and 7:15am MST).
+    # Every 2 hours, plus right after the Morning Devotional posts (Thu ~6:30 and 7:15am MST).
     - cron: '0 */2 * * *'
-    - cron: '30 13 * * 2,4'
-    - cron: '15 14 * * 2,4'
+    - cron: '30 13 * * 4'
+    - cron: '15 14 * * 4'
   workflow_dispatch: {}
 
 permissions:

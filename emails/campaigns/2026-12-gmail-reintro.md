@@ -16,7 +16,7 @@ A lot has happened. We wrote "Behold Our God" and our version of "All Creatures 
 
 [Free chord charts](https://westcoastrevival.org/songs){button}
 
-We also lead a Morning Devotional, live worship and teaching on Tuesdays and Thursdays at 6am MST, with a written devotional for each one.
+We also lead a Morning Devotional, worship and teaching on Thursdays at 6am MST, with a written devotional for each one.
 
 [Morning Devotional](https://westcoastrevival.org/devotionals){button}
 

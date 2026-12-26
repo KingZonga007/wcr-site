@@ -65,7 +65,7 @@ const STORE_ON = false; // switched on in phase 3
       <h1 class="hero-title"><span>Timeless truth.</span><span>Untamed affection.</span></h1>
       <p class="lead" style="color: var(--ink)">Songs that magnify Jesus Christ, with free chord charts for every church. From the writers of "Behold Our God."</p>
       <div class="btn-row" style="margin: 22px 0 28px">
-        <a class="btn ghost" href={href('/devotionals')}>Worship with us live</a>
+        <a class="btn ghost" href={href('/devotionals')}>Worship with us</a>
         <a class="btn ghost" href={href('/songs')}>Free charts</a>
       </div>
       <p style="font-weight:600;margin-bottom:8px">Get new songs and free charts first</p>
@@ -80,12 +80,12 @@ const STORE_ON = false; // switched on in phase 3
         <p class="eyebrow">What we exist to do</p>
         <h2>Our mission</h2>
         <p class="lead">{SITE.mission}</p>
-        <p>Our chord charts for worship teams and our twice-weekly live broadcast of worship and Scripture are free, so churches of any size and budget, and the communities they serve, can use them. Our recorded songs are on every major streaming service.</p>
+        <p>Our chord charts for worship teams and our weekly broadcast of worship and Scripture are free, so churches of any size and budget, and the communities they serve, can use them. Our recorded songs are on every major streaming service.</p>
         <a class="btn ghost" href={href('/ministry')}>Our ministry and programs</a>
       </div>
       <ul class="programs">
         <li><a href={href('/songs')}><strong>Free chord charts</strong><span>{chartCount} songs in recording and congregational keys, free for any church</span></a></li>
-        <li><a href={href('/devotionals')}><strong>Morning devotional</strong><span>Worship and Scripture live every Tuesday and Thursday, with {devoCount} devotionals to read</span></a></li>
+        <li><a href={href('/devotionals')}><strong>Morning devotional</strong><span>Worship and Scripture every Thursday, with {devoCount} devotionals to read</span></a></li>
         <li><a href={href('/songs')}><strong>Songwriting and recording</strong><span>Congregational songs and hymn arrangements since 2003, including "Behold Our God"</span></a></li>
         <li><a href={href('/invite')}><strong>Serving local churches</strong><span>Worship nights, conferences and help for worship teams</span></a></li>
       </ul>
@@ -115,7 +115,7 @@ const STORE_ON = false; // switched on in phase 3
     <ul class="wrap">
       <li>Behold Our God<span>Written by the Bairds, sung by churches worldwide</span></li>
       <li>Sovereign Grace Music<span>Contributing songwriters for church worship since 2005</span></li>
-      <li>Morning Devotional<span>{devoCount} devotionals, live twice a week</span></li>
+      <li>Morning Devotional<span>{devoCount} devotionals, new every week</span></li>
       <li>{chartCount} free chord charts<span>Recording and congregational keys, with more added regularly</span></li>
     </ul>
   </section>
@@ -125,7 +125,7 @@ const STORE_ON = false; // switched on in phase 3
     <div class="wrap grid two">
       <div class="photo"><img width="1200" height="800" src="/img/img-8165-1600.webp" alt="Ryan Baird with hand raised in worship, Psalm 150 projected behind him" loading="lazy" /></div>
       <div>
-        <p class="eyebrow">Live {SITE.wiw.label}</p>
+        <p class="eyebrow">{SITE.wiw.label}</p>
         <h2>Morning Devotional</h2>
         <LiveStatus />
         <p class="lead" style="margin-top:16px">Start your day with worship and Scripture. Each morning devotional pairs an ESV reading with a short encouragement from the Word, a prayer and worship songs.</p>
@@ -135,7 +135,7 @@ const STORE_ON = false; // switched on in phase 3
           <a class="btn ghost" href={href('/devotionals')}>All devotionals</a>
         </div>
         <p style="font-weight:600;margin-bottom:8px">Get each new devotional by email</p>
-        <EmailForm source="wiw-home" event="reminder_signup" cta="Remind me" compact thanks="Almost done. Check your inbox to confirm, and we'll email you each new devotional once the replay is up." />
+        <EmailForm source="wiw-home" event="reminder_signup" cta="Remind me" compact thanks="Almost done. Check your inbox to confirm, and we'll email you each new devotional once it's up." />
       </div>
     </div>
   </section>

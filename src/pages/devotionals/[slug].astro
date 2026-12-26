@@ -31,7 +31,7 @@ const readings = (ep.scripture.length ? ep.scripture : [ep.title]).map(passage).
 const recap = recaps[String(ep.number)];
 const deep = ep.kind === 'Friday Deep Dive';
 const intro = [
-  `${deep ? 'In this Friday Deep Dive' : `In this morning worship and Scripture livestream (episode ${ep.number})`}, streamed ${date}`,
+  `${deep ? 'In this Friday Deep Dive' : `In this morning worship and Scripture devotional (episode ${ep.number})`}, from ${date}`,
   ep.scripture.length ? `, we read ${list(ep.scripture)}` : '',
   ep.sung.length ? `${ep.scripture.length ? ' and' : ','} sang ${list(ep.sung)}` : '',
   '.',
@@ -95,7 +95,7 @@ const devDesc = dev && `${dev.summary || dev.exhortation[0].slice(0, 140)} A mor
                 </ul>
               </>
             )}
-            <p class="muted">We go live on YouTube {SITE.wiw.label}. <a href={href('/devotionals')}>See all devotionals</a>.</p>
+            <p class="muted">New on YouTube {SITE.wiw.label}. <a href={href('/devotionals')}>See all devotionals</a>.</p>
           </div>
         </div>
         <aside class="card">
@@ -113,7 +113,7 @@ const devDesc = dev && `${dev.summary || dev.exhortation[0].slice(0, 140)} A mor
             <><h3>The song</h3>{epSongs.map((s) => <p><a href={href(songUrl(s))}>{s.title}</a>{(s.charts.recording || s.charts.congregational) && ' · free charts'}</p>)}</>
           )}
           <h3 style="margin-top:20px">Get each new devotional by email</h3>
-          <EmailForm source={`wiw-episode:${ep.number}`} event="reminder_signup" cta="Remind me" compact thanks="Almost done. Check your inbox to confirm, and we'll email you each new devotional once the replay is up." />
+          <EmailForm source={`wiw-episode:${ep.number}`} event="reminder_signup" cta="Remind me" compact thanks="Almost done. Check your inbox to confirm, and we'll email you each new devotional once it's up." />
         </aside>
       </div>
       {readings.length > 0 && <p class="muted" style="font-size:.8rem;margin-top:28px;max-width:820px">{ESV_NOTICE}</p>}

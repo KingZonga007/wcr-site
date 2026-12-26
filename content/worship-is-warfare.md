@@ -1,6 +1,6 @@
 # Worship Is Warfare: page content (from Ryan, 2026-11-08)
 
-Schedule: live on YouTube, Tuesdays and Thursdays at 6am MST (confirmed 2026-11-08; the "Tue–Fri" wording below is outdated and should read Tuesday and Thursday on the site). Podcast on Apple, Spotify and Amazon Music.
+Schedule: Thursdays at 6am MST on YouTube, not live (changed 2026-12-26; the "Tue–Fri" wording below is outdated). Podcast on Apple, Spotify and Amazon Music.
 
 ## Description
 In addition to their produced music, which is available on all streaming services, WCR also has a daily livestream/podcast (Tue–Fri) called Worship is Warfare. Worship is Warfare seeks to do battle with our hearts over what will control our affections. Who will we serve? Every day that battle rages, and worship is warfare seeks to fix your eyes on Jesus every morning through worship and encouragement in the Word.

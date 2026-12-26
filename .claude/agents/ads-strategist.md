@@ -27,7 +27,7 @@ real money.
 
 - West Coast Revival is a worship ministry. The grant should put people in front of what
   the ministry gives away: free chord charts (worship leaders), the Morning Devotional
-  (Tue/Thu: Scripture, exhortation, prayer, worship), and the music (listening, video).
+  (Thursdays: Scripture, exhortation, prayer, worship), and the music (listening, video).
 - Ad Grants goals in order (Ryan, Dec 11, 2026): 1) email subscribers (generate_lead,
   mostly chart_signup from the chart email step), 2) traffic to YouTube and Spotify
   (outbound_listen by platform). Chart downloads now follow a signup.

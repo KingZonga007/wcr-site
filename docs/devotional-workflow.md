@@ -1,6 +1,6 @@
-# Morning Devotional workflow (Tue/Thu)
+# Morning Devotional workflow (Thursdays)
 
-Every Tuesday and Thursday livestream becomes a devotional page. Claude drafts it, Ryan approves it, then it is published.
+Every Thursday episode (6am MST, pre-recorded, not live) becomes a devotional page. Claude drafts it, Ryan approves it, then it is published.
 Friday Deep Dives and restreams are skipped.
 
 ## Skipped episodes
@@ -20,7 +20,7 @@ Episodes Ryan chose not to turn into devotionals. They count as done when findin
   2. Commit `requests/<YYYYMMDD-HHMM>-transcript.json` containing `{"command": "transcript", "video": "<youtubeId>"}` and push to main.
   3. Within about 2 minutes the `command` workflow writes `requests/results/<same name>.json`. `git pull` until it appears (check every 30 seconds, up to 10 minutes).
   4. `result.text` is the transcript; `result.lines` has `{t, text}` with `t` in seconds. `[music]` and `[singing]` mark the songs.
-- Auto captions appear a few hours after the livestream ends. If the result says there are no English captions, wait 60 minutes and try again (up to 3 times).
+- Auto captions appear a few hours after the video posts. If the result says there are no English captions, wait 60 minutes and try again (up to 3 times).
 - Speaker: leave `speaker` null unless the transcript names who is speaking. Ryan picks it when he approves.
 
 ## 3. Write the draft
