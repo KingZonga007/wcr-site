@@ -62,7 +62,8 @@ export const SITE = {
     spotify: 'https://open.spotify.com/artist/5K4EsfuyB0ltAeK7GmxLT5',
     applePodcasts: 'https://podcasts.apple.com/podcast/id1864799495',
     youtube: 'https://www.youtube.com/@westcoastrevival',
-    youtubeLive: 'https://www.youtube.com/@westcoastrevival/streams',
+    // Every episode, streamed or pre-recorded (the channel's Live tab only lists streams).
+    youtubeEpisodes: 'https://www.youtube.com/playlist?list=PLh15XPcKUo4KxAKIadnLfh4Q_xAALuqqS',
     youtubeSubscribe: 'https://www.youtube.com/@westcoastrevival?sub_confirmation=1',
     podcastRss: 'https://anchor.fm/s/10d3ef9dc/podcast/rss',
     facebook: 'https://www.facebook.com/1716877360446420',

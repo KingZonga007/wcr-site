@@ -38,7 +38,7 @@ const schema = [{
       <LiveStatus />
       <div class="btn-row" style="margin-top:22px">
         {latestDevoEp && <a class="btn primary" href={href(epPath(latestDevoEp))}>Read today's devotional</a>}
-        <a class="btn ghost" href={SITE.social.youtubeLive} data-out="youtube">Watch on YouTube</a>
+        <a class="btn ghost" href={yt(latest.youtubeId)} data-out="youtube">Watch on YouTube</a>
         <a class="btn ghost" href={SITE.social.applePodcasts} data-out="apple_podcasts">Apple Podcasts</a>
         <a class="btn ghost" href={SITE.social.spotify} data-out="spotify">Spotify</a>
       </div>
@@ -115,7 +115,7 @@ const schema = [{
           </div>
         </details>
       )}
-      <p style="margin-top:24px"><a class="btn ghost" href={SITE.social.youtubeLive} data-out="youtube">All {latest.number}+ episodes on YouTube</a></p>
+      <p style="margin-top:24px"><a class="btn ghost" href={SITE.social.youtubeEpisodes} data-out="youtube">All {latest.number}+ episodes on YouTube</a></p>
     </div>
   </section>
 </Base>

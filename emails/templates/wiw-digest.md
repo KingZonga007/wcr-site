@@ -9,6 +9,6 @@ Every Thursday at 6am MST we sing and open the Word. Here's what you missed this
 
 {{episodes}}
 
-[Watch on YouTube]({{live_url}}){button}
+[Watch on YouTube]({{episodes_url}}){button}
 
 Jonathan and Ryan

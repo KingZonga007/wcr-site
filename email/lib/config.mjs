@@ -39,6 +39,7 @@ export const CONFIG = {
   address: '264 S Port Dr, Gilbert, AZ 85233',
   youtubeChannelId: 'UCn1AwCv0hHtSCm_ThfT8LQw',
   youtubeChannel: 'https://www.youtube.com/@westcoastrevival',
+  episodesPlaylist: 'https://www.youtube.com/playlist?list=PLh15XPcKUo4KxAKIadnLfh4Q_xAALuqqS',
   applePodcasts: 'https://podcasts.apple.com/podcast/id1864799495',
   social: [
     { name: 'YouTube', icon: 'icon-youtube.png', url: 'https://www.youtube.com/@westcoastrevival' },

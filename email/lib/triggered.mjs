@@ -89,7 +89,7 @@ export function buildDigestEmail(episodes, thumbnails) {
   return fromTemplate('wiw-digest.md', {
     preheader: `${n} episode${n === 1 ? '' : 's'} this week: ${episodes.map((e) => e.title).join(', ')}.`,
     episodes: block,
-    live_url: `${CONFIG.youtubeChannel}/streams`,
+    episodes_url: CONFIG.episodesPlaylist,
   });
 }
 

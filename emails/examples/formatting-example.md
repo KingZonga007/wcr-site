@@ -21,7 +21,7 @@ Jonathan and Ryan
 
 The Morning Devotional is new Thursdays at 6am MST. A single button sits centered under a paragraph:
 
-[Watch](https://www.youtube.com/@westcoastrevival/streams){button}
+[Watch](https://www.youtube.com/playlist?list=PLh15XPcKUo4KxAKIadnLfh4Q_xAALuqqS){button}
 
 ::: verse
 Oh sing to the Lord a new song; sing to the Lord, all the earth!
