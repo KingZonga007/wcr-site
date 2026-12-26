@@ -77,6 +77,14 @@ change `SITE.promo` and add `public/img/<slug>-plate-1600.webp`, `-plate-800.web
 `-cover-320.webp`. Release listings (newest song, updates, listen links) still update on their
 own through `update-content`.
 
+## Listen pages
+
+`/listen/<slug>/` is the one link to share for a new song: cover, pre-save until release, platform
+links after (from `update-content`; "Listen now" until it finds them), free charts and the email
+signup. Add the song to `SITE.listen` in `src/lib/site.js` and `public/img/<slug>-cover-640.webp`,
+`-cover-640.jpg` and `-plate-1600.webp`. Unlisted: kept out of search and the sitemap, so the song
+page stays the search page.
+
 ## Still on the Mac
 
 Live stream (OBS), video editing (CapCut, also on the phone), lyric video renders, Reservinator,

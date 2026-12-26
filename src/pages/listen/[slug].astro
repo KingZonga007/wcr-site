@@ -1,0 +1,81 @@
+---
+// One shareable link per new song (SITE.listen): pre-save before release, platform links after,
+// free charts and the email signup.
+import Base from '../../layouts/Base.astro';
+import EmailForm from '../../components/EmailForm.astro';
+import { SITE, href, azToday, dayBefore } from '../../lib/site.js';
+import { songUrlBySlug } from '../../lib/songs.js';
+import songs from '../../data/songs.json';
+
+export function getStaticPaths() {
+  return Object.keys(SITE.listen).map((slug) => ({ params: { slug } }));
+}
+const { slug } = Astro.params;
+const r = SITE.listen[slug];
+const song = songs.find((s) => s.slug === slug);
+const today = azToday();
+const out = today >= r.release;
+const before = { 'data-show-from': '2000-01-01', 'data-show-until': dayBefore(r.release), hidden: out };
+const after = { 'data-show-from': r.release, 'data-show-until': '9999-12-31', hidden: !out };
+// Platform links arrive from the content job once the stores list the song.
+const l = !song.unreleased && song.listen;
+const platforms = l
+  ? [
+      ['Spotify', l.spotify, 'spotify'],
+      ['Apple Music', l.apple, 'apple_music'],
+      ['YouTube', l.youtube?.includes('/results?') ? null : l.youtube, 'youtube'],
+      ['Amazon Music', l.amazon?.includes('/search/') ? null : l.amazon, 'amazon'],
+    ].filter(([, url]) => url)
+  : [];
+---
+<Base title={`${song.title}: ${l ? 'Listen' : 'Pre-save'}`} description={`${song.title} by West Coast Revival. ${r.about}`} image={`/img/${slug}-cover-640.jpg`} current="listen" unlisted>
+  <section class="section listen-hero" style={`--plate:url('/img/${slug}-plate-1600.webp')`}>
+    <div class="wrap listen-col">
+      <img class="listen-cover" width="640" height="640" src={`/img/${slug}-cover-640.webp`} alt={`${song.title} cover art`} />
+      {l ? (
+        <p class="eyebrow">New single · Out now</p>
+      ) : (
+        <>
+          <p class="eyebrow" {...before}>New single · Out {r.releaseLabel}</p>
+          <p class="eyebrow" {...after}>New single · Out now</p>
+        </>
+      )}
+      <h1>{song.title}</h1>
+      <p class="muted">West Coast Revival</p>
+      <p class="listen-lyric">“{r.lyric}”</p>
+      <p class="muted">{r.about}</p>
+      <div class="listen-buttons">
+        {l ? (
+          platforms.map(([name, url, key], i) => <a class={`btn ${i ? 'ghost' : 'primary'}`} href={url} data-out={key}>{name}</a>)
+        ) : (
+          <>
+            <a class="btn primary" href={r.presave} data-out="presave" {...before}>Pre-save on Spotify</a>
+            <a class="btn primary" href={r.presave} data-out="distrokid" {...after}>Listen now</a>
+          </>
+        )}
+        <a class="btn ghost" href={href(songUrlBySlug(slug))}>Free chord charts</a>
+      </div>
+      <div class="card listen-join">
+        <p><strong>Get new songs and free charts first</strong></p>
+        <EmailForm source={`listen-${slug}`} song={slug} cta="Join" />
+      </div>
+      <p class="listen-follow">
+        <a href={SITE.social.spotify} data-out="spotify">Follow on Spotify</a>
+        <a href={SITE.social.youtubeSubscribe} data-out="youtube">Subscribe on YouTube</a>
+      </p>
+    </div>
+  </section>
+  <script is:inline>window.wcrDated && window.wcrDated();</script>
+</Base>
+
+<style>
+  .listen-hero { padding-top: 32px; background: linear-gradient(rgba(10, 12, 22, .82), var(--bg) 70%), var(--plate) center top / cover no-repeat; }
+  .listen-col { max-width: 480px; text-align: center; }
+  .listen-cover { width: min(100%, 320px); height: auto; margin: 0 auto 20px; border-radius: 12px; box-shadow: 0 20px 50px rgba(0, 0, 0, .55); }
+  h1 { margin: 0 0 4px; font-size: clamp(2.2rem, 10vw, 3.4rem); white-space: nowrap; }
+  .listen-lyric { font-size: 1.15rem; font-style: italic; margin: 18px 0 6px; }
+  .listen-buttons { display: grid; gap: 12px; margin: 22px 0; }
+  .listen-join { text-align: left; }
+  .listen-join p { margin-top: 0; }
+  .listen-follow { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin-top: 22px; }
+</style>

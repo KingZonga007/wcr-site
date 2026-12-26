@@ -40,6 +40,17 @@ export const SITE = {
     to: '2027-02-25',
     releaseLabel: 'February 5',
   },
+  // Listen pages (/listen/<slug>/): one link per new song to share. Pre-save until release, then the
+  // platform links. Dates and the pre-save link stay here after SITE.promo moves to the next song.
+  listen: {
+    'and-can-it-be': {
+      presave: 'https://distrokid.com/hyperfollow/westcoastrevival/and-can-it-be',
+      release: '2027-02-05',
+      releaseLabel: 'February 5',
+      lyric: 'My chains fell off, my heart was free.',
+      about: 'Our new recording of Charles Wesley’s hymn.',
+    },
+  },
   gaId: 'G-GT6LKH05SW', // Google Analytics 4 (owner: westcoastrevival@gmail.com)
   // Legal identity shown in the footer, Give and Contact pages.
   // Matches the IRS record (Pub 78) and the Arizona Corporation Commission filing (entity 23831063).
