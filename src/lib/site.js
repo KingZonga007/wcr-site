@@ -48,7 +48,7 @@ export const SITE = {
       release: '2027-02-05',
       releaseLabel: 'February 5',
       lyric: 'My chains fell off, my heart was free.',
-      about: 'Our new recording of Charles Wesley’s hymn.',
+      about: 'A joyful, driving rendition of Charles Wesley’s beloved hymn.',
     },
   },
   gaId: 'G-GT6LKH05SW', // Google Analytics 4 (owner: westcoastrevival@gmail.com)

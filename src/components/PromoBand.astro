@@ -26,7 +26,7 @@ const listen = song && !song.unreleased && song.listen?.spotify ? song.listen.sp
           <span data-show-from={w.out.from} data-show-until={w.out.until} hidden={!inWindow(w.out, today)}>New song · Out now</span>
         </p>
         <h2>{p.title}</h2>
-        <p>Our new recording of the Charles Wesley hymn, with free chord charts for your church.</p>
+        <p>A joyful, driving rendition of Charles Wesley’s beloved hymn, with free chord charts for your church.</p>
       </div>
       <div class="btn-row">
         <a class="btn primary" href={p.presave} data-out="presave" data-show-from={w.presave.from} data-show-until={w.presave.until} hidden={!inWindow(w.presave, today)}>Pre-save now</a>
